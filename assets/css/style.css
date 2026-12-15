@@ -122,3 +122,4 @@
 .start-box .ways .btn-note a{text-decoration:underline}
 .next-step .link-row{margin-top:36px}
 @media(max-width:600px){.hero-gift{font-size:.92rem;padding:10px 12px}.btn-pair .btn{width:100%}}
+.sp-only{display:none}@media(max-width:600px){.sp-only{display:inline}}
