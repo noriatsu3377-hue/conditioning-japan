@@ -20,6 +20,8 @@
   - 必須ページ（各LPのトップ・規約・12講座の詳細）が欠けている
 """
 import json, os, re, shutil, subprocess, sys, tempfile, datetime
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import site_urls
 
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST = os.path.join(SITE, 'tools', 'lp_sources.json')
@@ -38,7 +40,7 @@ URLMAP = [(G + repo + '/', B + dest + '/') for repo, dest, _, _ in LPS]
 URLMAP += [(B + 'seminars/', B + 'education/#courses'), (B + 'philosophy/', B + 'about/#philosophy')]
 ASSET = r'(?:jpg|jpeg|png|gif|webp|svg|ico|mp4|webm|css|js|pdf)'
 # 旧URLの転送ページの目印（LP内の正規の転送＝同じサイト内の相対リンクは対象外）
-REDIRECT_SIGNS = [re.compile(r'ページ移転のお知らせ'), re.compile(r'(?:location\.replace|http-equiv="refresh")[^>]*' + re.escape(B))]
+REDIRECT_SIGNS = [re.compile(r'ページ移転のお知らせ'), re.compile(r'(?:location\.replace|http-equiv="refresh")[^>]*(?:' + '|'.join(re.escape(b) for b in site_urls.KNOWN_BASES) + ')')]
 
 
 class Stop(Exception):
@@ -188,6 +190,9 @@ def cmd_import(root):
             print(f'{repo:32s} {sha[:7]} -> /{dest}/  {len(files)} files')
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+    # 4) 内部リンク・素材を相対パスに、正規URLを tools/site_origin.txt にそろえ、古いURLが戻っていないか点検
+    site_urls.apply()
+    site_urls.check()
 
 
 def cmd_redirects(root, outdir):
@@ -197,7 +202,7 @@ def cmd_redirects(root, outdir):
         pg, _ = collect(src, sha, repo, pages, required)
         for p in pg:
             sub = os.path.dirname(p)
-            target = B + dest + '/' + (sub + '/' if sub else '')
+            target = site_urls.origin() + dest + '/' + (sub + '/' if sub else '')
             t = git(src, 'show', f'{sha}:{p}', binary=True).decode('utf-8', 'ignore')
             mt = re.search(r'<title>([^<]*)</title>', t)
             label = (mt.group(1).split('｜')[0] if mt else dest).strip()
