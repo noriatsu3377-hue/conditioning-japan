@@ -1,0 +1,25 @@
+{
+  "pinned_at": "2026-12-15T15:24:20+09:00",
+  "lps": {
+    "conditioning-japan-free": {
+      "dest": "newsletter",
+      "commit": "926dbcf6d36db192342557734909a298be0e84c5",
+      "committed": "2026-12-14T22:25:01+09:00 無料メルマガLP：GA4計測タグを追加（プライバシーポリシー記載済み）"
+    },
+    "okinawa-retreat": {
+      "dest": "retreat/okinawa",
+      "commit": "6f4d6ba4a6096df7a5330bdc88eaeb3b93e8d57a",
+      "committed": "2026-12-15T14:11:09+09:00 申込ボタンを開始前・受付中・締切後（12/22 23:59 JST過ぎ）の3状態で自動切替。受付状況・募集バッジも連動"
+    },
+    "conditioning-japan-instructor": {
+      "dest": "pro-members",
+      "commit": "609fb4baa73ecb3e13fa74f7d40298f5030eba10",
+      "committed": "2026-12-14T16:19:28+09:00 PRO members 12/23〜30のみ5,980円（日付で自動切替）"
+    },
+    "zero-seminar-2027": {
+      "dest": "zero-seminar-2027",
+      "commit": "810e634a435033513f6e576f68e3a1458b76100b",
+      "committed": "2026-12-13T22:55:11+09:00 再受講割引：全講座35%OFF（1月ハンドは対象外）、フットは以前の受講者に"
+    }
+  }
+}
