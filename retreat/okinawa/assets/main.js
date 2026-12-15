@@ -116,6 +116,7 @@
     if (next && next - now < 2147483647) setTimeout(stage, next - now + 500);
   };
   stage();
+  document.documentElement.classList.add('stage-ready');   // 自動切替が動いたときだけ、固定文を隠して状態別の表示にする
 
   // 実在の締切がある時だけ残り時間。締切後は申込ボタンを止める（価格は自動で切り替えない）
   $$('.countdown[data-end]').forEach(el => {
