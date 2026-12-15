@@ -1,5 +1,5 @@
 {
-  "pinned_at": "2026-12-15T17:37:27+09:00",
+  "pinned_at": "2026-12-15T17:46:53+09:00",
   "lps": {
     "conditioning-japan-free": {
       "dest": "newsletter",
@@ -21,6 +21,5 @@
       "commit": "810e634a435033513f6e576f68e3a1458b76100b",
       "committed": "2026-12-13T22:55:11+09:00 再受講割引：全講座35%OFF（1月ハンドは対象外）、フットは以前の受講者に"
     }
-  },
-  "preview_ref": "sales-flow"
+  }
 }
