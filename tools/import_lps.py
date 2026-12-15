@@ -140,18 +140,24 @@ def build(src, sha, dest, pages, files, out):
         open(fp, 'w', encoding='utf-8').write(footer_link(h))
 
 
-def cmd_pin(root):
+def cmd_pin(root, ref='origin/main'):
     m = json.load(open(MANIFEST)) if os.path.exists(MANIFEST) else {}
     if m.get('frozen'):
         raise Stop('切り替え済みのため記録を変更できません。')
     lps = {}
     for repo, dest, _, _ in LPS:
         src = os.path.join(root, repo)
-        git(src, 'fetch', '-q', '--depth=20', 'origin', 'main')
-        sha = git(src, 'rev-parse', 'origin/main').strip()
+        if ref == 'origin/main':
+            git(src, 'fetch', '-q', '--depth=20', 'origin', 'main')
+        try:
+            sha = git(src, 'rev-parse', '--verify', '-q', ref + '^{commit}').strip()
+        except Exception:
+            sha = git(src, 'rev-parse', 'origin/main').strip()   # 確認用ブランチがないLPは本番のまま
         msg = git(src, 'log', '-1', '--format=%cI %s', sha).strip()
         lps[repo] = {'dest': dest, 'commit': sha, 'committed': msg}
     m = {'pinned_at': datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).isoformat(timespec='seconds'), 'lps': lps}
+    if ref != 'origin/main':
+        m['preview_ref'] = ref   # 確認用。本番に出す前に、各LPのmainへ反映してから origin/main で記録し直す
     # 記録する前に、取り込めるかを検証する（転送ページ・欠落があればここで止まる）
     for repo, dest, pages, required in LPS:
         collect(os.path.join(root, repo), lps[repo]['commit'], repo, pages, required)
@@ -215,7 +221,7 @@ if __name__ == '__main__':
         if not a:
             raise Stop(__doc__)
         root = a[1] if len(a) > 1 else os.path.dirname(SITE)
-        {'pin': lambda: cmd_pin(root), 'import': lambda: cmd_import(root),
+        {'pin': lambda: cmd_pin(root, a[2] if len(a) > 2 else 'origin/main'), 'import': lambda: cmd_import(root),
          'redirects': lambda: cmd_redirects(root, a[2]), 'freeze': cmd_freeze}[a[0]]()
     except Stop as e:
         print('停止しました：' + str(e), file=sys.stderr); sys.exit(1)
