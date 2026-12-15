@@ -6,6 +6,8 @@
     const open = button.getAttribute('aria-expanded') !== 'true';
     button.setAttribute('aria-expanded', String(open));
     nav.classList.toggle('is-open', open);
+    button.querySelector('span') && (button.querySelector('span').textContent = open ? '－' : '＋');
+    if (open) nav.querySelector('a')?.focus();
   });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && button?.getAttribute('aria-expanded') === 'true') { close(); button.focus(); }
@@ -31,15 +33,25 @@
   motion.addEventListener('change', () => { if(motion.matches) { hero?.style.removeProperty('--hero-offset'); document.querySelectorAll('.reveal-ready').forEach(el=>el.classList.add('is-visible')); } });
 })();
 
-// 受付状態の表示切替（data-start / data-end、日本時間）。案内先LPの受付状態と揃える
+// 受付状態の表示切替（data-start / data-end、日本時間）。案内先LPと同じ境界時刻で切り替え、タブに戻ったときも更新する
 (() => {
+  let timer;
   const run = () => {
-    const now = Date.now();
+    const now = Date.now(); const bounds = [];
     document.querySelectorAll('[data-stage-text]').forEach(el => {
       const st = Date.parse(el.dataset.start), en = Date.parse(el.dataset.end);
       const k = now < st ? 'before' : now >= en ? 'after' : 'open';
       if (el.dataset[k] !== undefined) el.textContent = el.dataset[k];
+      bounds.push(st, en);
     });
+    document.querySelectorAll('[data-hide-after]').forEach(el => {
+      const t = Date.parse(el.dataset.hideAfter); el.hidden = now >= t; bounds.push(t);
+    });
+    clearTimeout(timer);
+    const next = bounds.filter(t => t > now).sort((a, b) => a - b)[0];
+    if (next && next - now < 2147483647) timer = setTimeout(run, next - now + 200);
   };
-  run(); setInterval(run, 60000);
+  run();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) run(); });
+  addEventListener('pageshow', run);
 })();
