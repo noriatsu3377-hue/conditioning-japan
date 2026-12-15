@@ -640,3 +640,21 @@ html:not(.js) .mark{background-size:100% 100%}
 .status-box b{display:block;font-size:13px;color:var(--mute)}
 .price-terms{background:#fff;border-radius:8px;padding:8px 20px 16px;border-top:0}
 .tier .tier-state{white-space:nowrap}
+
+/* 2026-12 販売導線の修正：冒頭の3点・概要・支払いの流れ */
+[hidden]{display:none!important}
+.hero-three{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:8px;max-width:640px}
+.hero-three li{background:rgba(5,25,30,.55);border-left:3px solid #f3d993;padding:8px 12px;font-size:14px;line-height:1.7;color:#fff}
+.hero-three b{display:block;font-size:15px;color:#f3d993}
+@media(min-width:900px){.hero-three{grid-template-columns:repeat(3,1fr);max-width:none}}
+.hero-facts{margin:0 0 18px;padding:12px 14px;background:rgba(255,255,255,.94);color:var(--ink);border-radius:6px;max-width:640px;font-size:13.5px;line-height:1.65}
+.hero-facts div{display:grid;grid-template-columns:4.2em 1fr;gap:8px;padding:3px 0;border-bottom:1px dashed var(--line)}
+.hero-facts div:last-child{border-bottom:0}
+.hero-facts dt{font-weight:700;color:var(--sea-d)}
+.hero-facts dd{margin:0}
+.hero-facts dd b{font-size:16px;color:var(--sea-d)}
+.pay-flow{list-style:none;counter-reset:pf;padding:0;margin:16px 0 6px;display:grid;gap:6px;max-width:520px}
+.pay-flow li{counter-increment:pf;position:relative;padding:6px 10px 6px 38px;background:#fff;border:1px solid var(--line);border-radius:6px;font-size:14px;color:var(--ink)}
+.pay-flow li::before{content:counter(pf);position:absolute;left:10px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;background:var(--sea);color:#fff;font-size:12px;display:grid;place-items:center}
+.pay-flow-note{margin:0;font-size:13px;color:var(--mute)}
+.final .pay-flow-note{color:inherit;opacity:.85}

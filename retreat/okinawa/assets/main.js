@@ -92,7 +92,7 @@
     upd();
   }
 
-  // 申込ボタン：開始前・受付中・締切後の3状態（data-start / data-end、日本時間）
+  // 申込ボタン：開始前・受付中・締切後の3状態（data-start / data-end、日本時間）。HTMLの初期状態は「開始前」で、JSが動かない場合も申込ボタンは出ない
   const stage = () => {
     const now = Date.now();
     $$('[data-stage-cta]').forEach(a => {
@@ -102,12 +102,17 @@
       if (off) { a.className = a._orig.cls.replace('btn-main', 'btn-off'); a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); a.textContent = off; }
       else { a.className = a._orig.cls; a.setAttribute('href', a._orig.href); a.removeAttribute('aria-disabled'); a.innerHTML = a._orig.html; }
     });
+    $$('[data-stage-show]').forEach(el => {
+      const st = Date.parse(el.dataset.start), en = Date.parse(el.dataset.end);
+      const k = now < st ? 'before' : now >= en ? 'after' : 'open';
+      el.hidden = el.dataset.stageShow !== k;
+    });
     $$('[data-stage-text]').forEach(el => {
       const st = Date.parse(el.dataset.start), en = Date.parse(el.dataset.end);
       const k = now < st ? 'before' : now >= en ? 'after' : 'open';
       if (el.dataset[k]) el.innerHTML = el.dataset[k];
     });
-    const next = [...$$('[data-stage-cta]')].flatMap(a => [a.dataset.start, a.dataset.end]).filter(Boolean).map(Date.parse).filter(t => t > now).sort((x, y) => x - y)[0];
+    const next = [...$$('[data-stage-cta],[data-stage-show]')].flatMap(a => [a.dataset.start, a.dataset.end]).filter(Boolean).map(Date.parse).filter(t => t > now).sort((x, y) => x - y)[0];
     if (next && next - now < 2147483647) setTimeout(stage, next - now + 500);
   };
   stage();

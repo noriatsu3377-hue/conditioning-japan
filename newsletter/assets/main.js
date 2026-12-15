@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   try {
-    // 固定CTA：PRO membersの申込ボタンを常に表示（高さだけ計測）
+    // 固定CTA：無料メルマガの登録ボタン（高さだけ計測）
     var bar = document.querySelector("[data-sticky-cta]");
     if (bar) {
       var size = function () { document.documentElement.style.setProperty("--sticky-cta-height", bar.offsetHeight + "px"); };
@@ -10,12 +10,17 @@
       if ("ResizeObserver" in window) new ResizeObserver(size).observe(bar);
       else window.addEventListener("resize", size);
       // ファーストビュー（ヒーロー内のCTA）が見えている間は固定CTAを隠す
-      var hero = document.querySelector(".hero");
-      if (hero && "IntersectionObserver" in window) {
-        new IntersectionObserver(function (es) { bar.classList.toggle("is-hidden", es[0].isIntersecting); }).observe(hero);
+      // ファーストビュー・よくある質問・最後の登録ボタン・フッターが見えている間は固定ボタンを隠す（本文やFAQに重ねない）
+      if ("IntersectionObserver" in window) {
+        var vis = new Set();
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) vis.add(e.target); else vis.delete(e.target); });
+          bar.classList.toggle("is-hidden", vis.size > 0);
+        });
+        document.querySelectorAll(".hero, .mid-cta, #faq, .final, .lp-footer").forEach(function (el) { io.observe(el); });
       }
     }
-    // クリック計測（GA4設定時のみ）。外部への遷移クリックであり、登録完了ではない。
+    // クリック計測（GA4設定時のみ）。登録フォームへ移るクリックであり、登録完了ではない（完了数はオートビズ側の登録数で確認する）。
     document.addEventListener("click", function (e) {
       var a = e.target.closest("[data-cta]");
       if (a && typeof window.gtag === "function") {

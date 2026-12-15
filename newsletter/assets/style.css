@@ -844,3 +844,34 @@ details.more .course-list{display:block;gap:0}
 .voice-list li{border:1px solid var(--line);border-top:3px solid var(--gold);background:#fff;padding:1em 1.1em}
 .voice-list p{margin:0 0 .6em;line-height:1.85;color:#222}
 .voice-name{display:block;font-size:.8rem;color:#8a6c30;letter-spacing:.04em}
+
+/* 2026-12 販売導線の修正：メルマガLP */
+.hero-mail .hero-inner{min-height:0}
+.hero-mail .hero-for{font-size:.95rem}
+.hero-mail h1{font-size:clamp(1.45rem,6.4vw,2.8rem);line-height:1.42;margin:.5rem 0 .55rem}
+.hero-mail h1 .h1-lead{display:block;color:var(--gold);font-size:1.08em;margin-bottom:.15em}
+.hero-mail .hero-text{font-size:clamp(.92rem,3.9vw,1.1rem);line-height:1.7}
+.hero-books{list-style:none;margin:.8rem 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.hero-books li{border:1px solid rgba(183,154,91,.75);color:#fff;padding:.32em .6em;font-size:.82rem;line-height:1.45;background:rgba(5,5,5,.35)}
+.hero-books li span{color:var(--gold);margin-right:.4em;font-family:var(--serif-en)}
+.hero-mail .hero-cta{flex-direction:column;align-items:stretch;gap:6px;margin-top:.9rem}
+.hero-mail .hero-cta .sub{margin:0;color:#fff;font-size:.82rem}
+.hero-mail .btn-hero{white-space:normal;line-height:1.45}
+@media (max-width:600px){.hero-mail .hero-inner{padding-block:1.1rem 1.4rem}}
+@media (min-width:900px){.hero-mail .hero-cta{max-width:30rem}.hero-books{max-width:34rem}}
+.gift-use{font-weight:500;line-height:1.8}
+.gift-more{margin-top:.6em;font-size:.9rem}
+.gift-more summary{cursor:pointer;color:#8a6c30}
+.gift-more p{margin:.4em 0 0}
+.excerpt-zoom{display:block;position:relative}
+.zoom-label{position:absolute;right:8px;bottom:8px;background:rgba(5,5,5,.78);color:#fff;font-size:.8rem;padding:.25em .7em}
+.ice-table{width:100%;border-collapse:collapse;margin:.6em 0 1em;font-size:.92rem;background:#fff}
+.ice-table th,.ice-table td{border:1px solid #d8d8d8;padding:.55em .6em;vertical-align:top;text-align:left;line-height:1.65}
+.ice-table thead th{background:#14202c;color:#fff;font-weight:500}
+.ice-table tbody th{white-space:nowrap;background:#f4f1ea}
+.ice-note{border-left:3px solid var(--gold);padding:.4em .9em;background:#fbf7ee}
+.ice-note b{display:block}
+
+.hero-mail .btn-hero,.mid-cta .btn,.final-cta .btn{white-space:normal;text-align:center;line-height:1.5;padding-left:1.2em;padding-right:1.2em;max-width:100%}
+.sp-br{display:none}
+@media (max-width:600px){.sp-br{display:inline}.mid-cta .btn,.final-cta .btn{width:100%}}
