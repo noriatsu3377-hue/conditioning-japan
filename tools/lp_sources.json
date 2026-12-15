@@ -1,5 +1,5 @@
 {
-  "pinned_at": "2026-12-15T17:21:43+09:00",
+  "pinned_at": "2026-12-15T17:37:27+09:00",
   "lps": {
     "conditioning-japan-free": {
       "dest": "newsletter",
@@ -8,8 +8,8 @@
     },
     "okinawa-retreat": {
       "dest": "retreat/okinawa",
-      "commit": "be854f25905a7af9dc9f9de6e2a30df9a0a7312c",
-      "committed": "2026-12-15T17:21:33+09:00 【確認用】沖縄LP：冒頭・料金欄に一般／ZERO MEMBERS両方の価格、申込ボタンを「二次募集に申し込む」にそろえ価格を外す、申込期間（日本時間）をボタン近くに、残席と全体定員を区別、手配前の情報欄、各体験で企画に活かせること、商品例の文言、JS無効時の固定文と問い合わせ先、契約成立の時点、納品・調整の記載を確認済みの範囲に"
+      "commit": "56905c959c6c3f4dee9c0f24daa27a6373f3a3f3",
+      "committed": "2026-12-15T17:37:24+09:00 【確認用】沖縄LP：残席の一文を外す"
     },
     "conditioning-japan-instructor": {
       "dest": "pro-members",
