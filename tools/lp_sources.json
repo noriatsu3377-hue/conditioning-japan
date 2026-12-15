@@ -1,5 +1,5 @@
 {
-  "pinned_at": "2026-12-15T15:24:20+09:00",
+  "pinned_at": "2026-12-15T16:41:12+09:00",
   "lps": {
     "conditioning-japan-free": {
       "dest": "newsletter",
@@ -13,8 +13,8 @@
     },
     "conditioning-japan-instructor": {
       "dest": "pro-members",
-      "commit": "609fb4baa73ecb3e13fa74f7d40298f5030eba10",
-      "committed": "2026-12-14T16:19:28+09:00 PRO members 12/23〜30のみ5,980円（日付で自動切替）"
+      "commit": "751b67230f2d4f2c7e1fc90cba3211d9f8a08023",
+      "committed": "2026-12-15T16:40:49+09:00 PRO members：12/23公開まで準備中の案内に差し替え（申込・決済ボタンを外す。元の内容は609fb4b）"
     },
     "zero-seminar-2027": {
       "dest": "zero-seminar-2027",
