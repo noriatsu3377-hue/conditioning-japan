@@ -30,3 +30,16 @@
   window.addEventListener('scroll', update, {passive:true});
   motion.addEventListener('change', () => { if(motion.matches) { hero?.style.removeProperty('--hero-offset'); document.querySelectorAll('.reveal-ready').forEach(el=>el.classList.add('is-visible')); } });
 })();
+
+// 受付状態の表示切替（data-start / data-end、日本時間）。案内先LPの受付状態と揃える
+(() => {
+  const run = () => {
+    const now = Date.now();
+    document.querySelectorAll('[data-stage-text]').forEach(el => {
+      const st = Date.parse(el.dataset.start), en = Date.parse(el.dataset.end);
+      const k = now < st ? 'before' : now >= en ? 'after' : 'open';
+      if (el.dataset[k] !== undefined) el.textContent = el.dataset[k];
+    });
+  };
+  run(); setInterval(run, 60000);
+})();
