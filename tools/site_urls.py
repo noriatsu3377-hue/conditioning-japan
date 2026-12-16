@@ -107,6 +107,22 @@ def check():
             t = open(fp, encoding='utf-8').read()
             if any(b in t for b in KNOWN_BASES if b != o):
                 problems.append(f'{f}：正規URLが {o} 以外')
+    # LPを取り込み直しても戻ってはいけない、12/16に直した内容
+    for pg in pages():
+        rel = os.path.relpath(pg, SITE)
+        h = open(pg, encoding='utf-8').read()
+        if 'G-KQJGGSBCJQ' not in h:
+            problems.append(f'{rel}：GA4タグ（G-KQJGGSBCJQ）がない')
+        if 'rel="icon"' not in h:
+            problems.append(f'{rel}：ファビコンの設定がない')
+    def has(rel, text, why):
+        fp = os.path.join(SITE, rel)
+        if os.path.exists(fp) and text not in open(fp, encoding='utf-8').read():
+            problems.append(f'{rel}：{why}（取り込み直しで戻った可能性）')
+    has('retreat/okinawa/index.html', '初日13:00現地集合', '初日13:00現地集合の表記がない')
+    has('education/index.html', '事前の受講条件なし（2日間とも参加できる方）', '極・美姿勢・内臓調整の受講条件の表記がない')
+    has('education/index.html', 'BASIC修了者（2日間とも参加できる方）', 'ADVANCEの受講条件の表記がない')
+    has('privacy/index.html', 'サイト内のページでは', 'プライバシーポリシーのGoogleアナリティクス記載が古い')
     if problems:
         print('点検で問題が見つかりました：\n  - ' + '\n  - '.join(problems), file=sys.stderr)
         sys.exit(1)
