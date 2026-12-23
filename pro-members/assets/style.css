@@ -811,3 +811,18 @@ html[data-phase="camp"] span.ph-camp{display:inline!important}
 html[data-phase="camp"] .ph-normal{display:none!important}
 html[data-phase="post"] .ph-notice{display:none!important}
 .price-note{margin-top:.4em;font-weight:700}
+
+/* 紹介動画（キャンペーン終了後は非表示） */
+.hero-pro .hero-videolink{margin:.9em 0 0}
+.hero-pro .hero-videolink a{color:#fff;text-decoration:underline;text-underline-offset:3px;font-size:.95rem}
+.intro-video{margin-top:var(--sp-5)}
+.intro-video-title{margin:0 0 .8em;color:var(--gold);font-size:clamp(1.1rem,1rem + .6vw,1.4rem);line-height:1.5;text-align:center}
+.intro-video-frame{position:relative;margin:0;aspect-ratio:16/9;background:#000;border:1px solid rgba(255,255,255,.18)}
+.intro-video-frame video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.intro-video-play{position:absolute;inset:0;margin:auto;width:76px;height:76px;border:0;border-radius:50%;background:rgba(0,0,0,.62);box-shadow:0 0 0 2px #fff inset;cursor:pointer;padding:0}
+.intro-video-play[hidden]{display:none}
+.intro-video-play span{position:absolute;top:50%;left:50%;transform:translate(-38%,-50%);border-style:solid;border-width:14px 0 14px 24px;border-color:transparent transparent transparent #fff}
+.intro-video-play:hover,.intro-video-play:focus-visible{background:rgba(183,154,91,.85)}
+.intro-video-play:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.intro-video-note{margin:.6em 0 0;text-align:center;font-size:.85rem;color:var(--text-sub)}
+html[data-phase="post"] .intro-video-only{display:none!important}

@@ -58,6 +58,7 @@
       <p class="hero-text"><span class="ph">状態を見て 選んで 確かめる</span><br><span class="ph">その判断を学ぶ</span><span class="ph">会員制コミュニティ</span><br><span class="ph hero-kind">PRO membersを始めました</span></p>
       <p class="hero-includes"><span class="ph">講座動画147本・</span><span class="ph">会員限定の記事・</span><span class="ph">月2回のZoom勉強会・</span><span class="ph">オフライン勉強会</span></p>
       <div class="hero-cta"><a class="btn btn-primary btn-hero" href="#about" data-cta="hero">くわしく見る</a><p class="hero-price"><span class="ph-normal">月額<strong>7,980円</strong>（税込）<span class="ph-notice"><br><span class="hero-campaign">12月23日〜30日のご登録は月額5,980円（この金額のまま永久に）</span></span></span><span class="ph-camp"><span class="price-was">通常 月額<s>7,980円</s></span><br><span class="price-camp-label">キャンペーン中</span> 月額<strong class="price-camp">5,980円</strong>（税込）<br><span class="hero-campaign">12月23日〜30日のご登録で<br>この金額のまま永久に続けられます</span></span><a class="hero-sublink" href="#pro" data-cta="hero-join">入会案内を見る</a></p></div>
+      <p class="hero-videolink intro-video-only"><a href="#intro-video" data-cta="hero-video">▶ 紹介動画を見る（約4分）</a></p>
     </div>
   </div>
 </section>
@@ -99,7 +100,15 @@
     <h2 class="h2" id="reason-title"><span class="ph">この手順を</span><br><span class="ph">続けて学べる場として</span><br><span class="ph">PRO membersを</span><span class="ph">始めました</span></h2>
     <p>一度のセミナーでは身につきにくい「状態を見て、対応を決める力」を、続けて学べる場にしました。</p>
     <p class="sign">CONDITIONING JAPAN 創設者　原口 慶篤</p>
-    <div class="mid-cta"><a class="btn btn-primary" href="#pro" data-cta="reason">入会案内・お申し込みへ</a><p class="sub"><span class="ph-normal">月額<strong>7,980円</strong>（税込）</span><span class="ph-camp">キャンペーン中 月額<strong>5,980円</strong>（税込）</span></p></div>
+    <div class="intro-video intro-video-only" id="intro-video">
+      <h3 class="intro-video-title">原口慶篤が語る、PRO membersを始めた理由</h3>
+      <figure class="intro-video-frame">
+        <video controls playsinline preload="none" poster="assets/video/cj-pro-members-intro-poster.jpg" width="1280" height="720" aria-label="原口慶篤が語る、PRO membersを始めた理由（4分14秒・字幕つき）" data-intro-video><source src="assets/video/cj-pro-members-intro.mp4" type="video/mp4"><p>お使いのブラウザでは動画を再生できません。</p></video>
+        <button type="button" class="intro-video-play" aria-label="動画を再生する" hidden><span aria-hidden="true"></span></button>
+      </figure>
+      <p class="intro-video-note">4分14秒・字幕つき（音声が出ます）</p>
+    </div>
+    <div class="mid-cta"><a class="btn btn-primary" href="#join" data-cta="reason">入会案内・お申し込みへ</a><p class="sub"><span class="ph-normal">月額<strong>7,980円</strong>（税込）</span><span class="ph-camp">キャンペーン中 月額<strong>5,980円</strong>（税込）</span></p></div>
   </div>
 </section>
 
@@ -313,6 +322,15 @@
 var t=Date.now(),a=Date.parse("2026-12-23T00:00:00+09:00"),b=Date.parse("2026-12-31T00:00:00+09:00");
 var ph=t<a?"pre":(t<b?"camp":"post");document.documentElement.setAttribute("data-phase",ph);
 if(ph==="camp"){document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll('a[href^="https://buy.stripe.com/"]').forEach(function(x){x.href=CAMP;});});}})();
+</script>
+<script>
+(function(){var v=document.querySelector("[data-intro-video]");if(!v)return;var b=v.parentNode.querySelector(".intro-video-play");
+var sent=false;function g(n){if(typeof window.gtag==="function")window.gtag("event",n,{video_title:"pro_members_intro"});}
+if(b){b.hidden=false;b.addEventListener("click",function(){v.play();});}
+v.addEventListener("play",function(){if(b)b.hidden=true;if(!sent){sent=true;g("video_start");}});
+v.addEventListener("ended",function(){g("video_complete");if(b)b.hidden=false;});
+v.addEventListener("pause",function(){if(b&&v.ended)b.hidden=false;});
+})();
 </script>
 <script src="assets/main.js" defer></script>
 </body>
