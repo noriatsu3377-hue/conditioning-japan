@@ -21,6 +21,44 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@300;400;500;700&family=Outfit:wght@200;300&display=swap">
 <link rel="stylesheet" href="assets/style.css">
+<style>
+:root{--campaign-bg:#171d23;--campaign-card:#232a30;--campaign-ink:#f9f6ec;--campaign-sub:#dfd9cb;--campaign-gold:#e2c98e;--campaign-border:#75664b}
+.campaign-hero-feature{margin:1.05rem 0;padding:.85rem .95rem;background:var(--campaign-bg);color:var(--campaign-ink);border:1px solid var(--campaign-border);border-left:4px solid var(--campaign-gold);box-shadow:0 6px 25px #0008;line-height:1.5}
+.campaign-hero-feature p{margin:0}
+.campaign-hero-feature .campaign-feature-head{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .6rem;color:var(--campaign-gold);font-size:.86rem;font-weight:700}
+.campaign-feature-head time{background:var(--campaign-gold);color:var(--campaign-bg);padding:.17rem .48rem;font-size:.77rem;white-space:nowrap}
+.campaign-feature-list{display:grid;gap:0;margin:.4rem 0 .25rem}
+.campaign-feature-list li{display:grid;grid-template-columns:5.2em minmax(0,1fr);align-items:baseline;gap:.25rem .5rem;border-top:1px solid #4c4740;padding:.36rem 0;font-size:.9rem;line-height:1.42;letter-spacing:.01em}
+.campaign-feature-list .feature-label{color:var(--campaign-gold);font-weight:700}
+.campaign-feature-list strong{font-size:clamp(1rem,.9rem + .45vw,1.19rem);font-weight:700;line-height:1.28}
+.campaign-feature-list small{display:inline-block;margin-left:.24rem;font-size:.78em;color:var(--campaign-sub);white-space:nowrap}
+.campaign-feature-link{display:inline-block;padding:.18rem 0;font-size:.87rem;color:var(--campaign-gold);font-weight:700;text-underline-offset:.25em}
+@media(max-width:420px){.campaign-feature-list li{grid-template-columns:4.65em minmax(0,1fr);gap:.2rem .42rem}.campaign-feature-list .feature-label{font-size:.82rem}.campaign-feature-list small{margin-left:.36rem}}
+.campaign-feature-link:focus-visible{outline:2px solid var(--campaign-gold)}
+.campaign-benefits{background:var(--campaign-bg);color:var(--campaign-ink);padding:clamp(1.75rem,4vw,3.75rem) 0}
+.campaign-benefits .container{max-width:960px}
+.campaign-benefits h2{font-weight:700;font-size:clamp(1.5rem,1.2rem + 1.45vw,2.5rem);line-height:1.4;letter-spacing:.035em}
+.campaign-deadline{color:var(--campaign-gold);font-weight:700;margin:0 0 .3rem;line-height:1.5;font-size:.92rem}
+.campaign-window{margin:.35rem 0 1rem;color:var(--campaign-sub);font-size:.9rem;line-height:1.65}
+.campaign-offers{display:grid;gap:.75rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.campaign-offer{background:var(--campaign-card);padding:1rem;border:1px solid #4c4740;line-height:1.55}
+.campaign-offer--gift{grid-column:1/-1;border:1px solid var(--campaign-border);border-left:4px solid var(--campaign-gold);background:var(--campaign-card);padding:clamp(1rem,3vw,1.55rem)}
+.campaign-offer h3{font-weight:700;letter-spacing:0;line-height:1.4}
+.campaign-offer p{margin:0}
+.campaign-offer .campaign-kicker{display:inline-block;background:var(--campaign-gold);color:var(--campaign-bg);padding:.21rem .55rem;font-weight:700;font-size:.87rem;margin:0 0 .5rem}
+.campaign-offer .campaign-gift-title{font-size:clamp(1.58rem,1.2rem + 1.45vw,2.35rem)}
+.campaign-gift-title small{font-size:.57em;display:inline-block}
+.campaign-reference{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 .55em;font-size:.92rem;color:var(--campaign-sub);margin:.35rem 0 .15rem!important}
+.campaign-reference-amount{white-space:nowrap}
+.campaign-reference strong{color:var(--campaign-gold);font-size:1.36em;font-weight:700;white-space:nowrap}
+.campaign-offer .campaign-value{margin:.35rem 0 .2rem;color:var(--campaign-gold);font-size:1.45rem;font-weight:700}
+.campaign-offer .campaign-value small{font-size:.56em;vertical-align:.2em}
+.campaign-offer .campaign-detail{color:var(--campaign-sub);font-size:.89rem;line-height:1.6}
+.campaign-benefits .campaign-link{margin:1rem 0 0;font-weight:700;color:var(--campaign-gold)}
+.campaign-join-note{background:var(--campaign-bg);color:var(--campaign-ink);border-left:3px solid var(--campaign-gold);padding:.65rem .8rem;margin:.75rem 0;line-height:1.6}
+.campaign-join-note a{color:var(--campaign-gold);font-weight:700}
+@media(max-width:580px){.campaign-offers{grid-template-columns:1fr}.campaign-offer{padding:.9rem}.campaign-offer--gift{grid-column:auto}}
+</style>
 <script>document.documentElement.classList.add("js")</script>
 
 
@@ -55,11 +93,49 @@
       <p class="hero-badge"><span class="hero-brand">コンディショニングジャパン協会</span><span class="hero-recruit">会員募集</span></p>
       <p class="hero-for"><span class="ph">トレーナー・整体師・</span><span class="ph">セラピストの方へ</span></p>
       <h1 id="hero-title"><span class="ph h1-brand">CONDITIONING JAPAN</span><br><span class="ph">PRO members</span></h1>
+      <aside class="campaign-hero-feature ph-camp" aria-label="年末ラストの入会特典">
+        <div class="campaign-feature-head"><span>年末ラストの入会三大特典</span><time datetime="2026-12-30T23:59:00+09:00">12/30 23:59まで</time></div>
+        <ul class="campaign-feature-list">
+          <li><span class="feature-label">プレゼント</span><span><strong>施術の方程式</strong><small>下肢編</small></span></li>
+          <li><span class="feature-label">月額優待</span><span><strong>月額5,980円</strong><small>通常7,980円</small></span></li>
+          <li><span class="feature-label">講座の優待</span><span><strong>対象20％OFF</strong><small>新春は最大50％OFF</small></span></li>
+        </ul>
+        <a class="campaign-feature-link" href="#campaign-benefits" data-cta="hero-campaign-benefits">三大特典の詳細を見る</a>
+      </aside>
       <p class="hero-text"><span class="ph">状態を見て 選んで 確かめる</span><br><span class="ph">その判断を学ぶ</span><span class="ph">会員制コミュニティ</span><br><span class="ph hero-kind">PRO membersを始めました</span></p>
       <p class="hero-includes"><span class="ph">講座動画147本・</span><span class="ph">会員限定の記事・</span><span class="ph">月2回のZoom勉強会・</span><span class="ph">オフライン勉強会</span></p>
       <div class="hero-cta"><a class="btn btn-primary btn-hero" href="#about" data-cta="hero">くわしく見る</a><p class="hero-price"><span class="ph-normal">月額<strong>7,980円</strong>（税込）<span class="ph-notice"><br><span class="hero-campaign">12月23日〜30日のご登録は月額5,980円（この金額のまま永久に）</span></span></span><span class="ph-camp"><span class="price-was">通常 月額<s>7,980円</s></span><br><span class="price-camp-label">キャンペーン中</span> 月額<strong class="price-camp">5,980円</strong>（税込）<br><span class="hero-campaign">12月23日〜30日のご登録で<br>この金額のまま永久に続けられます</span></span><a class="hero-sublink" href="#pro" data-cta="hero-join">入会案内を見る</a></p></div>
       <p class="hero-videolink intro-video-only"><a href="#intro-video" data-cta="hero-video">▶ 紹介動画を見る（約4分）</a></p>
     </div>
+  </div>
+</section>
+
+<section class="campaign-benefits ph-camp" id="campaign-benefits" aria-labelledby="campaign-benefits-title">
+  <div class="container">
+    <p class="campaign-deadline">入会締切 12月30日 23:59（日本時間）</p>
+    <h2 id="campaign-benefits-title">年末ラストの入会三大特典</h2>
+    <p class="campaign-window">2026年12月23日〜30日入会の方へ。期間中にすでに入会された方も、講座プレゼントの対象です。</p>
+    <ul class="campaign-offers">
+      <li class="campaign-offer campaign-offer--gift">
+        <p class="campaign-kicker">有料講座プレゼント</p>
+        <h3 class="campaign-gift-title">施術の方程式 <small>― 下肢編 ―</small></h3>
+        <p class="campaign-reference"><span>対面開催時の一般受講料</span><span class="campaign-reference-amount"><strong>22,000円</strong>（税込）</span></p>
+        <p>原口慶篤の実践講座を、入会特典としてお届けします。</p>
+      </li>
+      <li class="campaign-offer">
+        <h3>継続中の月額を据え置き</h3>
+        <p class="campaign-detail">通常月額7,980円（税込）</p>
+        <p class="campaign-value">月額5,980円 <small>（税込）</small></p>
+        <p class="campaign-detail">12月30日までの入会で、会員を継続している間はこの月額です。</p>
+      </li>
+      <li class="campaign-offer">
+        <h3>PRO会員のセミナー優待</h3>
+        <p class="campaign-detail">対象セミナーの受講料20％OFF</p>
+        <p class="campaign-value"><small>新春</small> 最大50％OFF</p>
+        <p class="campaign-detail">1月23日〜30日の先行募集で、対象11講座から4講座以上申し込む場合。</p>
+      </li>
+    </ul>
+    <p class="campaign-link"><a href="#pro" data-cta="campaign-benefits-join">入会案内・お申し込みへ</a></p>
   </div>
 </section>
 
@@ -247,6 +323,7 @@
       <div class="ph-camp"><p class="price-was">通常 月額<s>7,980円</s>（税込）</p>
       <p class="price-main"><span class="price-camp-label">キャンペーン中</span><br>月額<strong class="price-camp">5,980円</strong><span class="sub">（税込）</span></p></div>
       <p class="campaign-note ph-camp"><strong>2026年12月23日〜30日に<br>ご登録の方は この金額のまま<br>永久に続けられます</strong><br><span class="sub">退会後にもう一度入会される場合は、月額7,980円（税込）になります</span></p>
+      <p class="campaign-join-note ph-camp"><strong>12月30日23:59まで</strong>の入会で「施術の方程式 ― 下肢編 ―」をプレゼント。<a href="#campaign-benefits" data-cta="offer-campaign-details">入会三大特典を見る</a></p>
       <p>トレーナー・整体師・セラピストなど、お客様の身体に関わる仕事をしている方へ。</p>
       <h4 class="h4">月額に含まれるもの</h4>
       <ul class="checklist">
