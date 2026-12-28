@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="96" height="48" viewBox="0 0 96 48">
+  <defs>
+    <g id="r" stroke="#c79e4c" fill="none" stroke-width="1.4">
+      <path d="M-37-6a48 48 0 0 1 74 0 M-30-3a40 40 0 0 1 60 0 M-23 0a32 32 0 0 1 46 0 M-16 3a24 24 0 0 1 32 0 M-9 6a16 16 0 0 1 18 0"/>
+    </g>
+  </defs>
+  <use xlink:href="#r" x="0" y="0"/><use xlink:href="#r" x="96" y="0"/>
+  <use xlink:href="#r" x="48" y="24"/><use xlink:href="#r" x="0" y="48"/><use xlink:href="#r" x="96" y="48"/><use xlink:href="#r" x="48" y="72"/>
+</svg>
