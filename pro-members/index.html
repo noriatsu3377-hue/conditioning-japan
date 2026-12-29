@@ -396,9 +396,54 @@
 <div class="sticky-cta is-shown" data-sticky-cta><a class="btn btn-primary" href="https://buy.stripe.com/8x200caPN0nm22L0YE3VC01" rel="noopener" data-cta="sticky">PRO membersに申し込む</a></div>
 <script>
 (function(){var CAMP="https://buy.stripe.com/bJecMYbTR3zy6j1fTy3VC02";
-var t=Date.now(),a=Date.parse("2026-12-23T00:00:00+09:00"),b=Date.parse("2026-12-31T00:00:00+09:00");
-var ph=t<a?"pre":(t<b?"camp":"post");document.documentElement.setAttribute("data-phase",ph);
-if(ph==="camp"){document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll('a[href^="https://buy.stripe.com/"]').forEach(function(x){x.href=CAMP;});});}})();
+const december=Date.parse("2026-12-23T00:00:00+09:00"),regular=Date.parse("2026-12-31T00:00:00+09:00");
+const open=Date.parse("2027-01-12T00:00:00+09:00"),end=Date.parse("2027-01-16T00:00:00+09:00");
+const form="https://c-japan.jp/newyear/?entry=pro#pro";
+const direct=Array.from(document.querySelectorAll('a[href^="https://buy.stripe.com/"]'),a=>[a,a.href,a.innerHTML]);
+const originals=new Map();
+function replaceView(query,html){
+  document.querySelectorAll(query).forEach(el=>{
+    if(!originals.has(el))originals.set(el,el.innerHTML);
+    el.innerHTML=html;
+  });
+}
+const rate='新春 月額<strong>5,980円</strong>（税込）';
+const terms='1月15日23:59（日本時間）までの申込受付完了で、後日の決済でも月額5,980円。継続中は同じ月額です。';
+let timer,phase;
+function sync(){
+  const now=Date.now();
+  const next=now<december?"pre":now<regular?"camp":now<open?"post":now<end?"newyear":"post";
+  clearTimeout(timer);
+  const boundary=[december,regular,open,end].find(t=>t>now);
+  if(boundary)timer=setTimeout(sync,Math.min(2147483600,boundary-now+20));
+  if(phase===next)return;
+  phase=next;
+  const ny=next==="newyear";
+  document.documentElement.setAttribute("data-phase",ny?"post":next);
+  if(!ny){
+    originals.forEach((html,el)=>el.innerHTML=html);
+    originals.clear();
+  }
+  for(const [a,base,label] of direct){
+    a.href=ny?form:next==="camp"?CAMP:base;
+    if(ny)a.textContent=a.dataset.cta==="header"?"新春申込":"月額5,980円で入会を申し込む";
+    else if(a.innerHTML!==label)a.innerHTML=label;
+  }
+  if(ny){
+    replaceView(".hero-price .ph-normal",rate+'<br><span class="hero-campaign">1月15日23:59までの受付で、継続中は同じ月額</span>');
+    replaceView(".mid-cta .ph-normal",rate);
+    replaceView(".ph-normal .price-main",'新春 月額<strong>5,980円</strong><span class="sub">（税込）</span>');
+    replaceView('.final-cta a[data-cta="pro"] + p',terms+'<br>新春フォームで受付後、事務局からメールで決済をご案内します。');
+    replaceView('.final-cta a[data-cta="final"] + p',rate+'<br>新春の申込フォームに移動します。お支払いは後日です。');
+    replaceView(".flow-steps > li:first-child",'<strong>1</strong>新春フォームでお申し込み後、事務局から届くメールに沿ってお支払いください。初回決済で入会が確定します。'+terms);
+  }
+}
+sync();
+window.addEventListener("pageshow",sync);
+window.addEventListener("focus",sync);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)sync()});
+document.addEventListener("click",e=>{if(e.target.closest('a[data-cta]'))sync()},true);
+})();
 </script>
 <script>
 (function(){var v=document.querySelector("[data-intro-video]");if(!v)return;var b=v.parentNode.querySelector(".intro-video-play");
