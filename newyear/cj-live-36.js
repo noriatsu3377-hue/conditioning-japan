@@ -1,0 +1,838 @@
+function startCampaign(c,editorPreview,clock) {
+  "use strict";
+  const el = id => document.getElementById(id);
+  const all = selector => [...document.querySelectorAll(selector)];
+  const pro = el("pro");
+  const annual = el("seminars-video");
+  const items = all(".schedule-item");
+  const chapters = all(".program .schedule-item");
+  const cards = all(".hero-offers .schedule-item");
+  const months = el("months");
+  const format = new Intl.NumberFormat("ja-JP");
+  const money = n => format.format(n) + "円";
+  const jst = new Intl.DateTimeFormat("en-CA", {
+    timeZone:"Asia/Tokyo", year:"numeric", month:"2-digit", day:"2-digit"
+  });
+  const discounted = (amount,rate) => Math.round(amount*(100-rate)/100);
+  const pick=selector=>document.querySelector(selector);
+  const write=(selector,value)=>{const tag=pick(selector);if(tag)tag.textContent=value};
+  const sale=c.offers, sub=sale.pro, lessons=sale["seminars-video"];
+  const jan=day=>"2027-01-"+String(day).padStart(2,"0");
+  const weekday=day=>"日月火水木金土"[new Date(Date.UTC(2027,0,day)).getUTCDay()];
+  const range=({start,end})=>"1/"+start+(start===end?"":"〜"+end);
+  const monthRange=({start,end})=>"1月"+start+"日"+(start===end?"":"〜"+end+"日");
+  const shortRates=a=>a[0]===a[3]?String(a[0]):a[0]+"〜"+a[3];
+  const specialPrice=discounted(c.specialBase,c.specialRate);
+  const okPrice=discounted(c.okinawaBase,c.okinawaRate);
+  const benefit=c.regular-c.pro;
+  const video={start:sub.end+1,end:lessons.start-1};
+  const hasPreview=video.start<=video.end;
+  const first=sale.special.start, last=lessons.end;
+  const specialOffer=(item)=>sale[item.id||item.getAttribute("href").slice(1)];
+  const locked=item=>specialOffer(item).state!=="auto";
+  const isEnded=(item,date)=>locked(item)||date>item.dataset.end;
+  const markDate=(item,day,value)=>{item.dateTime=jan(day);item.textContent=value};
+  const setDates=(selector,dates)=>{
+    const [from,to]=all(selector+" time");
+    markDate(from,dates.start,"1/"+dates.start);
+    markDate(to,dates.end,String(dates.end));
+    if(dates.start===dates.end)from.parentElement.replaceChildren(from);
+  };
+  for(const meta of all('meta[name="description"],meta[property="og:description"]')){
+    meta.content=meta.content.replace("1月4日から","1月"+first+"日から");
+  }
+  for(const [index,t] of all(".hero-period time").entries()){
+    const day=index?last:first,small=document.createElement("small");
+    markDate(t,day,"1."+day);small.textContent=weekday(day);t.append(small);
+  }
+  const feature=(id,part)=>'[data-feature="'+id+'"] '+part;
+  write(feature("before",".focus-kicker span:nth-child(2)"),monthRange({start:first,end:last}));
+  write(feature("after",".focus-kicker span:nth-child(2)"),"1月"+last+"日終了");
+  for(const item of items){
+    const o=specialOffer(item);
+    item.dataset.start=jan(o.start);item.dataset.end=jan(o.end);
+    if(item.dataset.preview)item.dataset.preview=jan(video.start);
+    if(item.matches(".hero-offer")){
+      item.querySelector(".hero-offer-date").textContent=range(o).replace("〜"," – ");
+    }else{
+      setDates("#"+item.id+" .ticket-period",o);
+      write(feature(item.id,".focus-kicker span:nth-child(2)"),monthRange(o));
+    }
+  }
+  if(hasPreview){
+    write(feature("video",".focus-kicker span:nth-child(2)"),monthRange(video));
+    write(feature("video",".focus-action strong"),"1月"+lessons.start+"日");
+    setDates(".milestones div:first-child",video);
+  }else{
+    pick(".milestones div:first-child").hidden=true;
+    pick('[data-feature="video"]').remove();
+  }
+  write(".milestones div:nth-child(2) dt",range(lessons));
+  for(const [i,t] of all("#annual-entry .booking-note time").entries()){
+    const day=i?lessons.end:lessons.start;
+    markDate(t,day,"1/"+day+"（"+weekday(day)+"）");
+  }
+  if(lessons.start===lessons.end)write("#annual-entry .booking-note","先行受付　1/"+lessons.start+"（"+weekday(lessons.start)+"）");
+  write("#dialog-enrol p","通常募集の受付状況にかかわらず、新春先行受付は"+range(lessons)+"です。");
+  write(feature("special","h2 strong"),c.specialRate);
+  write(".hero-video .hero-offer-value b",c.specialRate);
+  write(".hero-okinawa .hero-offer-value b",format.format(okPrice));
+  write(".hero-okinawa .hero-offer-note","一般・"+c.okinawaRate+"%OFFの例");
+  function example(id,label,amount,regular){
+    write("#"+id+" .price-label",label);
+    const strong=pick("#"+id+" .amount strong"),unit=document.createElement("small");
+    unit.textContent="円";
+    strong.replaceChildren(format.format(amount),unit);
+    write("#"+id+" .amount span",regular);
+  }
+  example("special","既存教材の価格例（最大"+c.specialRate+"%OFF）",specialPrice,"通常"+money(c.specialBase)+"の場合");
+  example("okinawa","一般1名・"+c.okinawaRate+"％OFFの場合",okPrice,"通常 "+money(c.okinawaBase));
+  write(feature("pro","h2 strong"),format.format(c.pro));
+  write(feature("pro",".focus-action strong"),"年間"+money(benefit*12));
+  write(".hero-pro .hero-offer-value b",format.format(c.pro));
+  write(".last-price strong",format.format(c.pro));
+  write("#last-chance .saving span","通常月額"+money(c.regular)+"より");
+  write("#last-chance .saving b","毎月"+money(benefit)+"お得。");
+  pick("#last-chance .limit").replaceChildren("退会するまで月額"+money(c.pro)+"で毎月自動更新。",document.createElement("br"),"1月"+(sub.end+1)+"日以降の新規入会は月額"+money(c.regular)+"です。");
+  pick("#pro-ended h4").replaceChildren("月額"+money(c.pro)+"での",document.createElement("br"),sub.state==="full"?"新春受付は満席です。":"新春受付は終了しました。");
+  write("#pro-ended p","新規入会は通常月額"+money(c.regular)+"（税込）です。期間中に入会された方は、継続中は月額"+money(c.pro)+"のままです。");
+  const endNotice=document.createElement("strong"),startNotice=document.createElement("strong");
+  endNotice.textContent="1/"+sub.end+"まで";startNotice.textContent="1/"+lessons.start+"から";
+  el("pro-window").replaceChildren("月額"+money(c.pro)+"の入会は",endNotice,"。",document.createElement("br"),"講座の先行受付は、その後の",startNotice,"です。");
+  all("#savings dd").forEach((d,i)=>d.textContent=money(benefit*12*[1,3,5][i]));
+  write("#savings p","通常月額"+money(c.regular)+"と新春月額"+money(c.pro)+"で、それぞれ同じ期間継続した場合の会費の差額です。");
+  all("#dues input").forEach((input,i)=>{
+    const amount=i?c.regular:c.pro;
+    input.value=String(amount);
+    input.nextElementSibling.textContent=(i?"通常 ":"新春 ")+money(amount);
+  });
+  write("#conditions","月額"+money(c.pro)+"の新春入会は"+range(sub)+"。会費は毎月自動更新です。月数は試算用です。優待の適用条件は先行受付時にご確認ください。");
+  write("#dues-timing a","月額"+money(c.pro)+"の入会は1/"+sub.end+"まで");
+  const icDate=d=>jan(d).replaceAll("-","");
+  const stamp=new Date().toISOString().slice(0,19).replace(/[-:]/g,"")+"Z";
+  const calendar=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//CONDITIONING JAPAN//New Year 2027//JA",
+    "CALSCALE:GREGORIAN","BEGIN:VEVENT","UID:pro-members-20270112@c-japan.jp","DTSTAMP:"+stamp,
+    "DTSTART;VALUE=DATE:"+icDate(sub.start),"DTEND;VALUE=DATE:"+icDate(sub.end+1),
+    "SUMMARY:CJ PRO members｜月額"+money(c.pro).replaceAll(",","\\,")+"の最終受付",
+    "DESCRIPTION:"+monthRange(sub)+"（日本時間）","URL:https://c-japan.jp/newyear/#pro","TRANSP:TRANSPARENT",
+    "END:VEVENT","END:VCALENDAR",""].join("\r\n");
+  pick("#pro .calendar-file").href="data:text/calendar;charset=utf-8,"+encodeURIComponent(calendar);
+  const rateLabels=[c.general,c.member].map(shortRates);
+  all(feature("seminars-video",".focus-action strong")).forEach((t,i)=>t.textContent=rateLabels[i]+"%OFF");
+  write(".hero-seminars .hero-offer-value b",rateLabels[0]);
+  write(".hero-seminars .hero-offer-note","PRO会員 "+rateLabels[1]+"%OFF");
+  write(".breaks>p","対象は2〜12月の11講座。2講座なら、どちらも一般は"+c.general[1]+"％引き、PRO会員は"+c.member[1]+"％引きです。");
+  all("#tiers tbody tr").forEach((tr,i)=>tr.querySelectorAll("td").forEach((td,j)=>td.textContent=(i?c.member:c.general)[j]+"%"));
+  for(const li of all(".session")){
+    const amount=c.fees[li.querySelector("input").value];
+    li.dataset.base=String(amount);
+    li.querySelector(".base-cost .money").textContent=money(amount);
+  }
+  let lastDate = "";
+  let midnightTimer;
+  const subjectRows = all(".session").map(li => {
+    const checkbox = li.querySelector("input");
+    const cost = li.querySelector(".base-cost");
+    const single = document.createElement("small");
+    single.className = "price-context";
+    const pair = li.querySelector(".sale-cost");
+    pair.before(single);
+    return {checkbox, cost, single, pair, name: li.querySelector(".course-meta strong").textContent,
+      prices: [...pair.querySelectorAll("b")], amount: Number(li.dataset.base)};
+  });
+  const discountRows = all("#tiers tbody tr").map(row =>
+    [...row.querySelectorAll("td")].map(cell => parseInt(cell.textContent,10)));
+  const ratesFor = n => discountRows.map(values => values[Math.max(0,Math.min(n,4)-1)]);
+  const dues = () => Number(el("dues").querySelector(":checked").value);
+  for(let n=1;n<=12;n++) months.add(new Option("",String(n),n===3,n===3));
+  function updateMonths(){
+    for(const opt of months.options) opt.textContent = opt.value+"か月分　"+money(Number(opt.value)*dues());
+  }
+  function costLine(title,value,style){
+    const row=document.createElement("p");
+    row.className=style;
+    const label=document.createElement("span");
+    label.textContent=title;
+    const amount=document.createElement("strong");
+    amount.textContent=money(value);
+    row.append(label,amount);
+    return row;
+  }
+  function renderTotals(){
+    const selected = subjectRows.filter(r=>r.checkbox.checked);
+    const n=selected.length;
+    const [gRate,pRate]=ratesFor(n);
+    subjectRows.forEach(r=>{
+      const count=r.checkbox.checked ? n : 1;
+      const rates=ratesFor(count);
+      r.prices.forEach((b,i)=>{b.textContent=money(discounted(r.amount,rates[i]));});
+      r.single.textContent=count>1 ? count+"講座の新春価格" : "1講座の新春価格";
+    });
+    const floating=document.querySelector(".floating-totals");
+    el("breakdown").hidden = el("clear-picks").hidden = floating.hidden = !n;
+    el("bill-intro").hidden=!!n;
+    el("chosen-subjects").replaceChildren();
+    el("totals").replaceChildren();
+    el("comparison").replaceChildren();
+    updatePath(selected);
+    updateExtras(selected,gRate,pRate);
+    if(!n) {
+      el("with-dues").open=false;
+      return;
+    }
+    el("chosen-count").textContent=n+"講座を選択中";
+    for(const r of selected){
+      const token=document.createElement("button");
+      token.type="button";
+      token.textContent=r.checkbox.value+"月 ×";
+      token.setAttribute('aria-label',r.checkbox.value+"月 "+r.name+"を外す");
+      token.title=r.name+"を外す";
+      token.addEventListener("click",()=>{
+        const index=selected.indexOf(r);
+        undo=null;
+        r.checkbox.checked=false;
+        renderTotals();
+        (el("chosen-subjects").children[Math.min(index,n-2)] || el("try-pair")).focus({preventScroll:true});
+      });
+      el("chosen-subjects").append(token);
+    }
+    const sum=rate=>selected.reduce((acc,r)=>acc+discounted(r.amount,rate),0);
+    const general=sum(gRate), member=sum(pRate);
+    el("totals").append(costLine("単講座の通常料金合計",sum(0),"list-total"),
+      costLine("一般　"+gRate+"%OFF",general,"general-total"),
+      costLine("PRO会員　"+pRate+"%OFF",member,"pro-total"));
+    const note=document.createElement("p");
+    note.className="fee-note";
+    note.textContent="税込・PRO会費別。他の割引は含みません。";
+    el("totals").append(note);
+    el("float-count").textContent=n+"講座の内訳";
+    el("float-general").textContent=money(general);
+    el("float-member").textContent=money(member);
+    const fees=Number(months.value)*dues();
+    const total=member+fees;
+    const diff=general-total;
+    const diffText=document.createElement("p");
+    diffText.className="estimate-diff";
+    diffText.textContent=diff===0?"合計は同額です。":(diff>0?"PRO会費込み":"一般")+"の方が"+money(Math.abs(diff))+"安くなります。";
+    el("comparison").append(costLine("PRO会費込み",total,"pro-total"),diffText);
+  }
+  el("estimate").addEventListener("change",e=>{
+    if(e.target.name==="dues") updateMonths();
+    else if(e.target.name==="subject") undo=null;
+    else if(e.target!==months) return;
+    renderTotals();
+  });
+  // A preset changes only the comparison. Keep the previous choice available for undo.
+  const bundles=all("[data-bundle]");
+  const currentSet=()=>subjectRows.filter(r=>r.checkbox.checked).map(r=>r.checkbox.value);
+  let undo=null;
+  function applySet(values){
+    const allowed=!isEnded(annual,lastDate);
+    subjectRows.forEach(r=>{r.checkbox.checked=allowed&&values.includes(r.checkbox.value)});
+    renderTotals();
+    el("bill").scrollTop=0;
+  }
+  function updatePath(selected){
+    const key=selected.map(r=>r.checkbox.value).join(",");
+    const active=bundles.find(btn=>btn.dataset.bundle===key);
+    const ids=key.split(",");
+    bundles.forEach(btn=>btn.setAttribute("aria-pressed",String(btn===active)));
+    const needs=[];
+    if(ids.includes("10")) needs.push("10月は関節調整法 BASICの修了が必要です。");
+    if(ids.includes("12")) needs.push("12月はヘッドコンディショニング極の修了が必要です。");
+    if(ids.includes("10")&&ids.includes("9")||ids.includes("12")&&ids.includes("2")){
+      needs.push("同時申込の可否は、受付後に個別に確認します。");
+    }
+    const terms=[...needs];
+    if(ids.includes("9")&&ids.includes("10"))terms.push("通常のセット料金（440,000円）とは別の試算です。");
+    el("entry-terms").hidden=terms.length===0;
+    el("entry-terms").textContent=terms.join("");
+    el("path-view").hidden=!active;
+    el("restore-picks").hidden=undo===null;
+    el("try-head").textContent=selected.length?"選択中の"+selected.length+"講座を会費込みで比較する":"この講座を会費込みで比較する";
+    all("[data-course-set]").forEach(s=>s.hidden=s.dataset.courseSet!==key);
+    if(!active) return;
+    el("path-requires").hidden=!needs.length;
+    el("path-requires").textContent=needs.join("");
+  }
+  bundles.forEach(btn=>btn.addEventListener("click",()=>{
+    const old=currentSet();
+    if(old.join(",")===btn.dataset.bundle){
+      applySet(undo||[]);
+      undo=null;
+      el("restore-picks").hidden=true;
+    }else{
+      if(!undo || !bundles.some(b=>b.dataset.bundle===old.join(","))) undo=old;
+      applySet(btn.dataset.bundle.split(","));
+      if(btn.getBoundingClientRect().bottom>window.innerHeight*.53) el("paths").scrollIntoView({block:"start",behavior:"instant"});
+    }
+  }));
+  el("restore-picks").addEventListener("click",()=>{
+    const prior=undo || [];
+    undo=null;
+    applySet(prior);
+    bundles[0].focus({preventScroll:true});
+  });
+  el("try-pair").addEventListener("click",()=>{undo=null;applySet(["3","4"])});
+  el("clear-picks").addEventListener("click",()=>{
+    undo=null;
+    applySet([]);
+    el("try-pair").focus({preventScroll:true});
+  });
+  const head=subjectRows.find(r=>r.checkbox.value==="2");
+  const [gen,mem]=ratesFor(1).map(rate=>discounted(head.amount,rate));
+  el("example-general").textContent=money(gen);
+  el("example-member").textContent=money(mem);
+  el("example-gap").textContent=money(gen-mem);
+  function showDuesResult(){
+    const bill=el("bill");
+    const diff=el("comparison").getBoundingClientRect();
+    const top=bill.getBoundingClientRect().top;
+    // Scroll only as far as needed to show the difference and the fee selector.
+    bill.scrollTop=Math.max(0,bill.scrollTop+diff.bottom-top-bill.clientHeight+40);
+  }
+  function compareDues(e){
+    if(isEnded(annual,lastDate)) return;
+    e.preventDefault();
+    if(!currentSet().length) applySet(["2"]);
+    el("with-dues").open=true;
+    const bill=el("bill");
+    bill.focus({preventScroll:true});
+    if(window.matchMedia("(min-width:801px)").matches){
+      if(e.currentTarget===el("try-head")) el("estimate").scrollIntoView({behavior:"instant",block:"start"});
+      showDuesResult();
+    } else {
+      bill.scrollIntoView({behavior:"instant",block:"start"});
+      const overflow=el("comparison").getBoundingClientRect().bottom-window.innerHeight+28;
+      const maxShift=el("totals").getBoundingClientRect().top-bill.getBoundingClientRect().top;
+      if(overflow>0)window.scrollBy({top:Math.min(overflow,maxShift),behavior:"instant"});
+    }
+  }
+  el("try-head").addEventListener("click",compareDues);
+  document.querySelector(".path-prices a").addEventListener("click",compareDues);
+
+  // Only one feature is eligible. The video window does not accept applications.
+  function stageFor(today){
+    const active=chapters.find(a=>!locked(a)&&a.dataset.start<=today && today<=a.dataset.end);
+    if (active) return active.id;
+    if(!locked(annual)&&today>=annual.dataset.preview && today<annual.dataset.start) return "video";
+    return chapters.every(a=>isEnded(a,today))?"after":"before";
+  }
+  function updateSchedule(){
+    const now=previewDay?new Date(previewDay+"T12:00:00+09:00"):new Date();
+    const parts=Object.fromEntries(jst.formatToParts(now).map(p=>[p.type,p.value]));
+    const today=[parts.year,parts.month,parts.day].join("-");
+    // Re-evaluate at the next Japanese midnight, and when a sleeping tab returns.
+    clearTimeout(midnightTimer);
+    const next=Date.parse(today+"T00:00:00+09:00")+86400000;
+    if(!previewDay)midnightTimer=setTimeout(updateSchedule,Math.max(150,next-now.getTime()+50));
+    if(today===lastDate) return;
+    const init=!lastDate;
+    const wasClosed=isEnded(pro,lastDate);
+    lastDate=today;
+    const stage=stageFor(today);
+    const closed=isEnded(pro,today);
+    const final=isEnded(annual,today);
+    if(stage==="after"&&today<annual.dataset.end)write(feature("after",".focus-kicker span:nth-child(2)"),"受付終了");
+    all("#spotlight [data-feature]").forEach(band=>{
+      band.hidden=band.dataset.feature!==stage;
+      if(!band.hidden && band.querySelector("em")){
+        band.querySelector("em").textContent=today===el(stage).dataset.end?"本日最終日":"受付中";
+      }
+    });
+    for(const item of items){
+      const {start,end,preview}=item.dataset;
+      const active=!locked(item)&&start<=today && today<=end;
+      const ended=isEnded(item,today);
+      const video=preview && stage==="video";
+      if(active) item.setAttribute("aria-current","date");
+      else item.removeAttribute("aria-current");
+      const label=item.querySelector(".ticket-period dt, .hero-offer-caption");
+      let tag=label.querySelector(".phase");
+      if(active||ended||(video && item.matches(".hero-offer"))){
+        if(!tag){tag=document.createElement("span");label.append(tag);}
+        tag.className=ended?"phase ended":"phase";
+        tag.textContent=ended?(specialOffer(item).state==="full"?"満席":"受付終了"):active?(today===end?"本日最終日":"受付期間中"):"講座紹介期間";
+      }else if(tag) tag.remove();
+    }
+    for(const card of cards){
+      const ended=isEnded(card,today);
+      const caption=card.querySelector(".hero-offer-note");
+      if(!caption.dataset.normal)caption.dataset.normal=caption.textContent;
+      card.querySelector(".hero-offer-value").hidden=ended;
+      caption.textContent=ended ? (card.matches(".hero-pro")?"通常月額"+money(c.regular):"内容を見る") : caption.dataset.normal;
+    }
+    el("last-chance").hidden=closed;
+    el("pro-ended").hidden=!closed;
+    el("savings").hidden=closed;
+    pro.querySelector(".calendar-file").hidden=closed;
+    el("member-example").hidden=el("paths").hidden=final;
+    el("dues-timing").hidden=el("pro-window").hidden=closed;
+    el("founding-message").hidden=stage==="before"||final;
+    displayActions(stage);
+    const lineup=document.querySelector(".milestones");
+    lineup.hidden=annual.querySelector(".breaks").hidden=final;
+    lineup.children[0].classList.toggle("current",stage==="video");
+    lineup.children[1].classList.toggle("current",stage===annual.id);
+    annual.querySelector(".offer-button").textContent=final?"年間講座の日程を見る":"講座を選んで受講料を比べる";
+    el("sale-note").hidden=final;
+    el("pick-intro").hidden=final;
+    el("bill").hidden=final;
+    el("estimate").classList.toggle("ended",final);
+    for(const r of subjectRows){
+      r.checkbox.disabled=r.checkbox.hidden=r.pair.hidden=r.single.hidden=final;
+      r.cost.hidden=false;
+    }
+    if(init||wasClosed!==closed){
+      const radio=all("#dues input")[closed?1:0];
+      radio.checked=true;
+    }
+    if(closed) el("conditions").textContent="月額"+money(c.pro)+"は適用中の方のみです。新規入会は月額"+money(c.regular)+"です。月数は試算用で、会費は毎月自動更新です。優待の適用条件は先行受付時にご確認ください。";
+    if(final){
+      for(const r of subjectRows) r.checkbox.checked=false;
+      undo=null;
+    }
+    if(el("course-dialog").open) showLessonState();
+    updateMonths();
+    renderTotals();
+  }
+  el("with-dues").addEventListener("toggle",()=>{
+    if (el("with-dues").open && window.matchMedia("(min-width:801px)").matches){
+      showDuesResult();
+    }
+  });
+  // Both views use the same inputs so that pricing and the current selection stay in sync.
+  const list=document.querySelector(".months");
+  const jumps=el("jump-course");
+  const toolbar=document.querySelector(".catalog-tools");
+  const entries=all(".lessons li, .january");
+  toolbar.hidden=false;
+  function display(compact){
+    const edge=toolbar.getBoundingClientRect().bottom;
+    const visible=entries.find(row=>row.getBoundingClientRect().bottom>edge+35);
+    const before=visible?.getBoundingClientRect().top;
+    list.classList.toggle("compact",compact);
+    el("story-mode").setAttribute("aria-pressed",String(!compact));
+    el("list-mode").setAttribute("aria-pressed",String(compact));
+    if(!visible || visible===entries[0] && before>=edge) return;
+    // Keep the same lesson under the toolbar when the list changes height.
+    const offset=visible.getBoundingClientRect().top-Math.max(before,edge+10);
+    window.scrollBy({top:offset,behavior:"instant"});
+  }
+  el("story-mode").addEventListener("click",()=>display(false));
+  el("list-mode").addEventListener("click",()=>display(true));
+  jumps.addEventListener("change",()=>{
+    if(!jumps.value) return;
+    const row=el(jumps.value);
+    jumps.selectedIndex=0;
+    row.focus({preventScroll:true});
+    row.scrollIntoView({behavior:"instant",block:"start"});
+  });
+
+  // Show curriculum locally first. The ordinary enrolment pages have independent deadlines.
+  const dialog=el("course-dialog");
+  let viewed=null;
+  function showLessonState(){
+    const sale=!!viewed.checkbox && !isEnded(annual,lastDate);
+    el("dialog-enrol").hidden=el("dialog-add").hidden=!sale;
+    el("dialog-season").textContent=sale?"新春先行受付　"+range(lessons):viewed.checkbox?"年間セミナー":"1月開催・新春割引対象外";
+    el("dialog-add").textContent=viewed.checkbox?.checked?"選択中の講座に戻る":"この講座を選ぶ";
+    el("lesson-direct").textContent=lastDate<annual.dataset.start?"受付開始のお知らせを希望する":viewed.checkbox?.checked?"選択中の講座を申し込む":currentSet().length?"この講座も追加して申込フォームへ":"この講座の申込フォームへ";
+  }
+  if(typeof dialog.showModal==="function") for(const entry of entries){
+    const open=entry.querySelector(".lesson-open");
+    const original=entry.querySelector(".lesson-copy a");
+    open.hidden=false;
+    original.hidden=true;
+    open.addEventListener("click",()=>{
+      const t=entry.querySelector("template").content;
+      const need=entry.querySelector(".prereq");
+      viewed={entry,checkbox:entry.querySelector("input")};
+      el("dialog-title").textContent=entry.querySelector(".course-meta strong").textContent;
+      el("dialog-date").textContent=entry.querySelector("time").textContent+"　"+entry.querySelector(".course-day > span").textContent;
+      el("dialog-hour").textContent=t.querySelector("span").textContent;
+      el("dialog-need").hidden=!need;
+      el("dialog-need").textContent=need?.textContent||"";
+      el("dialog-steps").replaceChildren(t.querySelector("ol").cloneNode(true));
+      el("dialog-source").href=original.href;
+      showLessonState();
+      dialog.showModal();
+      dialog.scrollTop=0;
+    });
+  }
+  el("dialog-close").addEventListener("click",()=>dialog.close());
+  dialog.addEventListener("click",e=>{
+    if(e.target!==dialog) return;
+    const r=dialog.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
+  });
+  el("dialog-add").addEventListener("click",()=>{
+    if(!viewed.checkbox || isEnded(annual,lastDate))return;
+    if(!viewed.checkbox.checked){
+      undo=null;
+      viewed.checkbox.checked=true;
+      renderTotals();
+    }
+    dialog.close();
+    viewed.checkbox.focus({preventScroll:true});
+    const y=viewed.checkbox.getBoundingClientRect().bottom;
+    if(y>innerHeight-95 || y<150)viewed.checkbox.scrollIntoView({block:"center",behavior:"instant"});
+  });
+
+
+  // Only authenticated editor previews provide a simulated date; they cannot submit.
+  const previewDay=editorPreview&&/^2027-01-(?:0[1-9]|[12][0-9]|3[01])$/.test(clock)?clock:"";
+  const modal=el("signup-form"), form=el("cj-apply");
+  const labels={"special":"動画教材 Special Test","okinawa":"沖縄リトリート","pro":"PRO members","seminars-video":"年間セミナー"};
+  const actions={special:"動画教材を申し込む",okinawa:"沖縄リトリートに申し込む",pro:"月額"+money(c.pro)+"で入会を申し込む","seminars-video":"選んだ講座を申し込む"};
+  const notify="受付開始のお知らせを受け取る";
+  const dayLabel=d=>Number(d.slice(5,7))+"/"+Number(d.slice(8));
+  const dates=art=>art.dataset.start===art.dataset.end?dayLabel(art.dataset.start):dayLabel(art.dataset.start)+"〜"+dayLabel(art.dataset.end);
+  const node=(type,value)=>{const n=document.createElement(type);n.textContent=value;return n};
+  const currentRows=()=>subjectRows.filter(r=>r.checkbox.checked);
+  const intentFor=art=>isEnded(art,lastDate)?"ended":lastDate<art.dataset.start?"notify":"apply";
+  let draft=null,pending=false,previous=null;
+  if(editorPreview){
+    el("demo-banner").hidden=false;
+    el("demo-banner").textContent=(previewDay?dayLabel(previewDay):"今日")+"の表示見本　送信・保存なし";
+    el("demo-note").hidden=false;
+  }
+
+  function updateExtras(selected,gRate,pRate){
+    const n=selected.length;
+    const active=intentFor(annual)==="apply";
+    const f=el("float-count");
+    f.setAttribute("aria-label",n+"講座の受講料の内訳を確認する");
+    el("floating-apply").hidden=!active;
+    el("float-count").dataset.brief=n+"講座";
+    el("annual-form").textContent=active?(n?n+"講座の申込フォームへ":"受けたい講座を選ぶ"):notify;
+    el("seminar-shortcut").hidden=isEnded(annual,lastDate)||(active&&!n);
+    el("seminar-shortcut").textContent=active?actions[annual.id]:notify;
+    const box=el("bundle-note");
+    box.replaceChildren();
+    box.hidden=true;
+    if(n!==3)return;
+    const sum=rate=>selected.reduce((a,r)=>a+discounted(r.amount,rate),0);
+    const nextRates=ratesFor(4);
+    const options=subjectRows.filter(r=>!r.checkbox.checked&&!["10","12"].includes(r.checkbox.value)).map(r=>({
+      row:r, delta:[gRate,pRate].map((rate,i)=>sum(nextRates[i])+discounted(r.amount,nextRates[i])-sum(rate))
+    })).filter(o=>o.delta[0]<0||o.delta[1]<0).sort((a,b)=>a.row.amount-b.row.amount);
+    if(!options.length)return;
+    const {row,delta}=options[0],m=row.checkbox.value;
+    const describe=d=>d===0?"同額です":money(Math.abs(d))+(d<0?"下がります":"上がります");
+    box.hidden=false;
+    const label=node("a",m+"月 "+row.name+"の内容を見る");
+    label.href="#lesson-"+m;
+    box.append(node("strong",m+"月を加えると、4講座分の割引率が適用されます。"),
+      node("p","今の3講座の合計と比べて、一般は"+describe(delta[0])+"。PRO会員は"+describe(delta[1])+"。"),label);
+  }
+  function displayActions(stage){
+    const active=chapters.find(c=>intentFor(c)==="apply");
+    const ended=stage==="after",cta=document.querySelector(".top .signup");
+    cta.textContent=ended?"イベント":active?"申し込む":"受付案内";
+    cta.href=ended?"#event":"#apply";
+    if(ended){delete cta.dataset.launch;cta.removeAttribute("aria-haspopup");}
+    else cta.dataset.launch=active?.id||"menu";
+    for(const art of chapters){
+      const status=intentFor(art),open=status==="apply",id=art.id;
+      const button=art.querySelector(".offer-button[data-launch]");
+      if(button){button.hidden=status==="ended";button.textContent=open?actions[id]:notify}
+      const caption=document.querySelector('[data-caption="'+id+'"]');
+      caption.hidden=status==="ended";
+      caption.textContent=open?"送信後に受付番号を発行します。お支払いは後日です。":dayLabel(art.dataset.start)+"受付開始。今はお知らせの登録のみです。";
+    }
+    el("entry-guide").hidden=el("apply").hidden=ended;
+    const text=active?(active===annual?"講座を選んで申し込む":actions[active.id]):"お知らせを受け取る企画を選ぶ";
+    const headline=active?labels[active.id]+"　"+dayLabel(active.dataset.end)+"まで":stage==="video"?"年間セミナーは1/"+lessons.start+"から":"受付開始を見逃さないために";
+    const copy=active?"このページでお申し込みいただけます。お支払い方法は受付後にメールでご案内します。":"ご希望の企画の受付開始を、メールでお知らせします。お申し込みは受付期間中にこのページからどうぞ。";
+    el("routes-title").textContent=el("closing-title").textContent=headline;
+    el("route-caption").textContent=el("closing-copy").textContent=copy;
+    for(const id of ["primary-action","closing-action"]){
+      el(id).dataset.launch=active?.id||(stage==="video"?annual.id:"menu");
+      el(id).textContent=stage==="video"?notify:text;
+    }
+    el("pick-intro").textContent=active===annual?"気になる講座を選ぶと、受講料の合計が表示されます。選んだ講座はそのままお申し込みいただけます。":"気になる講座を選んで、一般とPRO会員の受講料を比較。"+range(lessons)+"にこのページで申し込めます。";
+    if(modal.open&&!pending&&draft&&intentFor(draft.art)!==draft.intent)expired();
+    if(modal.open&&!draft&& !el("entry-menu").hidden)openMenu();
+  }
+  function enterStep(name,section,title){
+    for(const id of ["entry-menu","cj-apply","entry-done"])el(id).hidden=id!==section;
+    el("entry-step").textContent=name;
+    el("entry-title").textContent=title;
+    if(!modal.open)modal.showModal();
+    modal.scrollTop=0;
+    el("entry-title").focus({preventScroll:true});
+  }
+  function expired(){
+    draft=null;
+    enterStep("新春初売り 2027","entry-done","受付状況が変わりました");
+    el("receipt-text").textContent="この内容は送信されていません。";
+    el("next-step").textContent="ページを更新し、最新の受付状況をご確認ください。";
+  }
+  function openMenu(){
+    const list=el("menu-items");list.replaceChildren();
+    for(const art of chapters){
+      const status=intentFor(art);if(status==="ended")continue;
+      const button=node("button","");button.type="button";
+      button.append(node("small",dates(art)),node("b",labels[art.id]),node("span",status==="apply"?"申込":"開始通知"));
+      button.addEventListener("click",()=>launch(art.id));list.append(button);
+    }
+    if(!list.children.length){modal.close();return;}
+    enterStep("新春初売り 2027","entry-menu","受付開始のお知らせ");
+  }
+  function fieldOn(id,on){
+    const area=el(id);area.hidden=!on;
+    area.querySelectorAll("input").forEach(r=>{r.disabled=!on;r.required=on});
+  }
+  function valueOf(key){return String(new FormData(form).get(key)||"").trim()}
+  function priceFor(){
+    if(draft.intent!=="apply")return null;
+    if(draft.art===pro)return c.pro;
+    if(draft.art!==annual||!valueOf("member"))return null;
+    const rate=ratesFor(draft.rows.length)[valueOf("member")==="一般"?0:1];
+    return draft.rows.reduce((a,r)=>a+discounted(r.amount,rate),0);
+  }
+  function changePrice(){
+    const amount=priceFor();
+    el("form-total").hidden=amount===null||draft.art!==annual;
+    if(amount!==null)el("form-total").textContent="受講料の目安　"+money(amount)+"（税込・会費別）";
+  }
+  form.addEventListener("change",e=>{if(e.target.name==="member")changePrice()});
+  function editForm(){
+    form.querySelector("#entry-input").hidden=false;
+    el("entry-review").hidden=el("entry-error").hidden=true;
+    const applying=draft.intent==="apply";
+    enterStep(applying?"お申し込み　1 / 2":"受付開始のお知らせ　1 / 2","cj-apply",labels[draft.art.id]);
+  }
+  function selectLessons(){
+    if(modal.open)modal.close();
+    el("paths").scrollIntoView({block:"start",behavior:"instant"});
+    bundles[0].focus({preventScroll:true});
+  }
+  const requestEntry=(data,signal)=>fetch(form.action,{method:"POST",headers:{"Content-Type":"application/json","X-CJ-Form":"2027"},
+    credentials:"same-origin",body:JSON.stringify(data),signal,redirect:"error"});
+  let connection;
+  async function checkConnection(id){
+    if(editorPreview||location.origin!=="https://c-japan.jp")return;
+    const offline=el("form-offline");
+    el("form-alternative").href="https://cj-new-year-2027.betterbracelet129.chatgpt.site/?entry="+encodeURIComponent(id)+"#"+id;
+    if(form.dataset.connection==="ready")return;
+    connection?.abort();
+    const controller=connection=new AbortController(), timer=setTimeout(()=>controller.abort(),10000);
+    form.dataset.connection="checking";
+    offline.hidden=true;
+    try{
+      const res=await requestEntry({action:"availability"},controller.signal);
+      if(!res.ok||(await res.json()).ready!==true)throw new Error();
+      if(connection===controller)form.dataset.connection="ready";
+    }catch{
+      if(connection===controller){offline.hidden=false;form.dataset.connection="unavailable";}
+    }finally{clearTimeout(timer);}
+  }
+  function launch(id){
+    updateSchedule();
+    if(id==="menu"){openMenu();return;}
+    const art=el(id),intent=intentFor(art), apply=intent==="apply",sem=art===annual;
+    if(intent==="ended"){expired();return;}
+    const rows=sem?currentRows():[];
+    if(apply&&sem&&!rows.length){selectLessons();return;}
+    if(previous?.art!==art||previous?.intent!==intent)form.reset();
+    previous=draft={art,intent,rows};
+    el("offer-dates").textContent="受付期間　"+dates(art);
+    const desc={
+      special:"上肢編・下肢編からご希望を選べます。",
+      okinawa:"4/2〜4/4　沖縄開催・2泊3日",
+      pro:"月額"+money(c.pro)+"（税込）・毎月自動更新",
+      "seminars-video":rows.length?"選択した"+rows.length+"講座":"新春先行受付"
+    };
+    el("entry-summary").textContent=desc[id];
+    const cond={
+      special:money(specialPrice)+"は対象の既存教材の価格例です。教材ごとの金額はお支払い前にご案内します。",
+      okinawa:"一般1名の価格例は"+money(okPrice)+"（税込・"+c.okinawaRate+"%引き）。航空券、現地交通、宿泊、食事は別途です。",
+      pro:"継続中は同じ月額です。退会のご連絡は次回決済日の7日前までにメールでお願いします。お支払い済みの月の返金はありません。",
+      "seminars-video":"会員資格と受講条件の確認後に金額をご案内します。"+(rows.some(r=>r.checkbox.value==="7")?"7月合宿の交通・宿泊・食費は別途です。":"")
+    };
+    el("entry-policy").textContent=apply?cond[id]:dayLabel(art.dataset.start)+"の受付開始をメールでお知らせします。この登録で申込や席の確保は行われません。";
+    if(!apply&&art.id==="special")el("entry-summary").textContent="評価と手技の動画教材";
+    el("course-list").hidden=!rows.length;
+    el("form-picks").replaceChildren(...rows.map(r=>{
+      const row=r.checkbox.closest("li"),li=node("li","");
+      li.append(node("strong",r.name),node("span",row.querySelector("time").textContent+"　"+row.querySelector(".course-day > span").textContent));return li;
+    }));
+    fieldOn("name-row",apply);fieldOn("member-choice",apply&&sem);
+    fieldOn("material-choice",apply&&id==="special");
+    const eligibility=el("eligibility");eligibility.replaceChildren();
+    if(apply&&sem)for(const r of rows){
+      const m=r.checkbox.value;if(m!=="10"&&m!=="12")continue;
+      const f=node("fieldset",""),legend=(m==="10"?"関節調整法 BASIC":"ヘッドコンディショニング極")+"の修了状況";
+      f.append(node("legend",legend));const options=node("div","");options.className="radio-options";
+      for(const val of ["修了済み","未修了・要確認"]){
+        const l=node("label",""),radio=node("input","");radio.type="radio";radio.name="prior"+m;radio.required=true;radio.value=val;l.append(radio,val);options.append(l);
+      }
+      f.append(options,node("small","未修了の方は、受講や同時申込の可否を事務局からご連絡します。"));eligibility.append(f);
+    }
+    el("usage-note").textContent=apply?"入力情報は受付とご連絡に使用します。このフォームでの決済はありません。":"メールアドレスはこの企画の受付開始のご連絡に使用します。";
+    const privacy=node("a","プライバシーポリシー");
+    privacy.href="https://c-japan.jp/privacy/";privacy.target="_blank";privacy.rel="noopener";privacy.style.textDecoration="underline";
+    el("usage-note").append(" ",privacy);
+    changePrice();
+    editForm();
+    checkConnection(id);
+  }
+  all("[data-launch]").forEach(b=>b.addEventListener("click",e=>{
+    if(!b.dataset.launch)return;
+    e.preventDefault();launch(b.dataset.launch);
+  }));
+  el("edit-courses").addEventListener("click",selectLessons);
+  el("lesson-direct").addEventListener("click",()=>{
+    if(!viewed?.checkbox)return;
+    const r=viewed.checkbox;
+    dialog.close();
+    if(!r.checked){r.checked=true;undo=null;renderTotals()}
+    launch(annual.id);
+  });
+  function closeForm(){if(!pending)modal.close()}
+  el("entry-close").addEventListener("click",closeForm);
+  el("entry-return").addEventListener("click",closeForm);
+  modal.addEventListener("cancel",e=>{if(pending)e.preventDefault()});
+  modal.addEventListener("close",()=>{draft=null});
+  el("entry-edit").addEventListener("click",editForm);
+  function showError(text){
+    el("entry-error").textContent=text;
+    el("entry-error").hidden=false;
+    el("entry-error").scrollIntoView({behavior:"instant",block:"nearest"});
+  }
+  function review(){
+    const apply=draft.intent==="apply";
+    const name=valueOf("name"),email=valueOf("email");
+    if(apply&&(!name||/[<>\u0000-\u001f\u007f]/.test(name))){showError("お名前を確認してください。");form.elements.namedItem("name").focus();return}
+    if(!/^[^@\s]+@[^@\s.]+(?:\.[^@\s.]+)+$/.test(email)||email.includes("..")||email.startsWith(".")||email.includes(".@")||email.split("@")[0].length>64){showError("メールアドレスを確認してください。");form.elements.namedItem("email").focus();return}
+    const data={revision:c.revision,intent:draft.intent,offer:draft.art.id,email,website:valueOf("website"),consent:true};
+    const list=el("review-items");list.replaceChildren();
+    function item(label,value){list.append(node("dt",label),node("dd",value))}
+    if(apply&&draft.art.id==="special"){data.material=valueOf("material");item("希望教材",data.material)}
+    if(draft.art===annual){
+      data.months=draft.rows.map(r=>Number(r.checkbox.value));
+      if(apply){
+        data.member=valueOf("member");item("会員区分",data.member);
+        for(const m of [10,12])if(data.months.includes(m)){
+          data["prior"+m]=valueOf("prior"+m);item(m+"月の前提講座",data["prior"+m]);
+        }
+      }
+    }
+    if(apply){
+      data.name=name;data.price=priceFor();
+      if(data.price&&draft.art===annual)item("受講料の目安",money(data.price)+"（税込・会費別）");
+      item("お名前",name);
+    }
+    item("メール",email);
+    const payload=JSON.stringify(data);
+    if(draft.payload!==payload){draft.payload=payload;draft.data={...data,requestId:crypto.randomUUID()}}
+    el("review-note").textContent=apply?"送信後に受付番号を発行します。事務局が内容を確認し、手続き方法をメールでご案内します。送信時に決済や予約の確定は行いません。":"受付開始のお知らせのみを希望します。申込は受付期間中に別途必要です。";
+    el("entry-send").textContent=editorPreview?"完了画面を見る（送信なし）":apply?"この内容で申し込む":"お知らせを希望する";
+    el("entry-input").hidden=el("entry-error").hidden=true;
+    el("entry-review").hidden=false;
+    enterStep(apply?"お申し込み内容の確認　2 / 2":"お知らせ登録の確認　2 / 2","cj-apply",labels[draft.art.id]);
+  }
+  form.addEventListener("submit",async e=>{
+    e.preventDefault();
+    if(!draft||pending)return;
+    if(el("entry-review").hidden){review();return}
+    if(!draft.data||e.submitter!==el("entry-send"))return;
+    if(intentFor(draft.art)!==draft.intent){expired();return}
+    const btn=el("entry-send"),label=btn.textContent;
+    const applying=draft.intent==="apply",offer=labels[draft.art.id];
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+    try{
+      pending=true;el("entry-error").hidden=true;
+      el("entry-edit").disabled=btn.disabled=el("entry-close").disabled=true;
+      btn.textContent="受付中…";
+      let receipt="CJ-SAMPLE";
+      if(!editorPreview){
+        const res=await requestEntry(draft.data,controller.signal);
+        const result=await res.json();
+        if(!res.ok||!/^CJ-[A-F0-9]{12}$/.test(result.receipt)){
+          if(result.error==="date"){expired();return}
+          const errs={
+            changed:"受付内容が更新されました。ページを再読み込みして、最新の受付日程と料金をご確認ください。",
+            input:"入力内容を修正してください。メールアドレスは半角でご入力ください。",
+            duplicate:"同じメールアドレスで同じ内容の受付があります。変更については、事務局までご連絡ください。",
+            price:"受講料が変更されました。ページを読み直してご確認ください。",
+            limit:"送信が集中しています。時間をおいてお試しください。"
+          };
+          showError(errs[result.error]||"受付できませんでした。時間をおいて再度お試しください。");return;
+        }
+        receipt=result.receipt;
+      }
+      const annualSent=draft.art===annual;
+      form.reset();draft=previous=null;
+      if(annualSent&&applying){undo=null;applySet([])}
+      enterStep(editorPreview?"送信なしの見本":offer,"entry-done",applying?"お申し込みを受け付けました":"お知らせ希望を受け付けました");
+      el("receipt-text").textContent=(editorPreview?"受付番号の見本　":"受付番号　")+receipt;
+      el("next-step").textContent=applying?"受付番号をお控えください。事務局が内容を確認し、お支払いと手続きの方法をメールでご案内します。":"ご希望の企画の受付開始をメールでお知らせします。お申し込みは受付期間中にお願いします。";
+    }catch{showError("受付結果を確認できませんでした。通信を確認し、この画面のままもう一度お試しください。")}
+    finally{clearTimeout(timer);pending=false;el("entry-edit").disabled=btn.disabled=el("entry-close").disabled=false;btn.textContent=label;}
+  });
+  const directOffer=new URLSearchParams(location.search).get("entry");
+  if(!editorPreview&&Object.hasOwn(labels,directOffer)){
+    if(document.readyState==="complete")queueMicrotask(()=>launch(directOffer));
+    else window.addEventListener("load",()=>launch(directOffer),{once:true});
+  }
+  window.addEventListener("pageshow",()=>{updateSchedule(); updateMonths(); renderTotals()});
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)updateSchedule()});
+  window.addEventListener("focus",updateSchedule);
+  updateSchedule();
+}
+
+const cjFields=[{"id":"intro_portrait","selector":".portrait-frame img","kind":"image"},{"id":"intro_portrait_alt","selector":".portrait-frame img","kind":"text","attr":"alt"},{"id":"intro_headline","selector":"#hero-title .founding","kind":"text"},{"id":"intro_campaign","selector":"#hero-title .newyear","kind":"text"},{"id":"intro_focus_1","selector":"[data-feature=\"before\"] h2 span:nth-of-type(1)","kind":"text"},{"id":"intro_focus_2","selector":"[data-feature=\"before\"] h2 span:nth-of-type(2)","kind":"text"},{"id":"intro_lead","selector":"[data-feature=\"before\"] .focus-action p","kind":"text"},{"id":"intro_about","selector":"#founding-message","kind":"text"},{"id":"intro_thanks","selector":"[data-feature=\"after\"] .focus-action p","kind":"text"},{"id":"special_headline","selector":"#special .chapter-copy h4","kind":"text"},{"id":"special_body","selector":"#special .chapter-copy > p:nth-of-type(1)","kind":"text"},{"id":"special_description","selector":"#special .chapter-copy > p:nth-of-type(2)","kind":"text"},{"id":"special_photo","selector":"#special .chapter-photo img","kind":"image"},{"id":"special_photo_alt","selector":"#special .chapter-photo img","kind":"text","attr":"alt"},{"id":"special_caption","selector":"#special .chapter-photo figcaption","kind":"text"},{"id":"special_information","selector":"#special .price-note","kind":"text"},{"id":"special_thumbnail","selector":".hero-video .offer-cover img","kind":"image"},{"id":"special_focus_1","selector":"[data-feature=\"special\"] h2 span:nth-of-type(1)","kind":"text"},{"id":"special_lead","selector":"[data-feature=\"special\"] .focus-action p","kind":"text"},{"id":"special_guide","selector":"#special .supplement > p","kind":"text"},{"id":"special_guide_1","selector":"#special .guide dt:nth-of-type(1)","kind":"text"},{"id":"special_guide_2","selector":"#special .guide dt:nth-of-type(2)","kind":"text"},{"id":"special_guide_3","selector":"#special .guide dt:nth-of-type(3)","kind":"text"},{"id":"special_sample","selector":"#special .supplement img","kind":"image"},{"id":"special_sample_alt","selector":"#special .supplement img","kind":"text","attr":"alt"},{"id":"special_sample_caption","selector":"#special .supplement figcaption","kind":"text"},{"id":"okinawa_headline","selector":"#okinawa .chapter-copy h4","kind":"text"},{"id":"okinawa_body","selector":"#okinawa .chapter-copy > p:nth-of-type(1)","kind":"text"},{"id":"okinawa_description","selector":"#okinawa .chapter-copy > p:nth-of-type(2)","kind":"text"},{"id":"okinawa_photo","selector":"#okinawa .okinawa-scene img","kind":"image"},{"id":"okinawa_photo_alt","selector":"#okinawa .okinawa-scene img","kind":"text","attr":"alt"},{"id":"okinawa_photo2","selector":"#okinawa .trip-album > img:nth-of-type(1)","kind":"image"},{"id":"okinawa_photo2_alt","selector":"#okinawa .trip-album > img:nth-of-type(1)","kind":"text","attr":"alt"},{"id":"okinawa_photo3","selector":"#okinawa .trip-album > img:nth-of-type(2)","kind":"image"},{"id":"okinawa_photo3_alt","selector":"#okinawa .trip-album > img:nth-of-type(2)","kind":"text","attr":"alt"},{"id":"okinawa_thumbnail","selector":".hero-okinawa .offer-cover img","kind":"image"},{"id":"okinawa_focus_1","selector":"[data-feature=\"okinawa\"] h2 span:nth-of-type(1)","kind":"text"},{"id":"okinawa_sample_title","selector":"#trip-example .paper-heading h5","kind":"text"},{"id":"okinawa_plan","selector":"#trip-example dl > div:nth-of-type(1) > dd","kind":"text"},{"id":"okinawa_invitation","selector":"#trip-example dl > div:nth-of-type(3) > dd","kind":"text"},{"id":"okinawa_notice","selector":"#trip-example dl > div:nth-of-type(4) > dd","kind":"text"},{"id":"okinawa_agenda","selector":"#trip-example dl > div:nth-of-type(5) > dd","kind":"text"},{"id":"okinawa_scope","selector":"#trip-example .scope","kind":"text"},{"id":"pro_headline_1","selector":"#last-chance h4 span:nth-of-type(1)","kind":"text"},{"id":"pro_headline_2","selector":"#last-chance h4 span:nth-of-type(2)","kind":"text"},{"id":"pro_intro","selector":"#pro .learn p","kind":"text"},{"id":"pro_photo","selector":"#pro .chapter-photo img","kind":"image"},{"id":"pro_photo_alt","selector":"#pro .chapter-photo img","kind":"text","attr":"alt"},{"id":"pro_caption","selector":"#pro .chapter-photo figcaption","kind":"text"},{"id":"pro_thumbnail","selector":".hero-pro .offer-cover img","kind":"image"},{"id":"pro_focus_2","selector":"[data-feature=\"pro\"] h2 span:nth-of-type(2)","kind":"text"},{"id":"pro_seminars","selector":"#member-example h5","kind":"text"},{"id":"pro_transfer","selector":"#pro details:nth-of-type(2) p:nth-of-type(2)","kind":"text"},{"id":"seminars_video_headline","selector":"#seminars-video .chapter-copy h4","kind":"text"},{"id":"seminars_video_intro","selector":"#seminars-video .chapter-copy > p","kind":"text"},{"id":"seminars_video_photo","selector":"#seminars-video .chapter-photo img","kind":"image"},{"id":"seminars_video_photo_alt","selector":"#seminars-video .chapter-photo img","kind":"text","attr":"alt"},{"id":"seminars_video_caption","selector":"#seminars-video .chapter-photo figcaption","kind":"text"},{"id":"seminars_video_thumbnail","selector":".hero-seminars .offer-cover img","kind":"image"},{"id":"seminars_video_intro_1","selector":"[data-feature=\"video\"] h2 span:nth-of-type(1)","kind":"text"},{"id":"seminars_video_intro_2","selector":"[data-feature=\"video\"] h2 span:nth-of-type(2)","kind":"text"},{"id":"seminars_video_focus_1","selector":"[data-feature=\"seminars-video\"] h2 span:nth-of-type(1)","kind":"text"},{"id":"seminars_video_posture_title","selector":"[data-course-set=\"3,4,6\"] h4","kind":"text"},{"id":"seminars_video_posture_body","selector":"[data-course-set=\"3,4,6\"] > p","kind":"text"},{"id":"seminars_video_hands_title","selector":"[data-course-set=\"2,8,12\"] h4","kind":"text"},{"id":"seminars_video_hands_body","selector":"[data-course-set=\"2,8,12\"] > p","kind":"text"},{"id":"seminars_video_joints_title","selector":"[data-course-set=\"9,10\"] h4","kind":"text"},{"id":"seminars_video_joints_body","selector":"[data-course-set=\"9,10\"] > p","kind":"text"},{"id":"lesson_1_headline","selector":"#lesson-1 .lesson-copy h4","kind":"text"},{"id":"lesson_1_summary","selector":"#lesson-1 .lesson-copy .scene","kind":"text"},{"id":"lesson_1_photo1","selector":"#lesson-1 .practice > img:nth-of-type(1)","kind":"image"},{"id":"lesson_1_photo1_alt","selector":"#lesson-1 .practice > img:nth-of-type(1)","kind":"text","attr":"alt"},{"id":"lesson_2_headline","selector":"#lesson-2 .lesson-copy h4","kind":"text"},{"id":"lesson_2_summary","selector":"#lesson-2 .lesson-copy .scene","kind":"text"},{"id":"lesson_2_photo1","selector":"#lesson-2 .practice > img:nth-of-type(1)","kind":"image"},{"id":"lesson_2_photo1_alt","selector":"#lesson-2 .practice > img:nth-of-type(1)","kind":"text","attr":"alt"},{"id":"lesson_3_headline","selector":"#lesson-3 .lesson-copy h4","kind":"text"},{"id":"lesson_3_summary","selector":"#lesson-3 .lesson-copy .scene","kind":"text"},{"id":"lesson_3_photo1","selector":"#lesson-3 .practice > img:nth-of-type(1)","kind":"image"},{"id":"lesson_3_photo1_alt","selector":"#lesson-3 .practice > img:nth-of-type(1)","kind":"text","attr":"alt"},{"id":"lesson_3_photo2","selector":"#lesson-3 .practice > img:nth-of-type(2)","kind":"image"},{"id":"lesson_3_photo2_alt","selector":"#lesson-3 .practice > img:nth-of-type(2)","kind":"text","attr":"alt"},{"id":"lesson_4_headline","selector":"#lesson-4 .lesson-copy h4","kind":"text"},{"id":"lesson_4_summary","selector":"#lesson-4 .lesson-copy .scene","kind":"text"},{"id":"lesson_4_photo1","selector":"#lesson-4 .practice > img:nth-of-type(1)","kind":"image"},{"id":"lesson_4_photo1_alt","selector":"#lesson-4 .practice > img:nth-of-type(1)","kind":"text","attr":"alt"},{"id":"lesson_5_headline","selector":"#lesson-5 .lesson-copy h4","kind":"text"},{"id":"lesson_5_summary","selector":"#lesson-5 .lesson-copy .scene","kind":"text"},{"id":"lesson_5_photo1","selector":"#lesson-5 .practice > img:nth-of-type(1)","kind":"image"},{"id":"lesson_5_photo1_alt","selector":"#lesson-5 .practice > img:nth-of-type(1)","kind":"text","attr":"alt"},{"id":"lesson_5_photo2","selector":"#lesson-5 .practice > img:nth-of-type(2)","kind":"image"},{"id":"lesson_5_photo2_alt","selector":"#lesson-5 .practice > img:nth-of-type(2)","kind":"text","attr":"alt"},{"id":"lesson_6_headline","selector":"#lesson-6 .lesson-copy h4","kind":"text"},{"id":"lesson_6_summary","selector":"#lesson-6 .lesson-copy .scene","kind":"text"},{"id":"lesson_6_photo1","selector":"#lesson-6 .practice > img:nth-of-type(1)","kind":"image"},{"id":"lesson_6_photo1_alt","selector":"#lesson-6 .practice > img:nth-of-type(1)","kind":"text","attr":"alt"},{"id":"lesson_7_headline","selector":"#lesson-7 .lesson-copy h4","kind":"text"},{"id":"lesson_7_summary","selector":"#lesson-7 .lesson-copy .scene","kind":"text"},{"id":"lesson_7_photo1","selector":"#lesson-7 .practice > img:nth-of-type(1)","kind":"image"},{"id":"lesson_7_photo1_alt","selector":"#lesson-7 .practice > img:nth-of-type(1)","kind":"text","attr":"alt"},{"id":"lesson_8_headline","selector":"#lesson-8 .lesson-copy h4","kind":"text"},{"id":"lesson_8_summary","selector":"#lesson-8 .lesson-copy .scene","kind":"text"},{"id":"lesson_8_photo1","selector":"#lesson-8 .practice > img:nth-of-type(1)","kind":"image"},{"id":"lesson_8_photo1_alt","selector":"#lesson-8 .practice > img:nth-of-type(1)","kind":"text","attr":"alt"},{"id":"lesson_8_photo2","selector":"#lesson-8 .practice > img:nth-of-type(2)","kind":"image"},{"id":"lesson_8_photo2_alt","selector":"#lesson-8 .practice > img:nth-of-type(2)","kind":"text","attr":"alt"},{"id":"lesson_8_caption","selector":"#lesson-8 .practice figcaption","kind":"text"},{"id":"lesson_9_headline","selector":"#lesson-9 .lesson-copy h4","kind":"text"},{"id":"lesson_9_summary","selector":"#lesson-9 .lesson-copy .scene","kind":"text"},{"id":"lesson_9_photo1","selector":"#lesson-9 .practice > img:nth-of-type(1)","kind":"image"},{"id":"lesson_9_photo1_alt","selector":"#lesson-9 .practice > img:nth-of-type(1)","kind":"text","attr":"alt"},{"id":"lesson_9_caption","selector":"#lesson-9 .practice figcaption","kind":"text"},{"id":"lesson_10_headline","selector":"#lesson-10 .lesson-copy h4","kind":"text"},{"id":"lesson_10_summary","selector":"#lesson-10 .lesson-copy .scene","kind":"text"},{"id":"lesson_10_photo1","selector":"#lesson-10 .practice > img:nth-of-type(1)","kind":"image"},{"id":"lesson_10_photo1_alt","selector":"#lesson-10 .practice > img:nth-of-type(1)","kind":"text","attr":"alt"},{"id":"lesson_10_photo2","selector":"#lesson-10 .practice > img:nth-of-type(2)","kind":"image"},{"id":"lesson_10_photo2_alt","selector":"#lesson-10 .practice > img:nth-of-type(2)","kind":"text","attr":"alt"},{"id":"lesson_10_caption","selector":"#lesson-10 .practice figcaption","kind":"text"},{"id":"lesson_11_headline","selector":"#lesson-11 .lesson-copy h4","kind":"text"},{"id":"lesson_11_summary","selector":"#lesson-11 .lesson-copy .scene","kind":"text"},{"id":"lesson_11_photo1","selector":"#lesson-11 .practice > img:nth-of-type(1)","kind":"image"},{"id":"lesson_11_photo1_alt","selector":"#lesson-11 .practice > img:nth-of-type(1)","kind":"text","attr":"alt"},{"id":"lesson_11_caption","selector":"#lesson-11 .practice figcaption","kind":"text"},{"id":"lesson_12_headline","selector":"#lesson-12 .lesson-copy h4","kind":"text"},{"id":"lesson_12_summary","selector":"#lesson-12 .lesson-copy .scene","kind":"text"},{"id":"lesson_12_photo1","selector":"#lesson-12 .practice > img:nth-of-type(1)","kind":"image"},{"id":"lesson_12_photo1_alt","selector":"#lesson-12 .practice > img:nth-of-type(1)","kind":"text","attr":"alt"},{"id":"lesson_12_caption","selector":"#lesson-12 .practice figcaption","kind":"text"},{"id":"event_venue","selector":"#event .event-copy > p:nth-of-type(2)","kind":"text"}];
+(async()=>{
+ const demo=document.documentElement.dataset.editorPreview==="1"&&window.parent!==window;
+ const base=location.hostname==="c-japan.jp"?"https://cj-new-year-2027.betterbracelet129.chatgpt.site":"";
+ const signal=new AbortController(),timer=setTimeout(()=>signal.abort(),11000);
+ try{
+  let config,day="";
+  if(demo){
+    const state=window.parent.cjPreview();
+    config=state.data;day=state.day;
+    document.addEventListener("submit",e=>e.preventDefault(),true);
+    document.addEventListener("click",e=>{
+      const a=e.target.closest("a");
+      if(!a)return;
+      e.preventDefault();
+      const h=a.getAttribute("href");
+      if(h?.startsWith("#")&&!a.dataset.launch)document.getElementById(h.substring(1))?.scrollIntoView();
+    },true);
+  }else{
+   const res=await fetch(base+"/api/content?page=newyear",{credentials:"omit",cache:"no-store",signal:signal.signal});
+   if(!res.ok)throw Error();
+   config=await res.json();
+  }
+  const c=config;
+  for(const f of cjFields){
+    if(!Object.hasOwn(c.parts,f.id))continue;
+    const node=document.querySelector(f.selector),value=c.parts[f.id];
+    if(!node)continue;
+    if(f.kind==="image"){node.src=base+"/api/photo/"+encodeURIComponent(value)}
+    else if(f.attr==="alt")node.alt=value;
+    else{
+      const pieces=value.split("\n");
+      node.replaceChildren(...pieces.flatMap((line,i)=>i?[document.createElement("br"),line]:[line]));
+    }
+  }
+  startCampaign(c,demo,day);
+  document.documentElement.dataset.cjRevision=String(c.revision);
+  if(demo)window.parent.cjMounted(window);
+  else if(location.hash.length>1)document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:"instant"});
+ }catch{
+   if(demo){window.parent.cjFailed();return}
+   const message=document.createElement("section");
+   message.style.cssText="background:#fff8ed;text-align:center;padding:32px 16px;line-height:2";
+   const retry=document.createElement("button");
+   retry.className="button";retry.textContent="再読み込みする";retry.onclick=()=>location.reload();
+   message.append("最新の料金・受付状況を確認できません。通信環境をご確認ください。",document.createElement("br"),retry);
+   const home=document.createElement("a");
+   home.href="https://c-japan.jp/";home.textContent="CJ公式サイトへ";home.style.display="block";
+   message.append(home);
+   document.body.replaceChildren(document.querySelector(".cover")||document.createElement("div"),message);
+ }finally{clearTimeout(timer)}
+})();
