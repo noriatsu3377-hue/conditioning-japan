@@ -20,7 +20,7 @@
 <link rel="preload" href="assets/cj-mincho-34.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="festival-34.css">
 <link rel="preconnect" crossorigin href="https://cj-new-year-2027.betterbracelet129.chatgpt.site">
-<script src="cj-live-38.js" defer></script>
+<script src="cj-live-39.js" defer></script>
 <style>
 #special .st-prices{margin:12px 0 0;border-top:1px solid #c4ac87;text-align:left}
 #special .st-prices>div{display:flex;align-items:center;justify-content:space-between;gap:6px;border-bottom:1px solid #dfd1bc;padding:14px 0}
@@ -62,6 +62,45 @@
  #special .st-prices dt{font-size:.9rem}
  #special .st-prices small{font-size:.79rem}
 }
+
+#pro .pro-flow{margin:12px 0;border-bottom:1px solid #dacebb}
+#pro .pro-flow[open]{padding-bottom:15px}
+#pro .pro-flow p{margin:8px 0 0}
+#pro .pro-flow summary,#trip-guide summary,#coach-info summary{font-size:.95rem;text-align:left;min-height:46px}
+#pro-pair{padding:14px 16px;text-align:left}
+#pro-pair dl{margin:.6rem 0}
+#pro-pair dl div{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;margin:.25rem 0;flex-wrap:wrap;font-size:.9rem}
+#pro-pair dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+#pro-pair .gap{border-top:1px solid #dfd4bd;padding-top:7px}
+#pro-pair .gap strong{font-size:1.05rem;white-space:normal}
+#pro-pair summary{color:#70532d;cursor:pointer;font-size:.875rem;padding:11px 0 4px}
+#pair-detail,#pair-math{white-space:pre-line;font-weight:400;margin:6px 0 0;line-height:1.7}
+#pro-pair #pair-math,#pro-pair #pair-detail,#pro-pair #pair-names{font-size:.875rem}
+#coach-info{margin:0 0 1rem;width:100%;max-width:700px;text-align:left;border-block:1px solid #d6c8b1;line-height:1.8}
+#coach-info p,#coach-info blockquote{margin:.25rem 0 1rem;font-size:.94rem}
+#coach-info blockquote{border-left:2px solid #bf985c;padding-left:12px;color:#71241c}
+#coach-info cite{display:block;font-size:.82rem;font-style:normal;color:var(--muted);margin-top:4px}
+#annual-warning,#season-diff{font-size:.93rem;line-height:1.65;font-weight:700;color:var(--wine);margin-top:14px}
+#season-diff{padding:9px 11px;background:#faf3e3}
+#keep-selection,#signup-form #pre-send,#payment-timing,#copy-status,#signup-form #new-status,#trip-budget label,.prior-st{font-size:.9rem;line-height:1.7;margin:10px 0;text-align:left}
+#signup-form #new-status,#trip-sum{font-weight:700;color:var(--wine)}
+#signup-form #receipt-help{border-top:1px solid #d0b887;margin-top:15px;padding-top:4px}
+#copy-receipt{display:block;min-height:44px;color:var(--wine);background:transparent;border:none;font:600 .93rem var(--sans);padding:0;text-decoration:underline;text-underline-offset:5px}
+#signup-form #receipt-help a{display:inline-flex;align-items:center;min-height:44px;font-size:.94rem}
+#breakdown:has(#with-dues[open]) #season-diff{display:none}
+#pro #pro-pair details{margin:3px 0 0;padding:0}
+#pro #pro-pair summary{min-height:42px;margin:0;padding:8px 0}
+#pro #pro-pair .gap{margin:0 0 2px}
+#dues-timing a:after{content:none}
+#dues-timing a[aria-haspopup]{font-size:.95rem;min-height:44px;font-weight:700}
+#trip-guide,#trip-guide p,#trip-guide dl{text-align:left}
+#trip-guide a{font-size:.89rem}
+#trip-budget{margin:1rem 0;padding:.6rem 1rem;background:#faf4e8}
+#trip-budget input{border:1px solid #bdae92;border-radius:0;font-size:1rem;display:block;background:#fff;width:100%;height:45px;padding:8px;color:#342217}
+#trip-budget label,#trip-sum{display:block;margin:7px 0;line-height:1.65}
+#trip-sum{font-size:1rem}
+@media(min-width:801px){.annual .catalog-heading:has(#coach-info){display:flex;flex-direction:column;align-items:flex-start;gap:0}#coach-info{max-width:650px}}
+@media(max-width:365px){#pro-pair{padding:12px}#pro-pair dl div{font-size:.875rem}.top nav a.signup{font-size:.82rem}}
 </style>
 </head>
 <body>
@@ -237,13 +276,14 @@
             </dl>
             <p class="st-comparison">割引率は通常単品価格（1本44,000円）の合計と比較しています。</p>
             <p id="st-saving">全6本セットは新春単品6本の合計より26,400円お得。</p>
-            <p class="st-start">上肢編の新作2本は1月4日から視聴できます。</p>
+            <p class="st-start">1月4日から視聴できる新作は、上肢編の「問題集」と「手技一覧」です。</p>
             <p class="price-note">上肢編と下肢編、それぞれに評価法パターン集・問題集・手技一覧の3本を収録。</p>
           </div>
           <div class="chapter-actions">
             <a class="button offer-button" data-launch="special" href="#apply" aria-haspopup="dialog">受付開始のお知らせを希望する</a>
             <p class="terms-hint" data-caption="special"></p>
-            <details class="supplement"><summary>自分に合う教材を選ぶ</summary>
+            <details class="supplement"><summary>教材の選び方と購入済みの方へ</summary>
+              <aside class="prior-st"><b>以前にご購入の方へ</b><br>上肢編3本・全6本を予約購入した方は、新作が含まれている場合があります。購入履歴をご確認ください。</aside>
               <p>上肢編と下肢編に、それぞれ3つのパートがあります。今、指導で迷う場面から選べます。</p>
               <dl class="guide">
                 <dt>どのテストを選ぶか迷う方へ</dt><dd><b>評価法パターン集</b>で、テストの選び方と、結果を見るときの着眼点を学びます。</dd>
@@ -290,10 +330,10 @@
                 <div><dt>LINE告知文</dt><dd>次のレッスンは海で。朝のSUPに挑戦してみませんか？　初めての方も大歓迎です。</dd></div>
                 <div><dt>当日の進行表</dt><dd>集合・準備運動 → SUP体験 → 海辺でストレッチ → 振り返り・解散</dd></div>
               </dl>
-              <small>内容と金額は架空の例です。実際の企画はご希望に合わせて設計します。</small>
+              <small>同じ条件で年4回開催した場合、差し引きは年96,000円です。主催者の人件費・税金などを含まない架空の試算です。収益を保証するものではありません。</small>
             </div>
             <p class="scope">しおりや雨天時の変更案、現地の連携先もご案内します。募集・申込受付・代金の受け取りはご自身で行います。</p>
-            <a class="text-link" href="https://c-japan.jp/retreat/okinawa/#gain" target="_blank" rel="noopener noreferrer">サポートの範囲を詳しく見る</a>
+
           </details>
         </div>
         <div class="chapter-purchase">
@@ -305,8 +345,23 @@
           <div class="chapter-actions linked">
             <a class="button offer-button" data-launch="okinawa" href="#apply" aria-haspopup="dialog">受付開始のお知らせを希望する</a>
             <p class="terms-hint" data-caption="okinawa"></p>
-            <a class="notice-link" href="https://c-japan.jp/retreat/okinawa/#program" target="_blank" rel="noopener noreferrer">沖縄で過ごす3日間の内容を見る</a>
-            <p class="terms-hint">リンク先の12月募集と新春の受付は別です。</p>
+            <details class="supplement" id="trip-guide">
+              <summary>3日間の予定と旅費を確認する</summary>
+              <dl class="guide">
+                <dt>4/2（金）13時　沖縄県内に集合</dt><dd>海でのSUP体験と、運動前後のケアを実習します。</dd>
+                <dt>4/3（土）朝の実習と海での体験</dt><dd>沖縄の伝統的な木造船「サバニ」とSUPを体験します。</dd>
+                <dt>4/4（日）16時頃　解散予定</dt><dd>自分のお客様に合わせた企画を相談します。天候により行程が変わる場合があります。</dd>
+              </dl>
+              <div id="trip-budget">
+                <label for="travel-extra">往復交通費・宿泊費・食費などの見込み額（円）</label>
+                <input id="travel-extra" type="text" inputmode="numeric" maxlength="12" placeholder="合計額を入力" autocomplete="off">
+                <output id="trip-sum" for="travel-extra" aria-live="polite"></output>
+              </div>
+              <p>フォームの送信だけでは参加は確定しません。航空券などの手配前に、集合場所やキャンセル条件を事務局にご確認ください。</p>
+              <a class="text-link cj-contact" href="mailto:noriatsu3377@gmail.com">旅程・支払いについて相談する</a>
+              <a class="text-link" href="https://c-japan.jp/retreat/okinawa/#program" target="_blank" rel="noopener noreferrer">通常募集のページで現地の写真を見る</a>
+              <p>リンク先は別の募集です。新春のお申し込みは、会員の方もこのページの一律料金で承ります。</p>
+            </details>
           </div>
         </div>
       </div>
@@ -340,23 +395,27 @@
           <div class="chapter-actions linked">
             <a class="button offer-button" data-launch="pro" href="#apply" aria-haspopup="dialog">受付開始のお知らせを希望する</a>
             <p class="terms-hint" data-caption="pro"></p>
-            <div class="pro-flow"><h5>お支払いと入会の流れ</h5>
-            <p>フォームでのお申し込み後、受付番号が表示されます。事務局から届くメールに沿ってお支払いください。初回決済の完了で入会が確定します。</p>
-            <h5>ZERO MEMBERSの方へ</h5><p id="zero-switch-note">PRO membersの初回決済が完了した後、事務局がZERO MEMBERSの退会手続きを行います。ご自身での退会申請は不要です。</p></div>
+            <details class="supplement pro-flow" id="pro-flow"><summary>入会手続きとZEROからの切り替え</summary>
+            <p>受付後24時間以内に、事務局からお支払いの案内をメールでお送りします。初回決済の完了で入会が確定します。</p>
+            <h5>ZERO MEMBERSの方へ</h5><p id="zero-switch-note">PRO membersの初回決済が完了した後、事務局がZERO MEMBERSの退会手続きを行います。ご自身での退会申請は不要です。</p></details>
             <a class="notice-link calendar-file" href="CJ-PRO-2027.ics" download="CJ-PRO-2027.ics">受付期間をカレンダーに保存</a>
             <div class="member-example" id="member-example">
               <h5>年間セミナーもお考えの方へ</h5>
               <p id="pro-window">月額5,980円の申込受付は<strong>1/15まで</strong>。<br>講座の先行受付は、その後の<strong>1/23から</strong>です。</p>
-              <div class="fee-example">
-                <p>例　2月 ヘッドコンディショニング極</p>
-                <div><span>一般 <b id="example-general">198,000円</b></span><i aria-hidden="true">→</i><span>PRO <b id="example-member">154,000円</b></span></div>
-                <p class="gap">受講料の差は <strong id="example-gap">44,000円</strong><small>（会費別）</small></p>
-              </div>
-              <a class="estimate-link" id="try-head" href="#annual">この講座を会費込みで比較する</a>
+              <section class="fee-example" id="pro-pair">
+                <p id="pair-names">例　2月と8月の2講座を受ける場合</p>
+                <dl><div><dt>一般</dt><dd id="example-general"></dd></div>
+                  <div><dt>PRO＋会費12か月分</dt><dd id="example-member"></dd></div></dl>
+                <p class="gap" id="pair-gap"></p>
+                <details><summary>講座と金額の内訳</summary>
+                  <p id="pair-detail"></p><p id="pair-math"></p>
+                </details>
+              </section>
+              <a class="estimate-link" id="try-head" href="#bill">この2講座で会費も含めて比べる</a>
             </div>
             <div class="pro-resources">
               <a class="text-link" href="https://c-japan.jp/pro-members/#courses" target="_blank" rel="noopener noreferrer">PRO membersの講座内容を見る</a>
-              <p>新春価格を希望される方は、このページの申込フォームをご利用ください。12月限定の講座プレゼントは対象外です。</p>
+              <p id="pro-resources-note">新春の入会と講座のお申し込みは、このページで別々に受け付けます。</p>
             </div>
             <details class="supplement" id="savings"><summary>1年・3年・5年でいくらお得？</summary>
               <dl class="saved-amounts"><div><dt>1年</dt><dd>24,000円</dd></div><div><dt>3年</dt><dd>72,000円</dd></div><div><dt>5年</dt><dd>120,000円</dd></div></dl>
@@ -399,7 +458,7 @@
                 <tr><th scope="row">PRO会員</th><td>30%</td><td>35%</td><td>40%</td><td>50%</td></tr>
               </tbody>
             </table>
-            <p class="priority">このフォームでは新春割引を優先します。通常のZERO会員割引・再受講割引・セット料金との併用はできません。</p>
+            <p id="annual-warning"></p><p class="priority">このフォームでは新春割引を優先します。通常のZERO会員割引・再受講割引・セット料金との併用はできません。</p>
           </div>
           <div class="chapter-actions">
             <a class="button offer-button" href="#annual">講座を選んで受講料を比べる</a>
@@ -419,6 +478,11 @@
     </div>
     <div class="wrap">
       <div class="catalog-heading">
+        <details id="coach-info" class="supplement">
+          <summary>講師・原口慶篤と受講者の声</summary>
+          <p id="teacher-bio">ZERO式創設者。パーソナルトレーナー・整体師として12年以上、身体の評価と実技指導に携わる。2026年には東京・大阪・名古屋・埼玉でセミナーを開催。</p>
+          <blockquote>「見える視野が広がり、アプローチ出来る事が格段に増えました。」<cite>2026年のセミナー受講者の声（個人の感想です）</cite></blockquote>
+        </details>
         <p class="enrol-intro" id="pick-intro">気になる講座を選んで、一般とPRO会員の受講料を比較。<br>選択したまま、1/23〜30にこのページで申し込めます。</p>
 
       </div>
@@ -722,6 +786,7 @@
             <p id="chosen-count"></p>
             <div id="chosen-subjects" aria-label="選択中の講座"></div>
             <div id="totals" role="status" aria-atomic="true"></div>
+            <p id="season-diff" hidden></p>
             <p id="entry-terms" hidden></p><div id="bundle-note" hidden></div>
             <details id="with-dues">
               <summary>PROの会費も含めて比べる</summary>
@@ -741,7 +806,8 @@
               </div>
             </details>
           </div>
-          <p id="dues-timing"><a href="#pro">月額5,980円の申込受付は1/15まで </a></p>
+          <p id="dues-timing"><a href="#pro">月額5,980円の申込受付は1/15まで</a></p>
+          <p id="keep-selection" hidden></p>
           <div id="annual-entry">
             <p class="booking-note">先行受付　<time datetime="2027-01-23">1/23（土）</time>〜 <time datetime="2027-01-30">1/30（土）</time></p>
             <a class="button" data-launch="seminars-video" id="annual-form" href="#apply" aria-haspopup="dialog">受付開始のお知らせを希望する</a>
@@ -815,6 +881,8 @@
           <p class="st-comparison">割引率は通常単品価格（1本44,000円）の合計と比較しています。</p>
           <label class="st-select" hidden id="st-picker"><span id="st-question">教材名</span><select id="st-item" name="stItem" disabled></select></label>
           <p id="st-explain" hidden></p>
+          <p id="new-status" hidden></p>
+          <small class="bought">セットを予約購入済みの方は、購入履歴をご確認ください。</small>
         </fieldset>
         <fieldset id="member-choice" hidden>
           <legend>お申し込み時の会員区分</legend>
@@ -834,17 +902,23 @@
       </div>
       <div id="entry-review" hidden>
         <dl id="review-items"></dl>
-        <p id="review-note"></p>
+        <p id="review-note"></p><p id="pre-send"></p>
         <button class="button" type="submit" id="entry-send"></button>
         <button class="minor" type="button" id="entry-edit">入力内容を修正する</button>
       </div>
       <p id="entry-error" role="alert" hidden></p>
     </form>
     <div id="entry-done" hidden>
-      <p id="receipt-text"></p><p id="next-step"></p><button type="button" class="button" id="entry-return">企画に戻る</button>
+      <p id="receipt-text"></p><p id="next-step"></p>
+      <div id="receipt-help" hidden>
+        <button type="button" id="copy-receipt">受付控えをコピー</button>
+        <p id="copy-status" role="status"></p>
+        <p id="payment-timing"></p>
+        <a class="text-link cj-contact" href="mailto:noriatsu3377@gmail.com">受付について問い合わせる</a>
+      </div><button type="button" class="button" id="entry-return">企画に戻る</button>
     </div>
   </div>
 </dialog>
-<footer class="foot"><div class="wrap bar"><a class="brand" href="https://c-japan.jp/"><img src="assets/cj-logo.png" width="720" height="145" alt="CONDITIONING JAPAN"></a><a href="https://c-japan.jp/">CJ公式サイト</a></div></footer>
+<footer class="foot"><div class="wrap bar"><a class="brand" href="https://c-japan.jp/"><img src="assets/cj-logo.png" width="720" height="145" alt="CONDITIONING JAPAN"></a><a class="cj-contact" href="mailto:noriatsu3377@gmail.com">お問い合わせ</a></div></footer>
 </body>
 </html>
