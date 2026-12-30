@@ -20,7 +20,7 @@
 <link rel="preload" href="assets/cj-mincho-34.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="festival-34.css">
 <link rel="preconnect" crossorigin href="https://cj-new-year-2027.betterbracelet129.chatgpt.site">
-<script src="cj-live-39.js" defer></script>
+<script src="cj-live-40.js" defer></script>
 <style>
 #special .st-prices{margin:12px 0 0;border-top:1px solid #c4ac87;text-align:left}
 #special .st-prices>div{display:flex;align-items:center;justify-content:space-between;gap:6px;border-bottom:1px solid #dfd1bc;padding:14px 0}
@@ -93,14 +93,74 @@
 #pro #pro-pair .gap{margin:0 0 2px}
 #dues-timing a:after{content:none}
 #dues-timing a[aria-haspopup]{font-size:.95rem;min-height:44px;font-weight:700}
-#trip-guide,#trip-guide p,#trip-guide dl{text-align:left}
-#trip-guide a{font-size:.89rem}
-#trip-budget{margin:1rem 0;padding:.6rem 1rem;background:#faf4e8}
-#trip-budget input{border:1px solid #bdae92;border-radius:0;font-size:1rem;display:block;background:#fff;width:100%;height:45px;padding:8px;color:#342217}
-#trip-budget label,#trip-sum{display:block;margin:7px 0;line-height:1.65}
-#trip-sum{font-size:1rem}
 @media(min-width:801px){.annual .catalog-heading:has(#coach-info){display:flex;flex-direction:column;align-items:flex-start;gap:0}#coach-info{max-width:650px}}
 @media(max-width:365px){#pro-pair{padding:12px}#pro-pair dl div{font-size:.875rem}.top nav a.signup{font-size:.82rem}}
+
+/* New Year 2027 / course contents and fee comparison */
+#special .st-course{width:100%;grid-area:lessons;text-align:left;align-self:start}
+@media(min-width:801px){
+ #special .story{grid-template-areas:"header header" "photo copy" "lessons buy";grid-template-rows:auto auto 1fr}
+ #special .chapter-photo{position:static}
+ #special .chapter-photo img{aspect-ratio:1.55}
+ #special .chapter-copy{align-self:center}
+ #special .st-course{padding-top:30px}
+ #special .price-block{margin-top:30px}
+}
+.st-side h5{display:flex;align-items:baseline;gap:12px;color:var(--wine);font:800 1.38rem/1.4 var(--serif);padding:11px 0;border-bottom:1px solid var(--gold);margin:0}
+.st-side h5 span,.st-side h5 small{font:600 .91rem/1.6 var(--sans);color:var(--muted)}
+.st-side h5 small{margin-left:auto}
+.st-side + .st-side{margin-top:24px}
+.st-side dl div{border-bottom:1px solid #e5dcca;padding:12px 0;line-height:1.7}
+.st-side dt{display:flex;align-items:center;gap:9px;color:var(--ink);font:700 1.03rem/1.6 var(--sans)}
+.st-side dt em{color:var(--wine);font:700 .8rem/1.45 var(--sans);padding:0 5px;border:1px solid #c28773}
+.st-side dd{font-size:1rem;line-height:1.72;margin-top:3px;color:#564c3e}
+#special .st-view,#special .repeat-buyer{margin:14px 0 0;font-size:.91rem;text-align:left;line-height:1.75;color:var(--muted)}
+#special .st-view strong{color:var(--wine)}
+#special .price-note{margin-top:12px}
+#okinawa .retreat-more{display:block;background:#164942;color:white;text-align:center;line-height:1.6;letter-spacing:.01em;font:700 clamp(1rem,1.5vw,1.17rem)/1.6 var(--serif);border:1px solid #164942;outline:1px solid #cdb989;outline-offset:-6px;padding:19px 8px;margin:25px 0 4px;text-decoration:none}
+#okinawa .retreat-more span{display:block;margin-bottom:3px;color:#f7dfae;letter-spacing:.06em;font:600 .87rem/1.5 var(--sans)}
+#okinawa .retreat-more:is(:focus-visible,:hover){background:#0b3933;outline-color:white}
+#okinawa-apply{scroll-margin-top:14px}
+#okinawa .trip-policy,#okinawa .trip-date{font-size:.9rem;line-height:1.7;margin:12px 0 0}
+#okinawa #trip-finish{font-weight:700;color:var(--wine);margin:8px 0}
+#pro #member-example h5{margin-bottom:16px;text-align:left;text-wrap:balance}
+#pro #pro-pair{border-top:2px solid #a37c37;border-left:0;padding:19px 20px 10px;background:#fffefa}
+#pro-pair .fee-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0}
+#pro-pair .fee-tabs button{appearance:none;font:700 1rem/1.5 var(--sans);display:block;padding:9px 0;background:white;color:var(--wine);border:1px solid #ddc7ad;min-height:44px;cursor:pointer}
+#pro-pair .fee-tabs button[aria-pressed=true]{color:white;background:var(--wine);border-color:var(--wine)}
+#pro-pair .fee-results{display:block;text-align:center;margin-top:17px}
+#pro #pro-pair .fee-results p{text-align:center;text-wrap:balance}
+#pro #pro-pair #pair-names{font-size:.94rem;line-height:1.65;color:#5d4830}
+#pro #pro-pair #pair-title{margin:13px 0 0;font-size:1rem;line-height:1.5;color:var(--ink)}
+#pro #pro-pair #tuition-save{font-size:1.13rem;line-height:1.5;font-weight:700;color:var(--wine);margin:3px 0 15px}
+#pro #pro-pair #tuition-save strong{font:700 clamp(1.95rem,8vw,2.5rem)/1.35 var(--sans);letter-spacing:-.038em;margin-right:5px}
+#pro-pair dl{margin:0 0 13px}
+#pro-pair dl div{font-size:1rem;line-height:1.65}
+#pro-pair dl div:last-child{font-weight:700;color:var(--wine)}
+#pro #pro-pair .gap{padding:14px 0 9px;font-size:.95rem;line-height:1.7}
+#pro #pro-pair .gap strong{font-size:1.2rem}
+#pro #pro-pair details{border-top:1px solid #dfd4bd}
+#pro #pro-pair summary{font-size:.91rem}
+#pro #pro-window{margin:20px 0 12px;line-height:1.8;text-align:left}
+#pro #pro-window strong{color:var(--wine)}
+#pro #member-example .estimate-link{font-size:.95rem}
+#annual .lesson-copy .scene{font-size:1rem;line-height:1.84;text-wrap:pretty}
+#lesson-direct{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:800px){
+ #special .st-course{margin-top:18px}
+ #okinawa .chapter-copy,#special .chapter-copy{width:100%}
+ #special .st-side dl div{padding-block:10px}
+ #special .st-side + .st-side{margin-top:17px}
+ #pro #pro-pair{padding-inline:15px}
+ #pro-pair dl div{font-size:.93rem}
+}
+@media(max-width:370px){
+ .st-side h5{gap:7px}
+ #pro #pro-pair{padding-inline:10px}
+ #pro-pair dl div{font-size:.875rem}
+ #pro #pro-pair .gap{font-size:.87rem}
+}
+
 </style>
 </head>
 <body>
@@ -108,7 +168,7 @@
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="https://c-japan.jp/" aria-label="CONDITIONING JAPAN 公式サイト"><img src="assets/cj-logo.png" width="720" height="145" alt="CONDITIONING JAPAN"></a>
-    <nav aria-label="ページ内メニュー"><a href="#program">4企画<span>を比較</span></a><a href="#seminars-video">年間講座<span>と料金</span></a><a class="nav-event" href="#event">イベント</a><a class="signup" href="#entry-guide" data-launch="menu" aria-haspopup="dialog">受付案内</a></nav>
+    <nav aria-label="ページ内メニュー"><a href="#program">4企画<span>を比較</span></a><a href="#seminars-video">年間講座<span>と料金</span></a><a class="nav-event" href="#event">イベント</a><a class="signup" href="https://76auto.biz/bal-academy/registp/entryform130.htm" data-launch="newsletter">メルマガ</a></nav>
   </div>
 </header>
 <main>
@@ -144,10 +204,10 @@
       <div class="wrap focus-offer" data-feature="special" hidden>
         <div class="focus-copy">
           <p class="focus-kicker"><span>Special Test</span><span>1月4日〜7日</span><em>受付中</em></p>
-          <h2><span>評価から手技まで、</span><span>単品<strong>26,400</strong>円から。</span></h2>
+          <h2><span>全6本、遂に完成！</span><span>単品<strong>26,400</strong>円から。</span></h2>
         </div>
         <div class="focus-action">
-          <p>肩・肘・手首を扱う上肢編の新作2本は、<br>1月4日から視聴できます。</p>
+          <p>上肢編・下肢編、それぞれ3本。<br>評価から手技の選び方まで学べます。</p>
           <a class="button" href="#special">教材と実演を見る</a>
         </div>
       </div>
@@ -157,7 +217,7 @@
           <h2><span>沖縄で学ぶ</span><span><strong>2</strong>泊<strong>3</strong>日、最終募集。</span></h2>
         </div>
         <div class="focus-action">
-          <p>4月2日〜4日、沖縄で開催。<br>あなただけの企画書付き。</p>
+          <p>4月2日〜4日、沖縄で開催。<br>海と森で、SUPと手技の実習。</p>
           <a class="button" href="#okinawa">3日間の内容を見る</a>
         </div>
       </div>
@@ -212,7 +272,7 @@
         <a class="hero-offer hero-video schedule-item" href="#special" data-start="2027-01-04" data-end="2027-01-07">
           <span class="offer-cover"><img src="assets/program-seminars.webp" width="1000" height="667" alt=""><span class="hero-offer-date">1/4 – 7</span></span>
           <span class="hero-offer-caption">
-            <strong>動画教材</strong>
+            <strong>Special Test</strong>
             <span class="hero-offer-value"><b>26,400</b>円〜</span>
             <span class="hero-offer-note">最大50%OFF</span>
           </span>
@@ -243,9 +303,9 @@
         </a>
       </nav>
       <section id="entry-guide" class="entry-guide" aria-labelledby="routes-title">
-        <div><h3 id="routes-title">新春初売りのお申し込み</h3>
-        <p id="route-caption">各企画の受付期間に、このページでお申し込みいただけます。</p></div>
-        <a class="button" href="#apply" data-launch="menu" id="primary-action" aria-haspopup="dialog">受付開始のお知らせを希望する</a>
+        <div><h3 id="routes-title">受付開始を見逃さないために</h3>
+        <p id="route-caption">新春初売りの受付日程を、CJの無料メルマガでお知らせします。</p></div>
+        <a class="button" href="https://76auto.biz/bal-academy/registp/entryform130.htm" data-launch="newsletter" id="primary-action">無料メルマガに登録する</a>
       </section>
     </div>
   </section>
@@ -261,11 +321,12 @@
           <figcaption>Special Test &amp; New Conditioning</figcaption>
         </figure>
         <div class="chapter-copy">
-          <h4>「肩が痛いんです」<br>すぐに、肩をほぐしますか？</h4>
-          <p>腕を上げると、どこで痛むのか。どの動きで変わるのか。同じ「肩が痛い」でも、確かめたことによって次に選ぶ手技は変わります。</p>
-          <p>原口慶篤の実演を見ながら、テストの選び方と結果の見方を学びます。ケース問題で自分の見立てを試し、手技を選んだ理由まで確認できます。</p>
+          <h4>遂に完成！！<br>上肢編・下肢編、全6本。</h4>
+          <p>「腕を上げると肩が痛い」「階段を下りると膝が気になる」。まず何を確かめ、その結果からどの手技を選びますか？</p>
+          <p>原口慶篤の実演でテストを学び、ケース問題で自分の判断を試し、選んだ手技を動画で確かめる。上肢・下肢を同じ順序で学べる動画教材です。</p>
           <a class="film" href="https://youtu.be/Uedo6XU29JM" target="_blank" rel="noopener noreferrer">肩の評価を動画で見る<span>YouTube</span></a>
         </div>
+        <div class="st-course" aria-label="Special Test 全6本の内訳"><section class="st-side"><h5>上肢編<span>肩・肘・手首</span><small>全3本</small></h5><dl><div><dt>評価法パターン集編</dt><dd id="st-upper-1">腕を上げた時の痛み方から、次に何を確かめるかを学ぶ。</dd></div><div><dt>問題集編<em>新作</em></dt><dd id="st-upper-2">肩や肘のケースを読み、自分ならどのテストを選ぶか考える。</dd></div><div><dt>手技編<em>新作</em></dt><dd id="st-upper-3">評価結果に合わせて手技を選び、原口の手の当て方や動かし方を追う。</dd></div></dl></section><section class="st-side"><h5>下肢編<span>股関節・膝・足部</span><small>全3本</small></h5><dl><div><dt>評価法パターン集編</dt><dd id="st-lower-1">股関節・膝・足部に加え、脊柱の動きとの関係をテストで確かめる。</dd></div><div><dt>問題集編</dt><dd id="st-lower-2">年齢や仕事、運動歴の異なる全50問。次の一手を考え、解説と見比べる。</dd></div><div><dt>手技編</dt><dd id="st-lower-3">70種類の手技を収録。何を根拠にその手技を選ぶか、実演で確かめる。</dd></div></dl></section><p class="st-view">上肢編の新作2本は<strong>1月4日から視聴可能</strong>です。</p></div>
         <div class="chapter-purchase">
           <div class="price-block">
             <p class="price-label">Special Test 新春価格（税込）</p>
@@ -276,23 +337,21 @@
             </dl>
             <p class="st-comparison">割引率は通常単品価格（1本44,000円）の合計と比較しています。</p>
             <p id="st-saving">全6本セットは新春単品6本の合計より26,400円お得。</p>
-            <p class="st-start">1月4日から視聴できる新作は、上肢編の「問題集」と「手技一覧」です。</p>
-            <p class="price-note">上肢編と下肢編、それぞれに評価法パターン集・問題集・手技一覧の3本を収録。</p>
+            <p class="price-note">1本から選べます。ひとつの部位を通して学ぶなら3本セット、上肢も下肢も学ぶなら全6本セットです。</p>
           </div>
           <div class="chapter-actions">
-            <a class="button offer-button" data-launch="special" href="#apply" aria-haspopup="dialog">受付開始のお知らせを希望する</a>
+            <a class="button offer-button" data-launch="special" href="https://76auto.biz/bal-academy/registp/entryform130.htm">無料メルマガに登録する</a>
             <p class="terms-hint" data-caption="special"></p>
-            <details class="supplement"><summary>教材の選び方と購入済みの方へ</summary>
-              <aside class="prior-st"><b>以前にご購入の方へ</b><br>上肢編3本・全6本を予約購入した方は、新作が含まれている場合があります。購入履歴をご確認ください。</aside>
-              <p>上肢編と下肢編に、それぞれ3つのパートがあります。今、指導で迷う場面から選べます。</p>
+            <p class="repeat-buyer">予約購入済みの方・BAL STUDIO会員の方は、重複購入を避けるため、視聴できる教材をご確認ください。</p>
+            <details class="supplement"><summary>教材の選び方と実演動画を見る</summary>
+              <p>どこから学ぶか迷ったら、今、指導や施術でつまずいている場面を思い浮かべてください。</p>
               <dl class="guide">
-                <dt>どのテストを選ぶか迷う方へ</dt><dd><b>評価法パターン集</b>で、テストの選び方と、結果を見るときの着眼点を学びます。</dd>
-                <dt>知識を現場で使えるか試したい方へ</dt><dd><b>問題集</b>で、年齢や仕事、運動歴の違うお客様を想定して考えます。下肢編は全50問です。</dd>
-                <dt>評価のあと、どの手技を使うか迷う方へ</dt><dd><b>手技一覧</b>で、選んだ理由と実際の手順を確認します。下肢編には70種類の手技を収録しています。</dd>
+                <dt>どのテストを選ぶか迷う方へ</dt><dd><b>評価法パターン集編</b>で、テストの選び方と、結果を見るときの着眼点を学びます。</dd>
+                <dt>知識を現場で使えるか試したい方へ</dt><dd><b>問題集編</b>で、年齢や仕事、運動歴の違うお客様を想定して考えます。下肢編は全50問です。</dd>
+                <dt>評価のあと、どの手技を使うか迷う方へ</dt><dd><b>手技編</b>で、選んだ理由と実際の手順を確認します。下肢編には70種類の手技を収録しています。</dd>
               </dl>
               <figure><img src="assets/program-special.webp" width="480" height="360" alt="動画教材の中で手技を実演する場面" loading="lazy"><figcaption>Special Test より</figcaption></figure>
               <a class="text-link" href="https://www.youtube.com/watch?v=ukxHXW4FAXE" target="_blank" rel="noopener noreferrer">評価から手技までの実演を見る（YouTube）</a>
-              <a class="text-link" href="https://www.bal-okinawa.jp/product/detail/id=464" target="_blank" rel="noopener noreferrer">BAL公式の教材一覧を見る（通常販売）</a>
             </details>
           </div>
         </div>
@@ -313,55 +372,23 @@
         <img src="assets/g_cliff.jpg" width="1600" height="904" alt="海を見渡す高台での集合写真" loading="lazy">
       </div>
         <div class="chapter-copy">
-          <h4>次は、あなたが主催する番。</h4>
-          <p>沖縄の海でSUPを体験し、前後のケアを実習。最終日は「どんなお客様に、どんな旅を届けたいか」をスタッフにお聞かせください。</p>
-          <p>帰宅後、運営チームがあなたのお客様に合わせた企画を1つお届けします。収支計画、募集ページの原稿、LINE告知文、当日の進行表まで揃います。</p>
-          <details class="sample" id="trip-example">
-            <summary>帰宅後に届く企画書と募集文の見本</summary>
-            <div class="trip-paper">
-              <div class="paper-heading">
-                <span>架空の企画例　｜　会員6名・半日</span>
-                <h5>朝のSUPと、<br>海辺のストレッチ。</h5>
-              </div>
-              <dl>
-                <div><dt>企画書</dt><dd>ジムに通う会員さんと海へ。初めての方も、まずはボードに座って水に慣れるところから。</dd></div>
-                <div><dt>収支計画</dt><dd>6名参加の場合の試算例</dd><dd class="ledger"><span>参加費　12,000円 × 6名</span><b>72,000円</b><span>用具代・ガイド料など</span><b>−48,000円</b><span>差し引き</span><b>24,000円</b></dd></div>
-                <div><dt>募集ページの原稿</dt><dd>いつものスタジオを飛び出して、朝の海へ。SUPを楽しんだ後は、波の音を聞きながらゆっくり身体を伸ばしましょう。</dd></div>
-                <div><dt>LINE告知文</dt><dd>次のレッスンは海で。朝のSUPに挑戦してみませんか？　初めての方も大歓迎です。</dd></div>
-                <div><dt>当日の進行表</dt><dd>集合・準備運動 → SUP体験 → 海辺でストレッチ → 振り返り・解散</dd></div>
-              </dl>
-              <small>同じ条件で年4回開催した場合、差し引きは年96,000円です。主催者の人件費・税金などを含まない架空の試算です。収益を保証するものではありません。</small>
-            </div>
-            <p class="scope">しおりや雨天時の変更案、現地の連携先もご案内します。募集・申込受付・代金の受け取りはご自身で行います。</p>
-
-          </details>
+          <h4>海で動き、森で休む。<br>次は、あなたのお客様と。</h4>
+          <p>初日は沖縄の海でSUPを体験し、原口慶篤と一緒に運動後のケアを実習。翌日は森に囲まれた湖で、沖縄の木造船「サバニ」とSUPを楽しみます。</p>
+          <p>最終日は、どのお客様に、どんな時間を過ごしてほしいかを考えます。今回の体験をもとに、定員や価格まで相談しながら、ご自身が主催するリトリートを形にします。</p>
+          <a class="retreat-more" href="https://c-japan.jp/retreat/okinawa/"><span>沖縄リトリート 新春特設ページ</span>写真で見る、2泊3日のプログラム</a>
         </div>
-        <div class="chapter-purchase">
+        <div class="chapter-purchase" id="okinawa-apply">
           <div class="price-block">
             <p class="price-label">新春価格（1名・税込）30%OFF</p>
             <p class="amount"><strong>231,000<small>円</small></strong><span>通常 330,000円</span></p>
-            <p class="price-note"><strong>新春受付は全員同額です。ZERO有料会員の追加割引はありません。</strong>航空券・現地交通・宿泊・食事は別途です。</p>
+            <p class="price-note"><strong>全員同額・追加割引なし。</strong>航空券・現地交通・宿泊・食事は別途です。</p>
+            <p class="trip-date">4/2（金）13時集合 〜 4/4（日）16時頃解散</p>
           </div>
           <div class="chapter-actions linked">
-            <a class="button offer-button" data-launch="okinawa" href="#apply" aria-haspopup="dialog">受付開始のお知らせを希望する</a>
+            <a class="button offer-button" data-launch="okinawa" href="https://76auto.biz/bal-academy/registp/entryform130.htm">無料メルマガに登録する</a>
             <p class="terms-hint" data-caption="okinawa"></p>
-            <details class="supplement" id="trip-guide">
-              <summary>3日間の予定と旅費を確認する</summary>
-              <dl class="guide">
-                <dt>4/2（金）13時　沖縄県内に集合</dt><dd>海でのSUP体験と、運動前後のケアを実習します。</dd>
-                <dt>4/3（土）朝の実習と海での体験</dt><dd>沖縄の伝統的な木造船「サバニ」とSUPを体験します。</dd>
-                <dt>4/4（日）16時頃　解散予定</dt><dd>自分のお客様に合わせた企画を相談します。天候により行程が変わる場合があります。</dd>
-              </dl>
-              <div id="trip-budget">
-                <label for="travel-extra">往復交通費・宿泊費・食費などの見込み額（円）</label>
-                <input id="travel-extra" type="text" inputmode="numeric" maxlength="12" placeholder="合計額を入力" autocomplete="off">
-                <output id="trip-sum" for="travel-extra" aria-live="polite"></output>
-              </div>
-              <p>フォームの送信だけでは参加は確定しません。航空券などの手配前に、集合場所やキャンセル条件を事務局にご確認ください。</p>
-              <a class="text-link cj-contact" href="mailto:noriatsu3377@gmail.com">旅程・支払いについて相談する</a>
-              <a class="text-link" href="https://c-japan.jp/retreat/okinawa/#program" target="_blank" rel="noopener noreferrer">通常募集のページで現地の写真を見る</a>
-              <p>リンク先は別の募集です。新春のお申し込みは、会員の方もこのページの一律料金で承ります。</p>
-            </details>
+            <p id="trip-finish" hidden>沖縄リトリートの新春受付は終了しました。</p>
+            <a class="text-link trip-policy" href="https://c-japan.jp/retreat/okinawa/legal/#terms" target="_blank" rel="noopener noreferrer">参加条件・キャンセル規定を確認する</a>
           </div>
         </div>
       </div>
@@ -393,25 +420,34 @@
         </div>
         <div class="chapter-purchase">
           <div class="chapter-actions linked">
-            <a class="button offer-button" data-launch="pro" href="#apply" aria-haspopup="dialog">受付開始のお知らせを希望する</a>
+            <a class="button offer-button" data-launch="pro" href="https://76auto.biz/bal-academy/registp/entryform130.htm">無料メルマガに登録する</a>
             <p class="terms-hint" data-caption="pro"></p>
             <details class="supplement pro-flow" id="pro-flow"><summary>入会手続きとZEROからの切り替え</summary>
             <p>受付後24時間以内に、事務局からお支払いの案内をメールでお送りします。初回決済の完了で入会が確定します。</p>
             <h5>ZERO MEMBERSの方へ</h5><p id="zero-switch-note">PRO membersの初回決済が完了した後、事務局がZERO MEMBERSの退会手続きを行います。ご自身での退会申請は不要です。</p></details>
             <a class="notice-link calendar-file" href="CJ-PRO-2027.ics" download="CJ-PRO-2027.ics">受付期間をカレンダーに保存</a>
             <div class="member-example" id="member-example">
-              <h5>年間セミナーもお考えの方へ</h5>
-              <p id="pro-window">月額5,980円の申込受付は<strong>1/15まで</strong>。<br>講座の先行受付は、その後の<strong>1/23から</strong>です。</p>
-              <section class="fee-example" id="pro-pair">
-                <p id="pair-names">例　2月と8月の2講座を受ける場合</p>
-                <dl><div><dt>一般</dt><dd id="example-general"></dd></div>
-                  <div><dt>PRO＋会費12か月分</dt><dd id="example-member"></dd></div></dl>
-                <p class="gap" id="pair-gap"></p>
-                <details><summary>講座と金額の内訳</summary>
+              <h5>年間セミナーの会員優待</h5>
+              <section class="fee-example" id="pro-pair" aria-label="会員価格の比較">
+                <div class="fee-tabs" role="group" aria-label="受けたい講座数で例を切り替え">
+                  <button type="button" data-count="1" aria-pressed="false">1講座</button>
+                  <button type="button" data-count="2" aria-pressed="true">2講座</button>
+                  <button type="button" data-count="4" aria-pressed="false">4講座</button>
+                </div>
+                <div class="fee-results" aria-live="polite" aria-atomic="true">
+                  <p id="pair-names"></p>
+                  <p id="pair-title">一般と比べて受講料が</p>
+                  <p id="tuition-save"></p>
+                  <dl><div><dt id="gen-label">一般</dt><dd id="example-general"></dd></div>
+                  <div><dt id="mem-label">PRO会員</dt><dd id="example-member"></dd></div></dl>
+                  <p class="gap" id="pair-gap"></p>
+                </div>
+                <details><summary>会費を含めた総額と計算方法</summary>
                   <p id="pair-detail"></p><p id="pair-math"></p>
                 </details>
               </section>
-              <a class="estimate-link" id="try-head" href="#bill">この2講座で会費も含めて比べる</a>
+              <p id="pro-window"></p>
+              <a class="estimate-link" id="try-head" href="#bill">会費を含めて比較する</a>
             </div>
             <div class="pro-resources">
               <a class="text-link" href="https://c-japan.jp/pro-members/#courses" target="_blank" rel="noopener noreferrer">PRO membersの講座内容を見る</a>
@@ -441,7 +477,7 @@
         </figure>
         <div class="chapter-copy">
           <h4>今年、どんな技術を磨きたいですか。</h4>
-          <p>足を整えた後の歩き方をどう見るか。スクワットの負荷をどう決めるか。現場で迷う場面を、原口慶篤と実技で掘り下げる年間12講座です。</p>
+          <p>足の動きを動画で比べる。前ももばかりに効くスクワットを見直す。現場で迷う場面を、原口慶篤と実技で掘り下げる年間12講座です。</p>
           <dl class="milestones">
             <div><dt><time datetime="2027-01-16">1/16</time>〜<time datetime="2027-01-22">22</time></dt><dd>各講座を動画で紹介</dd></div>
             <div><dt>1/23〜30</dt><dd>このページで先行受付</dd></div>
@@ -462,7 +498,7 @@
           </div>
           <div class="chapter-actions">
             <a class="button offer-button" href="#annual">講座を選んで受講料を比べる</a>
-            <a class="notice-link" data-launch="seminars-video" href="#apply" aria-haspopup="dialog" id="seminar-shortcut">先行受付のお知らせを受け取る</a>
+            <a class="notice-link" data-launch="seminars-video" href="https://76auto.biz/bal-academy/registp/entryform130.htm" id="seminar-shortcut">無料メルマガに登録する</a>
           </div>
         </div>
       </div>
@@ -536,10 +572,10 @@
               </figure>
               <div class="lesson-copy">
                 <span class="course-meta"><span class="course-day"><time datetime="2027-02-20">2/20（土）・21（日）</time><span>東京・両日参加</span></span><strong>ヘッドコンディショニング極</strong></span>
-                <h4>いつもの施術に、10分のヘッドを。</h4>
-                <p class="scene">顎の左右差や首の動きから手技を選びます。約8割が実技の2日間。施術に組み込む10分版と、単独で提供する30分版を練習します。</p>
+                <h4>いつもの施術に、目の疲れをいたわる10分。</h4>
+                <p class="scene">顎の左右差や首の動きから、どこに触れるかを見極めます。実技が約8割の2日間。耳から首の後ろまで一連の手技を学び、仕上げの10分版と、ヘッド単独の30分コースを組み立てます。</p>
                 <button type="button" class="lesson-open text-link" aria-haspopup="dialog" aria-label="ヘッドコンディショニング極の時間と実習内容を見る" hidden>時間と実習内容を見る<span aria-hidden="true">＋</span></button>
-                <template><span>10:00〜17:00</span><ol><li>頭や首の動き、顎の左右差を評価</li><li>耳・側頭部・顎まわりから後頭部と首の手技へ</li><li>10分と30分の施術を組み立て、前後の動きを再評価</li></ol></template>
+                <template><span>10:00〜17:00</span><ol><li>顎の左右差、頭皮や首の動き、枕の高さを確認</li><li>3人組で役割を替え、耳から首の後ろまでを通しで練習</li><li>目の疲れを訴える方への短い施術を組み、前後を比較</li></ol></template>
                 <a class="text-link" href="https://c-japan.jp/zero-seminar-2027/seminars/kiwami/" target="_blank" rel="noopener noreferrer" aria-label="ヘッドコンディショニング極の講座内容を別タブで見る（通常募集ページ）">講座の詳細（通常募集）</a>
               </div>
             </div>
@@ -556,10 +592,10 @@
               </figure>
               <div class="lesson-copy">
                 <span class="course-meta"><span class="course-day"><time datetime="2027-03-13">3/13（土）</time><span>東京・1日</span></span><strong>フットベースコンディショニング</strong></span>
-                <h4>足を整えたら、もう一度歩いてもらう。</h4>
-                <p class="scene">かかとの着き方や、つま先の蹴り出しに注目。手技や運動の前後を動画で見比べ、お客様に歩き方の違いを伝える練習をします。</p>
+                <h4>同じ扁平足でも、歩き方は同じですか？</h4>
+                <p class="scene">土踏まずの目印になる舟状骨に印をつけ、体重をかけたときの動きを観察。足の形と歩き方から手技や運動を選び、前後の動画を見せながらお客様に違いを伝えます。</p>
                 <button type="button" class="lesson-open text-link" aria-haspopup="dialog" aria-label="フットベースコンディショニングの時間と実習内容を見る" hidden>時間と実習内容を見る<span aria-hidden="true">＋</span></button>
-                <template><span>10:00〜18:00</span><ol><li>重心や足指の動き、足の形をチェック</li><li>足の硬さや柔らかさに合わせて手技と運動を選択</li><li>歩行動画で変化を比べ、お客様への説明を練習</li></ol></template>
+                <template><span>10:00〜18:00</span><ol><li>立ったときの重心と舟状骨の高さを測り、歩行を記録</li><li>扁平足・ハイアーチ・浮き指に合わせて手技と運動を選択</li><li>着地から蹴り出しまでを歩行動画で見比べて説明</li></ol></template>
                 <a class="text-link" href="https://c-japan.jp/zero-seminar-2027/seminars/foot/" target="_blank" rel="noopener noreferrer" aria-label="フットベースコンディショニングの講座内容を別タブで見る（通常募集ページ）">講座の詳細（通常募集）</a>
               </div>
             </div>
@@ -576,10 +612,10 @@
               </figure>
               <div class="lesson-copy">
                 <span class="course-meta"><span class="course-day"><time datetime="2027-04-17">4/17（土）・18（日）</time><span>東京・両日参加</span></span><strong>美姿勢コンディショニング</strong></span>
-                <h4>「胸を張って」の次に、何を伝える？</h4>
-                <p class="scene">視線、足裏、呼吸。姿勢を7つのステップで評価し、立ち方や歩き方に合わせて、自宅で続けてもらう運動を1〜2種目に絞ります。</p>
+                <h4>「胸を張って」の一言から、卒業する。</h4>
+                <p class="scene">視線や足裏の感覚、呼吸まで7つのステップで姿勢を評価。座る、立つ、歩くときの身体の使い方を一緒に試し、その人が自宅で続けられる運動を1〜2種目に絞ります。</p>
                 <button type="button" class="lesson-open text-link" aria-haspopup="dialog" aria-label="美姿勢コンディショニングの時間と実習内容を見る" hidden>時間と実習内容を見る<span aria-hidden="true">＋</span></button>
-                <template><span>10:00〜17:00</span><ol><li>立ち姿と動作を7つのステップで評価</li><li>胸郭と呼吸、視線や足裏の感覚を確認</li><li>歩行で動きを確かめ、自宅用の運動を1〜2種目に絞る</li></ol></template>
+                <template><span>10:00〜17:00</span><ol><li>立ち姿と動作、目の動きや足裏の感覚などを評価</li><li>呼吸やバランスを確かめ、体幹と股関節の運動を実践</li><li>前・横・後ろの写真で違いを伝え、自宅での運動を提案</li></ol></template>
                 <a class="text-link" href="https://c-japan.jp/zero-seminar-2027/seminars/posture/" target="_blank" rel="noopener noreferrer" aria-label="美姿勢コンディショニングの講座内容を別タブで見る（通常募集ページ）">講座の詳細（通常募集）</a>
               </div>
             </div>
@@ -596,10 +632,10 @@
               </figure>
               <div class="lesson-copy">
                 <span class="course-meta"><span class="course-day"><time datetime="2027-05-29">5/29（土）・30（日）</time><span>東京・両日参加</span></span><strong>経絡ストレッチ</strong></span>
-                <h4>5分でも30分でも、伸ばす順番に理由を。</h4>
-                <p class="scene">関節の動きと経絡の考え方を手がかりに、伸ばす順番を決めます。運動前の5分から、全身を通して行う30分のメニューまで実習します。</p>
+                <h4>手足を伸ばす前と後で、首の動きを比べる。</h4>
+                <p class="scene">首の動きを6方向から確かめて、手足や体幹のどこを伸ばすかを選びます。関節の動きと経絡の考え方を学び、運動前の5分から全身を伸ばす30分まで、目的に合わせて組み立てます。</p>
                 <button type="button" class="lesson-open text-link" aria-haspopup="dialog" aria-label="経絡ストレッチの時間と実習内容を見る" hidden>時間と実習内容を見る<span aria-hidden="true">＋</span></button>
-                <template><span>10:00〜17:00</span><ol><li>姿勢と関節の動きから伸ばす部位を判断</li><li>下半身から上半身まで、30分の流れを実習</li><li>経絡の考え方を取り入れ、5分・15分・30分でメニューを設計</li></ol></template>
+                <template><span>10:00〜17:00</span><ol><li>自分で動かす場合とペアに動かしてもらう場合を比較</li><li>経絡に沿って手足と体幹を伸ばし、前後で首の動きを確認</li><li>5分・15分・30分で内容を変え、セルフケアまで提案</li></ol></template>
                 <a class="text-link" href="https://c-japan.jp/zero-seminar-2027/seminars/keiraku/" target="_blank" rel="noopener noreferrer" aria-label="経絡ストレッチの講座内容を別タブで見る（通常募集ページ）">講座の詳細（通常募集）</a>
               </div>
             </div>
@@ -616,10 +652,10 @@
               </figure>
               <div class="lesson-copy">
                 <span class="course-meta"><span class="course-day"><time datetime="2027-06-19">6/19（土）</time><span>東京・1日</span></span><strong>美脚美尻コンディショニング</strong></span>
-                <h4>お尻に効かない。そのとき、どこを見る？</h4>
-                <p class="scene">立ち姿とスクワットで、足元や骨盤の動きを見比べます。施術の後、お尻に力を入れる練習からトレーニングへ、段階を追って指導します。</p>
+                <h4>「前ももばかりに効く」人のスクワット。</h4>
+                <p class="scene">足裏のどこに体重が乗るか、膝がどちらを向くか。立ち姿と動きを見比べ、お尻に力を入れる練習からスクワットまで、その人に合う順番でメニューを組みます。</p>
                 <button type="button" class="lesson-open text-link" aria-haspopup="dialog" aria-label="美脚美尻コンディショニングの時間と実習内容を見る" hidden>時間と実習内容を見る<span aria-hidden="true">＋</span></button>
-                <template><span>10:00〜18:00</span><ol><li>X脚・O脚などのパターンを立ち姿と動作から確認</li><li>足元と骨盤へのアプローチを実習</li><li>お尻のトレーニングを段階づけ、指導をロールプレイ</li></ol></template>
+                <template><span>10:00〜18:00</span><ol><li>膝とすねの向き、足のアーチ、歩き方をチェック</li><li>O脚・X脚などのパターンごとに手技と運動を練習</li><li>ヒップヒンジからスクワットへ進め、自宅の課題を1つ選ぶ</li></ol></template>
                 <a class="text-link" href="https://c-japan.jp/zero-seminar-2027/seminars/bikyaku/" target="_blank" rel="noopener noreferrer" aria-label="美脚美尻コンディショニングの講座内容を別タブで見る（通常募集ページ）">講座の詳細（通常募集）</a>
               </div>
             </div>
@@ -636,11 +672,11 @@
               </figure>
               <div class="lesson-copy">
                 <span class="course-meta"><span class="course-day"><time datetime="2027-07-17">7/17（土）〜19（月・祝）</time><span>開催地未定・全3日間参加</span></span><strong>ボディメイク・コンディショニング合宿</strong></span>
-                <h4>スクワットの負荷、何を見て決める？</h4>
-                <p class="scene">まず1種目を試し、動きの変化を確かめて負荷を調整。3日間の合宿で、一人のお客様に合わせたプログラムを組み、選んだ理由まで発表します。</p>
+                <h4>次の1セット、重さ以外に何を変える？</h4>
+                <p class="scene">同じ種目でも足幅やスピードを変えたらどう動くか。3〜4人組で指導役を交代し、運動の前後で動きを比べます。最終日は自分で組んだプログラムを発表し、講評を受けます。</p>
                 <p class="prereq">宿泊費・食費・交通費は別途</p>
                 <button type="button" class="lesson-open text-link" aria-haspopup="dialog" aria-label="ボディメイク・コンディショニング合宿の時間と実習内容を見る" hidden>時間と実習内容を見る<span aria-hidden="true">＋</span></button>
-                <template><span>10:00〜17:00</span><ol><li>1日目　5段階の評価とスペシャルテストを実習</li><li>2日目　ジムで種目を選び、難易度と負荷を調整</li><li>3日目　スクワットなどを見直し、プログラムを発表</li></ol></template>
+                <template><span>10:00〜17:00</span><ol><li>肩や膝などの動きを評価し、運動を1つ試して再評価</li><li>姿勢や速度で負荷を調整し、スクワットを段階別に実践</li><li>お客様の目的に合わせて組んだメニューを一人ずつ発表</li></ol></template>
                 <a class="text-link" href="https://c-japan.jp/zero-seminar-2027/seminars/gasshuku/" target="_blank" rel="noopener noreferrer" aria-label="ボディメイク・コンディショニング合宿の講座内容を別タブで見る（通常募集ページ）">講座の詳細（通常募集）</a>
               </div>
             </div>
@@ -657,10 +693,10 @@
               </figure>
               <div class="lesson-copy">
                 <span class="course-meta"><span class="course-day"><time datetime="2027-08-21">8/21（土）・22（日）</time><span>東京・両日参加</span></span><strong>内臓調整 ― 神経アプローチ</strong></span>
-                <h4>「お腹が張る」と言われたら、何を聞く？</h4>
-                <p class="scene">睡眠や便通の聞き取りから、呼吸と腹部の評価へ。ペアで腹部に触れる実技に加え、施術を控えて医療機関への相談を勧める目安も学びます。</p>
+                <h4>「お腹が張るんです」触れる前の判断は？</h4>
+                <p class="scene">食事・睡眠・便通の聞き方と、施術を見送って受診を勧める目安を学びます。実技では腹部を9つのエリアに分けて評価し、横隔膜への手技の前後で呼吸や動きを比べます。</p>
                 <button type="button" class="lesson-open text-link" aria-haspopup="dialog" aria-label="内臓調整 ― 神経アプローチの時間と実習内容を見る" hidden>時間と実習内容を見る<span aria-hidden="true">＋</span></button>
-                <template><span>10:00〜17:00</span><ol><li>腹部への施術を控えるべき場面と問診のポイントを確認</li><li>呼吸と腹部の状態を評価し、対応を検討</li><li>ペアで実技を行い、ケースに合わせて通し練習</li></ol></template>
+                <template><span>10:00〜17:00</span><ol><li>生活リズムの聞き取りと、医療機関への相談の目安を学ぶ</li><li>同意を得て腹部を9つに分け、横隔膜と呼吸の状態を確認</li><li>横隔膜や背中への手技を試し、呼吸と関節の動きで再評価</li></ol></template>
                 <a class="text-link" href="https://c-japan.jp/zero-seminar-2027/seminars/naizou/" target="_blank" rel="noopener noreferrer" aria-label="内臓調整 ― 神経アプローチの講座内容を別タブで見る（通常募集ページ）">講座の詳細（通常募集）</a>
               </div>
             </div>
@@ -677,10 +713,10 @@
               </figure>
               <div class="lesson-copy">
                 <span class="course-meta"><span class="course-day"><time datetime="2027-09-18">9/18（土）・19（日）</time><span>東京・両日参加</span></span><strong>関節調整法 BASIC</strong></span>
-                <h4>手技の前後を、同じ動きで比べる。</h4>
-                <p class="scene">関節の動きを確かめ、調整を避けるべきケースを学んでから基本の手技へ。歩く、しゃがむといった動作に戻って、どこが変わったかを見極めます。</p>
+                <h4>しゃがみにくさ、どの関節から確かめる？</h4>
+                <p class="scene">自分で動かしたときと、相手に動かしてもらったとき。その差を手がかりに、調整する関節を選びます。足元から顎まで基本の手技を学び、歩行やスクワットで前後を比較します。</p>
                 <button type="button" class="lesson-open text-link" aria-haspopup="dialog" aria-label="関節調整法 BASICの時間と実習内容を見る" hidden>時間と実習内容を見る<span aria-hidden="true">＋</span></button>
-                <template><span>10:00〜17:00</span><ol><li>安全の確認と関節の動きの評価</li><li>足指・膝・股関節から骨盤、腰部までの基本を実習</li><li>上肢・胸郭・首・顎の手技を学び、動作で再評価</li></ol></template>
+                <template><span>10:00〜17:00</span><ol><li>既往歴や調整を避ける条件を確認し、関節の動きを評価</li><li>足・膝・骨盤から肩・胸郭・顎まで基本の調整を練習</li><li>問診から手技までを通し、立位・歩行・スクワットで比較</li></ol></template>
                 <a class="text-link" href="https://c-japan.jp/zero-seminar-2027/seminars/kansetsu-basic/" target="_blank" rel="noopener noreferrer" aria-label="関節調整法 BASICの講座内容を別タブで見る（通常募集ページ）">講座の詳細（通常募集）</a>
               </div>
             </div>
@@ -697,11 +733,11 @@
               </figure>
               <div class="lesson-copy">
                 <span class="course-meta"><span class="course-day"><time datetime="2027-10-09">10/9（土）・10（日）</time><span>東京・両日参加</span></span><strong>関節調整法 ADVANCE</strong></span>
-                <h4>体格が変われば、手の位置も変わる。</h4>
-                <p class="scene">相手に合わせて自分の立ち位置や関節の固定方法、力を加える方向を変えます。手技を切り替えるとき、見送るときの判断も練習します。</p>
+                <h4>相手の体格に合わせ、手技を組み替える。</h4>
+                <p class="scene">同じ手技でも、お客様の体格が変わると固定の仕方に迷うもの。立ち位置や手の当て方を変えて試し、別の手技に切り替える理由や、調整を見送る理由まで言葉にします。</p>
                 <p class="prereq">関節調整法 BASIC 修了者限定</p>
                 <button type="button" class="lesson-open text-link" aria-haspopup="dialog" aria-label="関節調整法 ADVANCEの時間と実習内容を見る" hidden>時間と実習内容を見る<span aria-hidden="true">＋</span></button>
-                <template><span>10:00〜17:00</span><ol><li>生活動作の聞き取りから、どの関節を調整するか検討</li><li>下肢や骨盤から背骨への連動を確認</li><li>上肢・頭頸部での応用と、手技を選んだ理由の説明</li></ol></template>
+                <template><span>10:00〜17:00</span><ol><li>正座やしゃがみ動作と、体重をかけない状態を比較</li><li>体格に合わせて自分の立ち位置・固定・力の方向を調整</li><li>事例ごとに手技を選ぶ理由と実施を見送る理由を説明</li></ol></template>
                 <a class="text-link" href="https://c-japan.jp/zero-seminar-2027/seminars/kansetsu-advance/" target="_blank" rel="noopener noreferrer" aria-label="関節調整法 ADVANCEの講座内容を別タブで見る（通常募集ページ）">講座の詳細（通常募集）</a>
               </div>
             </div>
@@ -718,10 +754,10 @@
               </figure>
               <div class="lesson-copy">
                 <span class="course-meta"><span class="course-day"><time datetime="2027-11-13">11/13（土）</time><span>東京・1日</span></span><strong>ウーマンエイジング・コンディショニング</strong></span>
-                <h4>「前のメニューがきつい」にどう応える？</h4>
-                <p class="scene">40〜70代の女性の立ち上がりや片脚立ちを確認。呼吸や骨盤底の働きもふまえ、今の体力や暮らしに合った運動を選びます。</p>
+                <h4>「最近、階段が不安で」どんな運動を選ぶ？</h4>
+                <p class="scene">40〜70代の女性を想定し、片脚立ちや椅子から5回立つ動作をチェック。手すりを使う段階から重りを持つ段階まで、今の体力と暮らしに合う運動を3つ選んで指導します。</p>
                 <button type="button" class="lesson-open text-link" aria-haspopup="dialog" aria-label="ウーマンエイジング・コンディショニングの時間と実習内容を見る" hidden>時間と実習内容を見る<span aria-hidden="true">＋</span></button>
-                <template><span>10:00〜18:00</span><ol><li>年齢とともに変わる体力と、バランスを評価</li><li>骨盤底・横隔膜・体幹の働きと足元を確認</li><li>骨と筋肉を守る運動を選び、施術と組み合わせる</li></ol></template>
+                <template><span>10:00〜18:00</span><ol><li>睡眠や転倒歴を聞き、歩幅と立ち上がりの様子を記録</li><li>呼吸に合わせた骨盤底の運動を、触れずに言葉で伝える</li><li>椅子や手すりを使って負荷を変え、自宅で続ける運動を選ぶ</li></ol></template>
                 <a class="text-link" href="https://c-japan.jp/zero-seminar-2027/seminars/woman-aging/" target="_blank" rel="noopener noreferrer" aria-label="ウーマンエイジング・コンディショニングの講座内容を別タブで見る（通常募集ページ）">講座の詳細（通常募集）</a>
               </div>
             </div>
@@ -738,11 +774,11 @@
               </figure>
               <div class="lesson-copy">
                 <span class="course-meta"><span class="course-day"><time datetime="2027-12-11">12/11（土）・12（日）</time><span>東京・両日参加</span></span><strong>ZERO RECOVERY 第2期</strong></span>
-                <h4>「全身が疲れた」どこから始める？</h4>
-                <p class="scene">問診と全身の評価から、優先する部位や手技、圧の強さを決めます。「極」で学んだ頭部の手技を組み込み、60〜90分の施術を組み立てます。</p>
+                <h4>「極」のヘッドを、全身の施術に生かす。</h4>
+                <p class="scene">「全身が疲れた」と言われたら。仕事や睡眠の話を聞き、姿勢や呼吸を確かめて、どこに時間をかけるかを決めます。問診から手技、施術後の説明までを60〜90分で通して練習します。</p>
                 <p class="prereq">ヘッドコンディショニング極 修了者限定</p>
                 <button type="button" class="lesson-open text-link" aria-haspopup="dialog" aria-label="ZERO RECOVERY 第2期の時間と実習内容を見る" hidden>時間と実習内容を見る<span aria-hidden="true">＋</span></button>
-                <template><span>10:00〜17:00</span><ol><li>疲労の背景を聞き取り、全身を評価</li><li>下半身から体幹、上半身へと手技をつなぐ</li><li>頭部の手技を組み込み、60〜90分の施術を通して実習</li></ol></template>
+                <template><span>10:00〜17:00</span><ol><li>仕事や睡眠を聞き、姿勢・呼吸・筋肉の緊張から優先順位を決定</li><li>下半身から体幹、頭部まで手技を組み合わせて圧やリズムを調整</li><li>60〜90分の施術を通して行い、前後の違いを説明</li></ol></template>
                 <a class="text-link" href="https://c-japan.jp/zero-seminar-2027/seminars/zero-recovery/" target="_blank" rel="noopener noreferrer" aria-label="ZERO RECOVERY 第2期の講座内容を別タブで見る（通常募集ページ）">講座の詳細（通常募集）</a>
               </div>
             </div>
@@ -761,10 +797,10 @@
               </figure>
               <div class="lesson-copy">
                 <span class="course-meta"><span class="course-day"><time datetime="2027-01-16">1/16（土）</time><span>東京・オンラインあり</span></span><strong>ハンドベースコンディショニング</strong></span>
-                <h4>握る手と、身体を支える手。</h4>
-                <p class="scene">自分とお客様の手のアーチをチェック。手を整える前後で、ダンベルの握りやすさとプランクの安定感を比べます。</p>
+                <h4>いつもの手技、触れる手でどう変わる？</h4>
+                <p class="scene">片手だけを整えて、左右の手で首のストレッチを比べます。次はお客様の手の番。ダンベルの握りやすさやプランクの安定感を確かめ、運動前の準備に生かします。</p>
                 <button type="button" class="lesson-open text-link" aria-haspopup="dialog" aria-label="ハンドベースコンディショニングの時間と実習内容を見る" hidden>時間と実習内容を見る<span aria-hidden="true">＋</span></button>
-                <template><span>10:00〜15:00</span><ol><li>手のアーチと握り方をチェック</li><li>自分と相手の手を整えるペア実習</li><li>ダンベルとプランクで手の使い方を確認</li></ol></template>
+                <template><span>10:00〜15:00</span><ol><li>握手や手のひらの形から、手の3つのアーチを確認</li><li>相手の手に触れる手順と自分の手のケアを練習</li><li>首のストレッチやハンドプランクで前後を比較</li></ol></template>
                 <a class="text-link" href="https://c-japan.jp/zero-seminar-2027/seminars/hands/" target="_blank" rel="noopener noreferrer" aria-label="ハンドベースコンディショニングの講座内容を別タブで見る（通常募集ページ）">講座の詳細（通常募集）</a>
               </div>
             </div>
@@ -810,7 +846,7 @@
           <p id="keep-selection" hidden></p>
           <div id="annual-entry">
             <p class="booking-note">先行受付　<time datetime="2027-01-23">1/23（土）</time>〜 <time datetime="2027-01-30">1/30（土）</time></p>
-            <a class="button" data-launch="seminars-video" id="annual-form" href="#apply" aria-haspopup="dialog">受付開始のお知らせを希望する</a>
+            <a class="button" data-launch="seminars-video" id="annual-form" href="https://76auto.biz/bal-academy/registp/entryform130.htm">無料メルマガに登録する</a>
             <div class="terms-hint" data-caption="seminars-video"></div>
           </div>
           <a class="back-to-list" href="#annual">講座一覧に戻る</a>
@@ -832,9 +868,9 @@
   <section id="apply" class="apply-end">
     <div class="wrap">
       <p class="chapter-label">CONDITIONING JAPAN　設立記念</p>
-      <h2 id="closing-title">新春初売りのお申し込み</h2>
+      <h2 id="closing-title">受付開始を見逃さないために</h2>
       <p id="closing-copy">各企画の受付日程をご確認ください。</p>
-      <a href="#entry-guide" data-launch="menu" class="button" id="closing-action" aria-haspopup="dialog">企画を選ぶ</a>
+      <a href="https://76auto.biz/bal-academy/registp/entryform130.htm" data-launch="newsletter" class="button" id="closing-action">無料メルマガに登録する</a>
       <a class="text-link" href="#program">4企画の日程に戻る</a>
     </div>
   </section>
@@ -849,7 +885,7 @@
     <div id="dialog-steps"></div>
     <button type="button" class="button" id="dialog-add">講座を選択に追加</button>
     <div id="dialog-enrol">
-      <button id="lesson-direct" type="button" class="text-link" aria-haspopup="dialog">この講座の申込フォームへ</button>
+      <a href="https://76auto.biz/bal-academy/registp/entryform130.htm" id="lesson-direct" class="text-link">無料メルマガに登録する</a>
       <p>通常募集の受付状況にかかわらず、新春先行受付は1/23〜30です。</p>
     </div>
     <a id="dialog-source" class="text-link" target="_blank" rel="noopener noreferrer">通常募集ページで詳しく読む</a>
@@ -860,9 +896,6 @@
   <div class="form-body">
     <p id="demo-note" hidden>表示見本　送信・保存なし</p>
     <h2 id="entry-title" tabindex="-1"></h2>
-    <section id="entry-menu" hidden>
-      <p>ご希望の企画をお選びください。</p><div id="menu-items"></div>
-    </section>
     <form id="cj-apply" method="post" action="https://cj-new-year-2027.betterbracelet129.chatgpt.site/api/entry" hidden>
       <div id="entry-overview">
         <div class="form-dates" id="offer-dates"></div>
@@ -882,7 +915,7 @@
           <label class="st-select" hidden id="st-picker"><span id="st-question">教材名</span><select id="st-item" name="stItem" disabled></select></label>
           <p id="st-explain" hidden></p>
           <p id="new-status" hidden></p>
-          <small class="bought">セットを予約購入済みの方は、購入履歴をご確認ください。</small>
+          <small class="bought">予約購入済みの方・BAL STUDIO会員の方は、購入履歴と視聴できる教材をご確認ください。</small>
         </fieldset>
         <fieldset id="member-choice" hidden>
           <legend>お申し込み時の会員区分</legend>
