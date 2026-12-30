@@ -20,7 +20,7 @@
 <link rel="preload" href="assets/cj-mincho-34.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="festival-34.css">
 <link rel="preconnect" crossorigin href="https://cj-new-year-2027.betterbracelet129.chatgpt.site">
-<script src="cj-live-40.js" defer></script>
+<script src="cj-live-41.js" defer></script>
 <style>
 #special .st-prices{margin:12px 0 0;border-top:1px solid #c4ac87;text-align:left}
 #special .st-prices>div{display:flex;align-items:center;justify-content:space-between;gap:6px;border-bottom:1px solid #dfd1bc;padding:14px 0}
@@ -161,6 +161,66 @@
  #pro #pro-pair .gap{font-size:.87rem}
 }
 
+/* CJ 2027 — lesson samples, film and personal course comparison */
+#special .cj-samples{margin-top:21px;border-top:1px solid #dac6a5}
+#special .cj-samples h5{font:700 .89rem/1.6 var(--sans);color:#74491e;margin:14px 0 5px}
+#special .cj-samples a,.cj-watch{display:flex;align-items:center;gap:10px;min-height:55px;padding:10px 0;border-bottom:1px solid #dcccb3;font:700 .96rem/1.5 var(--sans);text-decoration:none;color:var(--ink);text-align:left}
+.cj-samples a::before,.cj-watch::before{content:"";flex:0 0 30px;width:30px;height:30px;background:url("assets/play-sample.svg") center/contain no-repeat}
+.cj-samples a span,.cj-watch small{margin-left:auto;white-space:nowrap;font:500 .875rem/1.4 var(--sans);color:#615241;font-variant-numeric:tabular-nums}
+.cj-watch{margin:17px 0 8px;border-top:1px solid #dcccb3}
+#okinawa .cj-watch{border-color:#aec6bc}
+#special .cj-samples a:hover,.cj-watch:hover{color:var(--wine)}
+#member-example .cj-watch{margin:8px 0 14px;border-top:0}
+#member-example h5{margin-bottom:0}
+#member-example #annual-nudge{color:var(--muted);font:500 .93rem/1.78 var(--sans);margin:12px 0}
+button[data-plan41],.cj-window button{appearance:none;cursor:pointer;border:none;background:none;color:inherit;font:700 .95rem/1.55 var(--sans);min-height:44px;padding:6px 0;text-align:center}
+button.cj-plan-cta[data-plan41]{background:#fffdf9;color:#941b14;border:1px solid #af4c34;display:block;padding:12px 10px;width:100%;margin:12px 0 18px;font-size:1rem;min-height:51px}
+#paths .cj-plan-cta{margin-top:5px;margin-bottom:14px}
+button.cj-plan-cta[data-plan41]:hover{background:#fae9db}
+#paths summary{display:flex;justify-content:space-between;align-items:center;font-size:.92rem;cursor:pointer;min-height:44px;list-style:none}
+#paths summary:after{content:"＋";color:var(--wine)}
+#paths details[open] summary:after{content:"−"}
+#paths summary::-webkit-details-marker{display:none}
+#bill-undo{appearance:none;border:none;background:none;cursor:pointer;text-decoration:underline;text-underline-offset:.3em;font:600 .895rem/1.6 var(--sans);color:var(--wine);min-height:43px}
+body:has(.cj-window[open]){overflow:hidden}
+.cj-window{box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:0;width:min(530px,100% - 24px);max-width:none;max-height:90vh;max-height:91dvh;background:var(--white);color:var(--ink);border:none;overscroll-behavior:contain;overflow:auto;box-shadow:0 14px 52px #1a080135}
+.cj-window::backdrop{background:rgba(24,14,10,.68)}
+.cj-window header{display:flex;position:sticky;z-index:2;top:0;align-items:center;padding:4px 16px;gap:15px;background:#fbf4e8;color:#7d2118;border-bottom:1px solid #ddcaae;font:700 .91rem/1.4 var(--sans)}
+.cj-window [data-dismiss]{margin-left:auto;white-space:nowrap;color:#362c21;font-size:.9rem}
+.plan-inner{padding:22px clamp(16px,4vw,28px)}
+#cj-planner h3{font:800 clamp(1.14rem,5.1vw,1.44rem)/1.6 var(--serif);outline:none;text-wrap:balance}
+#cj-planner p{font:500 .91rem/1.69 var(--sans);margin:8px 0 0;color:#605143;text-wrap:pretty}
+.plan-choices{display:grid;gap:10px;margin-top:20px}
+.plan-choices button{min-height:52px;padding:12px;background:white;border:1px solid #d7c4a4;color:#611e17;font-size:1rem}
+.plan-choices button:hover,.plan-choices button:active{background:#fbede1;border-color:var(--red)}
+.plan-count{grid-template-columns:1fr 1fr}
+#plan-selected,#plan-lessons small{color:var(--wine);font:700 .9rem/1.45 var(--sans)}
+#plan-lessons{margin:15px 0 0;border-top:1px solid var(--line)}
+#plan-lessons li{border-bottom:1px solid var(--line)}
+#plan-lessons button{width:100%;display:flex;align-items:flex-start;gap:12px;padding:14px 0;text-align:left}
+#plan-lessons img{flex:none;width:23%;aspect-ratio:1/1;height:auto;object-fit:cover}
+#plan-lessons strong,#plan-lessons span span{display:block}
+#plan-lessons strong{font-size:1rem;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--gold)}
+#plan-lessons span span{font-size:.91rem;font-weight:500;margin-top:5px}
+#plan-calc{margin-top:15px}
+#plan-calc .plan-row{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0 8px;margin-top:4px;color:var(--ink)}
+#plan-calc strong{margin-left:auto;white-space:nowrap}
+#plan-calc .plan-full{border-top:1px solid #c8b18b;margin-top:9px;padding-top:9px;font-weight:700}
+#cj-planner #plan-gap{background:var(--paper);padding:12px 5px;color:#991912;font-weight:700;font-size:1.1rem;text-align:center;line-height:1.5}
+#cj-planner #plan-commit{display:flex;color:white;background:var(--red);width:100%;margin:18px 0 5px;padding:10px;min-height:54px}
+#cj-planner #plan-join{width:100%;color:#871d14;text-decoration:underline;text-underline-offset:4px;margin-top:6px}
+#cj-player{width:min(500px,100% - 18px)}
+#cj-player.is-trip{width:min(410px,100% - 18px)}
+#cj-player header{gap:8px;font-size:.92rem;padding:3px 12px}
+#cj-screen{display:block;width:100%;max-height:61vh;max-height:60dvh;object-fit:contain;aspect-ratio:4/5;background:#17120f}
+.is-trip #cj-screen{aspect-ratio:9/16}
+.film-bar{display:flex;gap:0 14px;flex-wrap:wrap;justify-content:center;align-items:center;padding:5px 10px 0}
+.film-bar a,.film-bar button{display:flex;align-items:center;min-height:42px;text-underline-offset:4px;font-size:.89rem;color:var(--wine);text-decoration:underline}
+.film-bar a{color:var(--muted)}
+#film-info{display:block;font:.875rem/1.55 var(--sans);text-align:center;padding:0 12px 12px;color:var(--muted)}
+@media(max-width:370px){#special .cj-samples a,.cj-watch{font-size:.88rem;gap:6px}.cj-samples a::before,.cj-watch::before{width:25px;height:25px;flex-basis:25px}}
+
+.focus-extra{display:grid;justify-items:center;gap:2px}.focus-extra .cj-watch{margin:0;border:0;font-size:.875rem;min-height:43px;padding:5px 0;white-space:nowrap}.focus-extra .cj-watch::before{width:22px;height:22px;flex-basis:22px}.focus-extra .button{width:100%} @media(max-width:1050px){.focus-extra .cj-watch small{display:none}}
 </style>
 </head>
 <body>
@@ -228,7 +288,7 @@
         </div>
         <div class="focus-action">
           <p>継続中はずっと同じ月額。<br>通常より<strong>年間24,000円</strong>お得です。</p>
-          <a class="button" href="#pro">入会条件を見る</a>
+          <div class="focus-extra"><a class="button" href="#pro">入会条件を見る</a><a class="cj-watch" data-reel="annual" aria-haspopup="dialog" href="https://cj-new-year-2027.betterbracelet129.chatgpt.site/assets/cj-seminars-2027.mp4">全12講座を動画で見る<small>48秒・字幕</small></a></div>
         </div>
       </div>
       <div class="wrap focus-offer" data-feature="video" hidden>
@@ -324,7 +384,12 @@
           <h4>遂に完成！！<br>上肢編・下肢編、全6本。</h4>
           <p>「腕を上げると肩が痛い」「階段を下りると膝が気になる」。まず何を確かめ、その結果からどの手技を選びますか？</p>
           <p>原口慶篤の実演でテストを学び、ケース問題で自分の判断を試し、選んだ手技を動画で確かめる。上肢・下肢を同じ順序で学べる動画教材です。</p>
-          <a class="film" href="https://youtu.be/Uedo6XU29JM" target="_blank" rel="noopener noreferrer">肩の評価を動画で見る<span>YouTube</span></a>
+          <div class="cj-samples" id="special-samples">
+            <h5>教材を一部公開中　BALチャンネル</h5>
+            <a href="https://www.youtube.com/watch?v=Uedo6XU29JM" target="_blank" rel="noopener noreferrer">上肢編　肩の6つの評価パターン<span>17:03</span></a>
+            <a href="https://www.youtube.com/watch?v=0PuREz-T8lA" target="_blank" rel="noopener noreferrer">下肢編　評価パターンの選び方<span>35:22</span></a>
+            <a href="https://www.youtube.com/watch?v=5R55vA3Cty0" target="_blank" rel="noopener noreferrer">下肢編　手技と受講者の声<span>17:17</span></a>
+          </div>
         </div>
         <div class="st-course" aria-label="Special Test 全6本の内訳"><section class="st-side"><h5>上肢編<span>肩・肘・手首</span><small>全3本</small></h5><dl><div><dt>評価法パターン集編</dt><dd id="st-upper-1">腕を上げた時の痛み方から、次に何を確かめるかを学ぶ。</dd></div><div><dt>問題集編<em>新作</em></dt><dd id="st-upper-2">肩や肘のケースを読み、自分ならどのテストを選ぶか考える。</dd></div><div><dt>手技編<em>新作</em></dt><dd id="st-upper-3">評価結果に合わせて手技を選び、原口の手の当て方や動かし方を追う。</dd></div></dl></section><section class="st-side"><h5>下肢編<span>股関節・膝・足部</span><small>全3本</small></h5><dl><div><dt>評価法パターン集編</dt><dd id="st-lower-1">股関節・膝・足部に加え、脊柱の動きとの関係をテストで確かめる。</dd></div><div><dt>問題集編</dt><dd id="st-lower-2">年齢や仕事、運動歴の異なる全50問。次の一手を考え、解説と見比べる。</dd></div><div><dt>手技編</dt><dd id="st-lower-3">70種類の手技を収録。何を根拠にその手技を選ぶか、実演で確かめる。</dd></div></dl></section><p class="st-view">上肢編の新作2本は<strong>1月4日から視聴可能</strong>です。</p></div>
         <div class="chapter-purchase">
@@ -375,6 +440,7 @@
           <h4>海で動き、森で休む。<br>次は、あなたのお客様と。</h4>
           <p>初日は沖縄の海でSUPを体験し、原口慶篤と一緒に運動後のケアを実習。翌日は森に囲まれた湖で、沖縄の木造船「サバニ」とSUPを楽しみます。</p>
           <p>最終日は、どのお客様に、どんな時間を過ごしてほしいかを考えます。今回の体験をもとに、定員や価格まで相談しながら、ご自身が主催するリトリートを形にします。</p>
+          <a id="okinawa-film" class="cj-watch" data-reel="okinawa" aria-haspopup="dialog" href="https://cj-new-year-2027.betterbracelet129.chatgpt.site/assets/okinawa-norio-2027.mp4">原口慶篤が語る、沖縄の3日間<small>1分31秒</small></a>
           <a class="retreat-more" href="https://c-japan.jp/retreat/okinawa/"><span>沖縄リトリート 新春特設ページ</span>写真で見る、2泊3日のプログラム</a>
         </div>
         <div class="chapter-purchase" id="okinawa-apply">
@@ -393,7 +459,7 @@
         </div>
       </div>
     </article>
-    <article class="chapter pro schedule-item" id="pro" data-start="2027-01-12" data-end="2027-01-15" aria-labelledby="pro-title">
+    <article class="chapter pro schedule-item" id="pro" tabindex="-1" data-start="2027-01-12" data-end="2027-01-15" aria-labelledby="pro-title">
       <div class="wrap story">
         <header class="chapter-banner part-3"><span class="sale-number">新春<span>第三弾</span></span>
           <h3 id="pro-title">PRO members</h3>
@@ -428,6 +494,7 @@
             <a class="notice-link calendar-file" href="CJ-PRO-2027.ics" download="CJ-PRO-2027.ics">受付期間をカレンダーに保存</a>
             <div class="member-example" id="member-example">
               <h5>年間セミナーの会員優待</h5>
+              <p id="annual-nudge"></p><a class="cj-watch" data-reel="annual" aria-haspopup="dialog" href="https://cj-new-year-2027.betterbracelet129.chatgpt.site/assets/cj-seminars-2027.mp4">全12講座を動画で見る<small>48秒・字幕</small></a><button class="cj-plan-cta" type="button" data-plan41 aria-haspopup="dialog">2問で自分に合う講座を探す</button>
               <section class="fee-example" id="pro-pair" aria-label="会員価格の比較">
                 <div class="fee-tabs" role="group" aria-label="受けたい講座数で例を切り替え">
                   <button type="button" data-count="1" aria-pressed="false">1講座</button>
@@ -478,6 +545,7 @@
         <div class="chapter-copy">
           <h4>今年、どんな技術を磨きたいですか。</h4>
           <p>足の動きを動画で比べる。前ももばかりに効くスクワットを見直す。現場で迷う場面を、原口慶篤と実技で掘り下げる年間12講座です。</p>
+          <a class="cj-watch" data-reel="annual" aria-haspopup="dialog" href="https://cj-new-year-2027.betterbracelet129.chatgpt.site/assets/cj-seminars-2027.mp4">全12講座を動画で見る<small>48秒・字幕</small></a>
           <dl class="milestones">
             <div><dt><time datetime="2027-01-16">1/16</time>〜<time datetime="2027-01-22">22</time></dt><dd>各講座を動画で紹介</dd></div>
             <div><dt>1/23〜30</dt><dd>このページで先行受付</dd></div>
@@ -524,16 +592,19 @@
       </div>
       <div class="chooser" id="estimate">
         <div class="months">
-          <section class="paths" id="paths" aria-labelledby="path-title" hidden>
+          <section class="paths" tabindex="-1" id="paths" aria-labelledby="path-title" hidden>
             <div class="path-top">
               <h3 id="path-title">目的から講座を選ぶ</h3>
               <button type="button" class="undo" id="restore-picks" hidden>元に戻す</button>
             </div>
+            <div id="course-plan"><button class="cj-plan-cta" type="button" data-plan41 aria-haspopup="dialog">2問で自分に合う講座を探す</button></div>
+            <details id="quick-plans"><summary>目的別の組み合わせ例を見る</summary>
             <div class="path-buttons" role="group" aria-labelledby="path-title">
               <button type="button" data-bundle="3,4,6" aria-pressed="false" aria-controls="path-view"><b>姿勢改善</b><small>3・4・6月</small></button>
               <button type="button" data-bundle="2,8,12" aria-pressed="false" aria-controls="path-view"><b>施術メニュー</b><small>2・8・12月</small></button>
               <button type="button" data-bundle="9,10" aria-pressed="false" aria-controls="path-view"><b>関節調整</b><small>9・10月</small></button>
             </div>
+            </details>
             <div class="path-view" id="path-view" hidden>
               <div data-course-set="3,4,6" hidden>
                 <h4>足元から、立ち姿と動きを見直す。</h4>
@@ -814,6 +885,7 @@
         </div>
         <aside class="bill" id="bill" tabindex="-1" aria-labelledby="bill-title" hidden>
           <div class="bill-heading"><h3 id="bill-title">受講料の合計</h3><button type="button" id="clear-picks" hidden>選択を解除</button></div>
+          <button type="button" id="bill-undo" hidden>変更前の選択に戻す</button>
           <div id="bill-intro">
             <p>講座を選ぶと、割引後の金額がここに表示されます。</p>
             <button type="button" id="try-pair">3月と4月の2講座で試す</button>
@@ -875,6 +947,43 @@
     </div>
   </section>
 </main>
+<dialog id="cj-planner" class="cj-window" aria-label="おすすめ受講プラン">
+  <header><button id="plan-back" type="button" hidden>戻る</button><b id="plan-progress">1 / 2</b><button type="button" data-dismiss>閉じる ×</button></header>
+  <div class="plan-inner">
+    <section data-step="goal">
+      <h3 tabindex="-1">現場で、何を変えたいですか？</h3>
+      <p>一番近いものを選んでください。</p>
+      <div id="plan-goals" class="plan-choices"></div>
+    </section>
+    <section data-step="size" hidden>
+      <small id="plan-selected"></small>
+      <h3 tabindex="-1">今年は何講座、受けたいですか？</h3>
+      <p>受講条件のない新春対象講座から選びます。あとで変更できます。</p>
+      <div class="plan-choices plan-count"><button type="button" data-plan-size="1">1講座</button><button type="button" data-plan-size="2">2講座</button><button type="button" data-plan-size="3">3講座</button><button type="button" data-plan-size="4">4講座</button></div>
+    </section>
+    <section data-step="result" id="plan-result" hidden>
+      <h3 id="plan-title" tabindex="-1"></h3>
+      <ul id="plan-lessons"></ul>
+      <p id="plan-trip" hidden>7月は3日間の合宿です。宿泊費・交通費・食費は別途かかります。</p>
+      <div id="plan-calc"></div>
+      <p id="plan-gap"></p>
+      <p id="plan-conditions"></p>
+      <button type="button" id="plan-commit" class="button"></button>
+      <p id="plan-intent"></p>
+      <button type="button" id="plan-join" class="plan-more"></button>
+    </section>
+  </div>
+</dialog>
+<dialog class="cj-window" id="cj-player" aria-labelledby="film-title">
+  <header><b id="film-title"></b><button type="button" data-dismiss>閉じる ×</button></header>
+  <video id="cj-screen" controls playsinline preload="none" aria-labelledby="film-title"></video>
+  <div class="film-bar"><button type="button" id="film-course" class="plan-more">この講座を見る</button>
+    <button type="button" data-plan41 aria-haspopup="dialog">2問で講座を選ぶ</button>
+    <a id="film-link" href="#" target="_blank" rel="noopener">動画を別画面で開く</a>
+  </div>
+  <small id="film-info"></small>
+</dialog>
+
 <dialog id="course-dialog" aria-labelledby="dialog-title">
   <header><span id="dialog-season">年間セミナー</span><button type="button" id="dialog-close" autofocus>閉じる <span aria-hidden="true">×</span></button></header>
   <div class="dialog-content">
