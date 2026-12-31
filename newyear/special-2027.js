@@ -18,6 +18,12 @@ function status(offer,now){
   if(offer.state!=="auto"||t>=Date.UTC(2027,0,offer.end+1))return "closed";
   return t<Date.UTC(2027,0,offer.start)?"before":"open";
 }
+function checkoutURL(mask,prices){
+  const quoteTotal=quote(mask,prices).total;
+  if(!mask||!Number.isSafeInteger(quoteTotal)||quoteTotal<=0)throw Error("empty cart");
+  const pick=lessons.filter((_,i)=>mask&(1<<i)).map(row=>row[0]).join(",");
+  return "https://cj-new-year-2027.betterbracelet129.chatgpt.site/?entry=special&pick="+encodeURIComponent(pick)+"&quote="+quoteTotal+"#special";
+}
 const money=n=>n.toLocaleString("ja-JP")+"円";
 const get=id=>document.getElementById(id);
 const checks=[...document.querySelectorAll("[data-choice]")];
@@ -34,21 +40,22 @@ function draw(save=false){
   get("total").textContent=count?count+"本　"+money(result.total)+"（税込）":"教材を選択してください";
   get("selection").textContent=mask===63?"上肢と下肢の全6本が選択されています。":mask===6?"上肢の新作2本です。評価法パターン集編は含まれません。":count?result.items.map(i=>i[1]).join(" ＋ "):"";
   get("saving").textContent=result.total<count*rates.specialSingle?"単品で選ぶより"+money(count*rates.specialSingle-result.total)+"お得です。":"";
-  get("process").hidden=result.items.length<2||state!=="open";
+  get("process").textContent="選択した教材をまとめて1件のお申し込みとして受け付けます。";
+  get("process").hidden=count<2||state!=="open";
   get("status").textContent=state==="open"?"受付中　1/"+offer.end+" 23:59まで。内容を確認してからお申し込みください。":state==="before"?"1/"+offer.start+"から受付開始。今は組み合わせと料金を確認できます。":state==="closed"?"現在、新春のお申し込みは受け付けていません。":"最新の受付状況と金額は新春ページでご確認ください。";
   for(const [code,label,cost] of result.items){
     const li=document.createElement("li"),desc=document.createElement("span");
     desc.textContent=label+"　"+money(cost);
     li.append(desc);
-    if(state==="open"){
-      const a=document.createElement("a");
-      a.className="link";a.textContent=result.items.length>1?"この分を申し込む":"申込フォームへ";
-      a.setAttribute("aria-label",label+" "+money(cost)+"の申込フォームへ");
-      a.href="./?entry=special&material="+encodeURIComponent(code)+"#special";
-      a.addEventListener("click",e=>{if(!offer||status(offer,Date.now())!=="open"){e.preventDefault();draw()}});
-      li.append(a);
-    }
     slots.append(li);
+  }
+  if(state==="open"&&mask){
+    const li=document.createElement("li"),a=document.createElement("a");
+    a.className="link";
+    a.textContent=count+"本・"+money(result.total)+"の申込へ";
+    a.href=checkoutURL(mask,rates);
+    a.addEventListener("click",e=>{if(!offer||status(offer,Date.now())!=="open"){e.preventDefault();draw()}});
+    li.append(a);slots.append(li);
   }
   if(save===true)try{history.replaceState(null,"",location.pathname+location.search+"#choose-"+mask)}catch{}
 }

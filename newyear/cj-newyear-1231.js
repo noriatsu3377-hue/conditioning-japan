@@ -824,6 +824,12 @@ function startCampaign(c,editorPreview,clock) {
       if(!editorPreview)art.scrollIntoView({block:"start"});
       return;
     }
+    if(id==="special"&&!editorPreview){
+      const code=new URLSearchParams(location.search).get("material");
+      const mask=({ "upper-test":1,"upper-case":2,"upper-technique":4,"lower-test":8,"lower-case":16,"lower-technique":32,"upper-set":7,"lower-set":56,complete:63 })[code];
+      location.assign("./special-test.html"+(Number.isInteger(mask)?"#choose-"+mask:"#choose"));
+      return;
+    }
     const rows=sem?currentRows():[];
     if(apply&&sem&&!rows.length){selectLessons();return;}
     if(previous?.art!==art||previous?.intent!==intent)form.reset();
