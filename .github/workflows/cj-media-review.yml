@@ -1,0 +1,81 @@
+name: CJ mobile media check
+on:
+  push:
+    branches: [cj-media-audit-20261231]
+    paths: ['.github/workflows/cj-media-review.yml']
+permissions: {}
+jobs:
+  prepare:
+    if: github.repository == 'noriatsu3377-hue/conditioning-japan'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 29aa8e11a426142c7e48fa361ebc148af78882a1
+          persist-credentials: false
+      - name: Check media and prepare review copy only
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v ffprobe; then
+            sudo apt-get -qq update
+            sudo apt-get -qq install -y --no-install-recommends ffmpeg
+          fi
+          dir=newyear/assets/cj-video-2027
+          mkdir "$dir"
+          range_check() {
+            curl -sS --max-time 35 --retry 1 -r 0-1 -o /dev/null -w "CHECK $1 http=%{http_code} size=%{size_download} type=%{content_type} range=%header{content-range}\n" "$2"
+          }
+          site=https://cj-new-year-2027.betterbracelet129.chatgpt.site/assets
+          range_check old-fallback https://c-japan.jp/newyear/assets/CJ-Special-Test-Q01.mp4
+          for f in hero v_dam v_sunset; do
+            range_check "$f" "https://c-japan.jp/retreat/okinawa/assets/img/$f.mp4"
+          done
+          range_check pro https://c-japan.jp/pro-members/assets/video/cj-pro-members-intro.mp4
+          for f in cj-upper-question-01 cj-seminars-2027 okinawa-norio-2027; do
+            range_check "$f" "$site/$f.mp4"
+            curl -fsS --retry 2 --max-time 80 --max-filesize 60000000 -o "$RUNNER_TEMP/$f.mp4" "$site/$f.mp4"
+          done
+          python3 - <<'PY'
+          from pathlib import Path
+          import os,json,subprocess as sp
+          def probe(path):
+              p = json.loads(sp.check_output(['ffprobe','-loglevel','error','-f','mov','-show_streams','-show_format','-of','json',str(path)]))
+              v = next(s for s in p['streams'] if s['codec_type']=='video')
+              a = [s['codec_name'] for s in p['streams'] if s['codec_type']=='audio']
+              d = float(p['format']['duration'])
+              print('MEDIA',path.name,path.stat().st_size,round(d,2),v['codec_name'],v['profile'],v['level'],v['pix_fmt'],v['width'],v['height'],a,flush=True)
+              return v,a,d
+          for name,w,h,dur,sound in [('cj-upper-question-01',960,540,27.692,True),('cj-seminars-2027',720,900,48,False),('okinawa-norio-2027',540,960,90.88,True)]:
+              src = Path(os.environ['RUNNER_TEMP'])/(name+'.mp4')
+              dest = Path('newyear/assets/cj-video-2027')/src.name
+              v,a,d = probe(src)
+              assert (v['width'],v['height'])==(w,h) and abs(d-dur)<.3 and (not sound or a)
+              keep = v['codec_name']=='h264' and v['pix_fmt']=='yuv420p' and v['profile'] in ['Constrained Baseline','Baseline','Main','High'] and 0<v['level']<=41
+              opts = ['-c:v','copy'] if keep else ['-c:v','libx264','-pix_fmt','yuv420p','-profile:v','main','-level','4.0','-crf','18','-preset','fast']
+              opts += ['-c:a','copy'] if a==['aac'] else ['-c:a','aac','-b:a','128k']
+              sp.run(['ffmpeg','-nostdin','-v','error','-xerror','-f','mov','-i',str(src),'-map','0:v:0','-map','0:a:0?','-map_metadata','-1',*opts,'-tag:v','avc1','-movflags','+faststart',str(dest)],check=True)
+              v,a,d = probe(dest)
+              b = dest.read_bytes()
+              assert b.index(b'moov')<b.index(b'mdat') and v['codec_name']=='h264' and v['pix_fmt']=='yuv420p' and abs(d-dur)<.3 and (not sound or a==['aac'])
+              sp.run(['ffmpeg','-nostdin','-v','error','-xerror','-i',str(dest),'-f','null','-'],check=True)
+              print('DECODE OK',name,flush=True)
+          PY
+          curl -fsS --retry 2 --max-time 35 --max-filesize 2000000 -o "$dir/okinawa.jpg" "$site/okinawa-film-41.jpg"
+          ffmpeg -nostdin -v error -xerror -f mjpeg -i "$dir/okinawa.jpg" -frames:v 1 -f null -
+      - name: Save to new review branch only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- newyear/assets/cj-video-2027
+          git diff --cached --stat
+          git commit -m '新春LPで使用する公開動画3本をモバイル向けに配置'
+          gh auth setup-git
+          git push origin HEAD:refs/heads/cj-newyear-mobile-video-2027
