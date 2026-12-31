@@ -468,6 +468,7 @@ figure.case60 figcaption span{display:block;font-weight:400;font-size:14px}
 <div id="final61" hidden><div aria-live="polite" aria-atomic="true"><div class="sum61"><span id="selection61"></span><strong id="total"></strong></div><p id="chosen61" hidden></p></div>
 <button type="button" id="confirm" class="cta" disabled>選択した教材の申込みに進む</button>
 <p class="terms61">予約済み・視聴できる教材との重複にご注意ください。</p></div>
+<div id="preview62" hidden aria-live="polite" aria-atomic="true" style="padding:0 12px 12px;background:#fcf4e4;border-top:1px solid #dec9a7;color:#651e18"><div class="sum61"><span id="preview-label62"></span><strong id="preview-total62"></strong></div><p id="preview-list62" style="font-size:14px;line-height:1.7;white-space:pre-line"></p></div>
 <p id="timing61" hidden></p>
 </div></section><details class="fold60" id="guide"><summary>購入・視聴について</summary><section class="faq52"><details><summary>支払いと視聴開始までの流れは？</summary><p id="paymentDetail">入金確認後、CJ事務局からメールで視聴方法をご案内します。</p><p>上肢の新作2本は1月4日から視聴可能です。</p></details><details><summary>いつまで、何回見られますか？</summary><p>今回購入した教材に視聴期限や再生回数の制限はありません。担当する方の相談に合わせて、必要な実演を何度でも見返せます。</p></details><details><summary>1本だけでも学べますか？</summary><p>はい。手順を確認したい方は評価法、判断に迷う方は問題集、手の使い方を見たい方は手技編を選べます。3本揃えると、問題で迷ったときに評価法に戻り、その先の手技まで実演で確かめられます。</p></details><details><summary>すでに持っている教材がある場合は？</summary><p>購入履歴は自動で反映されません。視聴ページと予約メールをご確認ください。上肢3本・全6本を予約した方は、上肢の問題集編と手技編を追加購入する必要はありません。</p></details></section></details><a class="support" href="mailto:noriatsu3377@gmail.com">購入・視聴についてCJ事務局に相談する</a>
 <noscript>教材の選択にはJavaScriptを有効にしてください。</noscript>
@@ -602,6 +603,7 @@ function render(c){
  function swap(modeName,items,save){
    mode=modeName;previous=false;
    reopen(items);
+   if(save&&state()==="soon")dirty=true;
    if(save&&state()==="open"){
      committed=picks();remember.write(committed);dirty=true;
    }
@@ -731,6 +733,12 @@ function render(c){
    el('total').textContent=hasSelection?yen(total):'';
    el('chosen61').hidden=!hasSelection||kind!=='custom';
    el('chosen61').textContent=hasSelection&&kind==='custom'?items.map(k=>labels[k]).join('\n'):'';
+   el('preview62').hidden=phase!=='soon'||previous;
+   if(phase==='soon'&&!previous){
+     el('preview-label62').textContent=hasSelection?current+'（税込）':kind==='one'?'単品の教材を選んでください':'教材を選ぶと合計額が表示されます。';
+     el('preview-total62').textContent=hasSelection?yen(total):'';
+     el('preview-list62').textContent=hasSelection&&kind==='custom'?items.map(k=>labels[k]).join('\n'):'';
+   }
    el('confirm').disabled=!active||!hasSelection;
    el('pricing61').hidden=false;
    updateDock();
@@ -758,7 +766,7 @@ function render(c){
  }
  function refresh(){
    const saved=remember.read();
-   if(!same(saved,committed)){custom.open=false;restore(saved)}
+   if(!same(saved,committed)&&!(legacy&&!saved.length&&!dirty)){custom.open=false;restore(saved)}
    redraw();
  }
  window.addEventListener("pageshow",refresh);document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});
