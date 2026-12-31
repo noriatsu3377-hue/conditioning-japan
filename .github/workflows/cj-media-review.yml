@@ -26,6 +26,23 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          export CJ_LIVE=1
+          dir=newyear/assets/cj-video-2027
+          for f in cj-upper-question-01 cj-seminars-2027 okinawa-norio-2027; do
+            src="$dir/$f.mp4"
+            url="https://c-japan.jp/$src"
+            expected=$(stat -c%s "$src")
+            for req in 0-1 51000-51099; do
+              status=$(curl -sS --retry 3 --retry-all-errors --max-time 30 -r "$req" -D "$RUNNER_TEMP/rh" -o "$RUNNER_TEMP/rb" -w '%{http_code}' "$url")
+              echo "CHECK $f $req $status $(wc -c < "$RUNNER_TEMP/rb")"
+              test "$status" = 206
+              grep -Fiq "content-range: bytes $req/$expected" "$RUNNER_TEMP/rh"
+              grep -Fiq "content-type: video/mp4" "$RUNNER_TEMP/rh"
+            done
+            curl -fsS --retry 2 --max-time 60 -o "$RUNNER_TEMP/test.mp4" "$url"
+            cmp "$src" "$RUNNER_TEMP/test.mp4"
+            echo "OK binary $f"
+          done
           root=$PWD
           mkdir -p "$RUNNER_TEMP/cj-qa"
           cd "$RUNNER_TEMP/cj-qa"
@@ -87,6 +104,7 @@ jobs:
            const check=async(label,fn)=>{try{await fn()}catch(e){console.log('FAIL',label,e.message.slice(0,145));process.exitCode=1}};
            await check('question',async()=>{
              await go('/newyear/st-upper-case.html#sample');
+             await p.locator('#sample [data-film-tools]').waitFor({state:'visible'});
              await watch('#sample video','Q1');
              const q=p.locator('#sample video');
              await q.evaluate(v=>{v.currentTime=0;return v.play()});
