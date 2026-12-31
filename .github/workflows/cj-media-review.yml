@@ -72,7 +72,7 @@ jobs:
            const q=p.locator('#sample video');
            const state=async name=>console.log('TEST status',tag,name,await q.evaluate(v=>[v.currentTime,v.duration,v.readyState,v.seeking,v.ended,v.paused,v.error?.code,v.networkState].join(',')));
            const wait=async (fn,t=6500)=>{try{await p.waitForFunction(fn,null,{timeout:t,polling:200});return true}catch{return false}};
-           const played=async()=>{const n=await q.evaluate(v=>v.currentTime);return wait(async()=>{let v=document.querySelector('#sample video');return !v.paused&&v.currentTime>0.5&&!v.seeking})};
+           const played=async (t=0)=>{try{await p.waitForFunction(t=>{const v=document.querySelector('#sample video');return !v.paused&&!v.seeking&&v.currentTime>t+2},t,{timeout:12000,polling:250});return true}catch{return false}};
            await q.scrollIntoViewIfNeeded();
            const tap=async()=>{const r=await q.boundingBox();await p.touchscreen.tap(r.x+r.width/2,r.y+r.height/2)};
            await tap();
@@ -87,24 +87,21 @@ jobs:
              await state(n);
              return settled&&await q.evaluate((v,t)=>Math.abs(v.currentTime-t)<.2,t);
            };
-           let ok=await seek(14,'back-14');
-           if(!ok){
-              console.log('TEST paused seek did not settle',tag);
-              await q.evaluate(v=>{v.play().catch(()=>{})});
-              ok=await played();
-              await state('after resume');
-              if(ok)await q.evaluate(v=>v.pause());
-           }
-           if(!await seek(0,'back-0'))ok=false;
+           await seek(14,'back-14');
+           await q.evaluate(v=>{v.play().catch(()=>{})});
+           const ok=await played(14);
+           await state('after-resume-from-14');
+           if(ok)await q.evaluate(v=>v.pause());
+           await seek(0,'back-0');
            await q.evaluate(v=>{v.play().catch(()=>{})});
            const resumed=await played();
            await state('resume-0');
            if(ok&&resumed)console.log('OK rewind and resume',tag);
-           else if(!withRoute)process.exitCode=1;
+           else {console.log("FAIL seek",tag,ok,resumed);process.exitCode=1;}
            await p.close();
           };
           const status=await Promise.allSettled([test(false),test(true)]);
-          for(let i=0;i<status.length;i++)if(status[i].status==='rejected'){console.log('FAIL',i,status[i].reason.message.slice(0,110));if(i===0)process.exitCode=1}
+          for(let i=0;i<status.length;i++)if(status[i].status==='rejected'){console.log('FAIL',i,status[i].reason.message.slice(0,110));process.exitCode=1}
           }finally{await b.close()}
           })().catch(e=>{console.log('FAIL',e.message.slice(0,120));process.exitCode=1});
           JS
