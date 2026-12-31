@@ -163,6 +163,12 @@ function offer52(box,cart,prices,add,format,preview){
   const newItems=new Set(["upper-case","upper-technique"]);
   const stSaving=3*c.specialSingle-c.specialTriple;
   el("st-saving").hidden=stSaving<=0;
+  const compare62=document.createElement("a");
+  compare62.href="special-test.html#sets";
+  compare62.textContent="教材を組み合わせて合計を見る";
+  compare62.className="text-link";
+  compare62.style.cssText="display:inline-flex;align-items:center;min-height:44px";
+  el("st-saving").parentElement.append(compare62);
   el("st-saving").textContent="同じ部位の3本セットは、新春単品3本の合計より"+money(stSaving)+"お得です。";
   el("fresh-total").textContent=el("choice-new").textContent=money(newItems.size*c.specialSingle);
   function materialInfo(p){
@@ -1153,6 +1159,11 @@ function offer52(box,cart,prices,add,format,preview){
       "seminars-video":priority+"会員資格と受講条件の確認後に金額をご案内します。"+(rows.some(r=>r.checkbox.value==="7")?"7月合宿の交通・宿泊・食費は別途です。":"")
     };
     el("entry-policy").textContent=cond[id];
+    if(id==="pro"){
+      const termsLink=node("a","自動更新・退会・お支払いの条件");
+      termsLink.href="/pro-members/legal/";termsLink.target="_blank";termsLink.rel="noopener noreferrer";termsLink.style.textDecoration="underline";
+      el("entry-policy").append(document.createElement("br"),termsLink);
+    }
     if(id==="pro")el("entry-policy").append(document.createElement("br"),node("strong","ZERO MEMBERSの方へ　"),transfer);
     if(id==="okinawa"){
       const policy=node("a","参加条件・キャンセル規定を確認する");
