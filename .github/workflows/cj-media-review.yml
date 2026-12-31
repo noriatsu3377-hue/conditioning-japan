@@ -64,6 +64,11 @@ jobs:
            const watch=async(sel,label,seek=true)=>{
              const v=p.locator(sel);
              await v.scrollIntoViewIfNeeded();
+             if(label==='Q1'){
+               const button=await v.boundingBox();
+               assert(button&&button.width>0);
+               await p.touchscreen.tap(button.x+button.width/2,button.y+button.height/2);
+             }
              const j=await v.evaluate(async v=>{
                try{
                  if(v.paused)await Promise.race([v.play(),new Promise((_,reject)=>setTimeout(()=>reject(Error('start timeout')),8000))]);
@@ -83,6 +88,10 @@ jobs:
            await check('question',async()=>{
              await go('/newyear/st-upper-case.html#sample');
              await watch('#sample video','Q1');
+             const q=p.locator('#sample video');
+             await q.evaluate(v=>{v.currentTime=0;return v.play()});
+             await p.waitForFunction(()=>document.querySelector('#sample video').ended,null,{timeout:45000});
+             console.log('OK Q1 full playback');
              assert(await p.locator('#sample video').evaluate(v=>v.currentSrc===v.closest('section').querySelector('a').href && v.currentSrc.indexOf('#')<0 && v.getBoundingClientRect().right<=window.innerWidth+1));
              assert(await p.locator('[data-film-failed]').isHidden());
            });
@@ -116,7 +125,22 @@ jobs:
            });
            await go('/retreat/okinawa/');
            for(const [i,label] of ['hero','norio','dam','sunset'].entries())await check(label,async()=>{let v=p.locator('video').nth(i);await v.evaluate((v,i)=>v.dataset.qt=String(i),i);await watch('video[data-qt="'+i+'"]',label)});
-           await check('pro',async()=>{await go('/pro-members/');await watch('video[data-intro-video]','pro')});
+           await check('pro',async()=>{await go('/pro-members/');
+             if(await p.locator('video[data-intro-video]').isHidden()){
+               assert.strictEqual(await p.locator('html').getAttribute('data-phase'),'post');
+               console.log('QA PRO is hidden per schedule. Test standalone media');
+               await p.evaluate(()=>{
+                 const v=document.querySelector('video[data-intro-video]');
+                 const copy=document.createElement('video');
+                 copy.setAttribute('data-standalone','');
+                 copy.setAttribute('playsinline','');
+                 copy.controls=true;
+                 copy.src=v.querySelector('source').src;
+                 copy.style.width='100%';
+                 document.body.replaceChildren(copy);
+               });
+               await watch('video[data-standalone]','pro-standalone');
+             } else await watch('video[data-intro-video]','pro')});
            await c.close();
            }finally{await b.close();port.close()}
           });
