@@ -1593,6 +1593,32 @@ function offer52(box,cart,prices,add,format,preview){
     el("film-course").textContent=activeLesson()+"月の講座を見る";
   }
   film.addEventListener("timeupdate",updateScene);
+  const filmStatus=el("film-status"),filmRetry=el("film-retry");
+  let playingLink=null;
+  function filmFeedback(message=""){
+    if(!filmStatus||!filmRetry)return;
+    filmStatus.textContent=message;
+    filmStatus.hidden=filmRetry.hidden=!message;
+    const fallback=message&&film.error&&playingLink?.dataset.backup;
+    if(playingLink)el("film-link").href=fallback||playingLink.href;
+    el("film-link").textContent=fallback?"予備の動画を開く":"動画を別画面で開く";
+  }
+  function playbackIssue(){
+    if(!playingLink||!cinema.open)return;
+    filmFeedback(film.error?"動画を読み込めませんでした。":"映像の再生ボタンをタップしてください。");
+  }
+  function startFilm(){
+    const current=playingLink;
+    if(!current||!cinema.open)return;
+    filmFeedback();
+    film.src=current.href;
+    film.play()?.catch(err=>{
+      if(playingLink===current&&err.name!=="AbortError")playbackIssue();
+    });
+  }
+  film.addEventListener("error",()=>{if(film.error)playbackIssue()});
+  film.addEventListener("playing",()=>filmFeedback());
+  filmRetry?.addEventListener("click",startFilm);
   all("[data-reel]").forEach(b=>b.addEventListener("click",e=>{
     if(e.metaKey||e.ctrlKey||e.shiftKey||!cinema.showModal)return;
     e.preventDefault();
@@ -1606,11 +1632,13 @@ function offer52(box,cart,prices,add,format,preview){
     cinema.classList.toggle("is-trip",trip);
     cinema.classList.toggle("is-sample44",upper);
     film.muted=seminars;
-    film.src=b.href;
-    updateScene();cinema.showModal();cinema.scrollTop=0;
-    film.play().catch(()=>{});
+    playingLink=b;
+    cinema.showModal();cinema.scrollTop=0;
+    startFilm();updateScene();
   }));
   cinema.addEventListener("close",()=>{
+    if(cinema.open)return;
+    playingLink=null;filmFeedback();
     film.pause();film.removeAttribute("src");film.load();filmKind="";
   });
   el("film-course").addEventListener("click",()=>{
