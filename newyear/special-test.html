@@ -416,7 +416,25 @@ figure.case60 figcaption span{display:block;font-weight:400;font-size:14px}
 <body data-lesson="">
 <div id="demo" hidden>1月4日の確認版　｜　Stripeテスト・実請求なし</div>
 <header><div class="wrap"><img src="assets/cj-logo.png" width="720" height="145" alt="CONDITIONING JAPAN"><a id="back" href="./#special">新春初売りに戻る</a></div></header>
-<main class="wrap"><section id="result" hidden aria-live="polite"><h2 id="outcome"></h2><p id="returnText"></p><p id="ref"></p><button class="cta" id="retryPayment" hidden>入金状況を確認する</button><a id="resume" class="cta" hidden>同じ決済画面に戻る</a><a id="proNext" class="cta" href="./#pro" hidden>PRO membersの講座例を見る</a><a class="support" href="mailto:noriatsu3377@gmail.com">CJ事務局に問い合わせる</a></section>
+<main class="wrap">
+<details id="order-help" class="notice" style="margin:16px 0;padding:10px 15px">
+<summary style="cursor:pointer;color:var(--red);font-weight:700">お申し込み済みの方へ</summary>
+<div style="padding-top:10px">
+<p><strong>お支払い後は、再度のお申し込みは不要です。</strong><br>事務局で入金を確認し、視聴方法をメールでお知らせします。</p>
+<p>決済を途中で閉じた場合や、支払いが完了したか分からない場合は、もう一度支払う前に事務局にお問い合わせください。受付番号がお手元にあれば、メールにご記入ください。</p>
+<p><a href="mailto:noriatsu3377@gmail.com?subject=Special%20Test%20%E3%81%8A%E6%94%AF%E6%89%95%E3%81%84%E7%8A%B6%E6%B3%81%E3%81%AE%E7%A2%BA%E8%AA%8D">CJ事務局に支払い状況を確認する</a></p>
+</div></details>
+<script>
+(function(){
+  const fromCheckout=/^https:\/\/(checkout|buy)\.stripe\.com\//i.test(document.referrer);
+  const hasOrderRef=/(?:^|[^a-z0-9])(?:CJ-[A-F0-9]{12}|cs_(?:test|live)_[a-z0-9]+)(?:[^a-z0-9]|$)/i.test(location.search+location.hash);
+  const hasPaymentAction=/(?:^|[?&#])(?:checkout|payment|session_id|payment_status|receipt|stripe)(?:=|&|$)/i.test(location.search+location.hash);
+  const nativeReturn=["return","cancel"].includes(new URLSearchParams(location.search).get("payment"));
+  const help=document.getElementById("order-help");
+  if(nativeReturn)help.hidden=true;
+  else if(fromCheckout||hasOrderRef||hasPaymentAction)help.open=true;
+})();
+</script><section id="result" hidden aria-live="polite"><h2 id="outcome"></h2><p id="returnText"></p><p id="ref"></p><button class="cta" id="retryPayment" hidden>入金状況を確認する</button><a id="resume" class="cta" hidden>同じ決済画面に戻る</a><a id="proNext" class="cta" href="./#pro" hidden>PRO membersの講座例を見る</a><a class="support" href="mailto:noriatsu3377@gmail.com">CJ事務局に問い合わせる</a></section>
 <div id="catalog"><p class="sale60"><span data-sale></span><span id="period"></span></p><figure><img src="assets/program-seminars.webp" alt="腕の動きを確認する原口慶篤" width="1000" height="667" fetchpriority="high"><figcaption><h1>Special Test</h1><p>&amp; New Conditioning</p></figcaption></figure>
 <h2 class="head60">どの部位を学びたいですか？</h2>
 <p id="status" class="status" hidden></p>
@@ -626,7 +644,10 @@ function render(c){
    }
  }
  tab(!activeCode&&query.get('side')==='lower'?'lower':currentSide);
+ const legacy=/^#choose-([1-9]|[1-5][0-9]|6[0-3])$/.exec(location.hash);
+ if(legacy&&!committed.length){const bits=Number(legacy[1]);if((bits&7)===0)tab("lower");committed=codes.filter((_,i)=>bits&(1<<i))}
  restore(committed);
+ if(legacy)requestAnimationFrame(goToPrice);
  for(const t of all('[data-side]'))t.onclick=()=>{
    if(currentSide===t.dataset.side)return;
    custom.open=false;
