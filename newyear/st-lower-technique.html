@@ -412,7 +412,8 @@ figure.case60 figcaption span{display:block;font-weight:400;font-size:14px}
 .basis61 .replay strong{font-weight:650;margin-right:.55em}
 @media(max-width:359px){.basis61 .replay{font-size:13px}}
 @media(min-width:530px){.basis61 .replay{font-size:15px}}
-</style></head>
+</style><style>.ny-six{border-left:3px solid #b5904f;padding:0 0 0 14px;text-align:left;color:#342922;letter-spacing:normal;font-size:.94rem;line-height:1.75;margin:18px 0;overflow-wrap:anywhere}.ny-six strong,.ny-six b{color:#811b18;font-weight:700}.ny-six p,#special .ny-six p{font:inherit;margin:6px 0;text-align:left;color:inherit}.ny-six b:not([hidden]){display:block;margin-top:6px}.ny-six [hidden]{display:none!important}</style>
+</head>
 <body data-lesson="lower-technique">
 <div id="demo" hidden>1月4日の確認版　｜　Stripeテスト・実請求なし</div>
 <header><div class="wrap"><img src="assets/cj-logo.png" width="720" height="145" alt="CONDITIONING JAPAN"><a id="back" href="special-test.html?side=lower#choose">教材一覧へ</a></div></header>
@@ -439,6 +440,7 @@ figure.case60 figcaption span{display:block;font-weight:400;font-size:14px}
 <span class="money61"><s>264,000円</s><span class="rate61" data-percent="6"></span></span>
 <span class="sub61">上肢編＋下肢編</span>
 <strong class="price61" data-price="6"></strong></label></fieldset>
+<div class="ny-six"><strong>午前は肩、午後は膝。両方の相談を受ける方へ</strong><p>腕を下ろすと肩が痛む方には、どの検査を選ぶ？ 階段で膝が気になる方なら、股関節や足部のどこを見る？</p><p>指導前に評価法を見返し、問題集で自分の判断と原口の解説を比べる。手技編で実演を確認し、介入後にもう一度動きを確かめる。全6本なら、上肢・下肢の両方でこの流れを学べます。</p><b id="ny-six-saving" hidden></b></div>
 <p class="basis61">割引率は通常単価44,000円の合計と比較。<span class="replay"><strong>視聴期限なし</strong>指導前に何度でも見返せます。</span></p>
 <details id="custom61" class="fold60"><summary id="customLabel">教材を自由に組み合わせる</summary>
 <p>必要な教材にだけチェックしてください。同じ部位の3本、全6本にはセット価格が適用されます。</p>
@@ -565,6 +567,7 @@ function render(c){
  let currentSide=activeCode.split('-')[0]||'upper',nearPrice=false;
  function showSale(){
    const closed=state()==='closed';
+   el("ny-six-saving").hidden=closed||delta63<=0;
    el("period").textContent=closed?"受付終了":displayDate();
    for(const band of all('[data-sale]')){
      band.textContent=closed||!best?"新春初売り":"新春限定 最大"+best+"%OFF";
@@ -667,6 +670,12 @@ function render(c){
    const amount=n===2?2*c.specialSingle:amountFor(n);
    t.textContent=yen(amount);
  });
+ const delta63=2*c.specialTriple-c.specialComplete;
+  if(delta63>0){
+    const label63=el("ny-six-saving");
+    label63.textContent="上肢・下肢の3本セットを別々に買うと"+yen(2*c.specialTriple)+"。全6本なら"+yen(c.specialComplete)+"で、"+yen(delta63)+"お得です。";
+    label63.hidden=false;
+  }
  all('[data-percent]').forEach(t=>{const n=Number(t.dataset.percent);t.textContent=rate(amountFor(n),n).trim()});
  all('[data-unit]').forEach(t=>{
    const unit=c.specialTriple/3;
