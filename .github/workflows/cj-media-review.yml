@@ -14,58 +14,50 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 29aa8e11a426142c7e48fa361ebc148af78882a1
+          ref: f32c274dea57807b476cfe13e40290a082681081
           persist-credentials: false
       - name: Check media and prepare review copy only
         shell: bash
         run: |
           set -euo pipefail
-          if ! command -v ffprobe; then
-            sudo apt-get -qq update
-            sudo apt-get -qq install -y --no-install-recommends ffmpeg
-          fi
-          dir=newyear/assets/cj-video-2027
-          mkdir "$dir"
-          range_check() {
-            curl -sS --max-time 35 --retry 1 -r 0-1 -o /dev/null -w "CHECK $1 http=%{http_code} size=%{size_download} type=%{content_type} range=%header{content-range}\n" "$2"
-          }
-          site=https://cj-new-year-2027.betterbracelet129.chatgpt.site/assets
-          range_check old-fallback https://c-japan.jp/newyear/assets/CJ-Special-Test-Q01.mp4
-          for f in hero v_dam v_sunset; do
-            range_check "$f" "https://c-japan.jp/retreat/okinawa/assets/img/$f.mp4"
-          done
-          range_check pro https://c-japan.jp/pro-members/assets/video/cj-pro-members-intro.mp4
-          for f in cj-upper-question-01 cj-seminars-2027 okinawa-norio-2027; do
-            range_check "$f" "$site/$f.mp4"
-            curl -fsS --retry 2 --max-time 80 --max-filesize 60000000 -o "$RUNNER_TEMP/$f.mp4" "$site/$f.mp4"
-          done
           python3 - <<'PY'
           from pathlib import Path
-          import os,json,subprocess as sp
-          def probe(path):
-              p = json.loads(sp.check_output(['ffprobe','-loglevel','error','-f','mov','-show_streams','-show_format','-of','json',str(path)]))
-              v = next(s for s in p['streams'] if s['codec_type']=='video')
-              a = [s['codec_name'] for s in p['streams'] if s['codec_type']=='audio']
-              d = float(p['format']['duration'])
-              print('MEDIA',path.name,path.stat().st_size,round(d,2),v['codec_name'],v['profile'],v['level'],v['pix_fmt'],v['width'],v['height'],a,flush=True)
-              return v,a,d
-          for name,w,h,dur,sound in [('cj-upper-question-01',960,540,27.692,True),('cj-seminars-2027',720,900,48,False),('okinawa-norio-2027',540,960,90.88,True)]:
-              src = Path(os.environ['RUNNER_TEMP'])/(name+'.mp4')
-              dest = Path('newyear/assets/cj-video-2027')/src.name
-              v,a,d = probe(src)
-              assert (v['width'],v['height'])==(w,h) and abs(d-dur)<.3 and (not sound or a)
-              keep = v['codec_name']=='h264' and v['pix_fmt']=='yuv420p' and v['profile'] in ['Constrained Baseline','Baseline','Main','High'] and 0<v['level']<=41
-              opts = ['-c:v','copy'] if keep else ['-c:v','libx264','-pix_fmt','yuv420p','-profile:v','main','-level','4.0','-crf','18','-preset','fast']
-              opts += ['-c:a','copy'] if a==['aac'] else ['-c:a','aac','-b:a','128k']
-              sp.run(['ffmpeg','-nostdin','-v','error','-xerror','-f','mov','-i',str(src),'-map','0:v:0','-map','0:a:0?','-map_metadata','-1',*opts,'-tag:v','avc1','-movflags','+faststart',str(dest)],check=True)
-              v,a,d = probe(dest)
-              b = dest.read_bytes()
-              assert b.index(b'moov')<b.index(b'mdat') and v['codec_name']=='h264' and v['pix_fmt']=='yuv420p' and abs(d-dur)<.3 and (not sound or a==['aac'])
-              sp.run(['ffmpeg','-nostdin','-v','error','-xerror','-i',str(dest),'-f','null','-'],check=True)
-              print('DECODE OK',name,flush=True)
+          import json
+          patches = json.loads(r'''{"newyear/index.html":[["href=\"https://cj-new-year-2027.betterbracelet129.chatgpt.site/assets/cj-upper-question-01.mp4\"","href=\"/newyear/assets/cj-video-2027/cj-upper-question-01.mp4\" data-backup=\"https://cj-new-year-2027.betterbracelet129.chatgpt.site/assets/cj-upper-question-01.mp4\"",1],["href=\"https://cj-new-year-2027.betterbracelet129.chatgpt.site/assets/okinawa-norio-2027.mp4\"","href=\"/newyear/assets/cj-video-2027/okinawa-norio-2027.mp4\" data-backup=\"https://cj-new-year-2027.betterbracelet129.chatgpt.site/assets/okinawa-norio-2027.mp4\"",1],["href=\"https://cj-new-year-2027.betterbracelet129.chatgpt.site/assets/cj-seminars-2027.mp4\"","href=\"/newyear/assets/cj-video-2027/cj-seminars-2027.mp4\" data-backup=\"https://cj-new-year-2027.betterbracelet129.chatgpt.site/assets/cj-seminars-2027.mp4\"",3],["cj-live-53.js?v=0d22ea43","cj-live-53.js?v=video2027a",1],["<video id=\"cj-screen\" controls playsinline","<video id=\"cj-screen\" controls playsinline webkit-playsinline",1],["<div class=\"film-bar\"><button type=\"button\" id=\"film-course\"","<small id=\"film-status\" role=\"status\" hidden></small>\n  <div class=\"film-bar\"><button type=\"button\" id=\"film-retry\" hidden>もう一度再生</button>\n    <button type=\"button\" id=\"film-course\"",1],["#film-info{display:block","#film-retry[hidden],#film-status[hidden]{display:none!important}\n#film-status{display:block;margin:8px 10px 0;text-align:center;line-height:1.5}\n#film-info{display:block",1]],"newyear/cj-live-53.js":[["  film.addEventListener(\"timeupdate\",updateScene);","  film.addEventListener(\"timeupdate\",updateScene);\n  const filmStatus=el(\"film-status\"),filmRetry=el(\"film-retry\");\n  let playingLink=null;\n  function filmFeedback(message=\"\"){\n    if(!filmStatus||!filmRetry)return;\n    filmStatus.textContent=message;\n    filmStatus.hidden=filmRetry.hidden=!message;\n    const fallback=message&&film.error&&playingLink?.dataset.backup;\n    if(playingLink)el(\"film-link\").href=fallback||playingLink.href;\n    el(\"film-link\").textContent=fallback?\"予備の動画を開く\":\"動画を別画面で開く\";\n  }\n  function playbackIssue(){\n    if(!playingLink||!cinema.open)return;\n    filmFeedback(film.error?\"動画を読み込めませんでした。\":\"映像の再生ボタンをタップしてください。\");\n  }\n  function startFilm(){\n    const current=playingLink;\n    if(!current||!cinema.open)return;\n    filmFeedback();\n    film.src=current.href;\n    film.play()?.catch(err=>{\n      if(playingLink===current&&err.name!==\"AbortError\")playbackIssue();\n    });\n  }\n  film.addEventListener(\"error\",()=>{if(film.error)playbackIssue()});\n  film.addEventListener(\"playing\",()=>filmFeedback());\n  filmRetry?.addEventListener(\"click\",startFilm);",1],["    film.src=b.href;\n    updateScene();cinema.showModal();cinema.scrollTop=0;\n    film.play().catch(()=>{});","    playingLink=b;\n    cinema.showModal();cinema.scrollTop=0;\n    startFilm();updateScene();",1],["    film.pause();film.removeAttribute(\"src\");film.load();filmKind=\"\";","    if(cinema.open)return;\n    playingLink=null;filmFeedback();\n    film.pause();film.removeAttribute(\"src\");film.load();filmKind=\"\";",1]],"newyear/st-upper-case.html":[["<p hidden id=\"sample-alt\">映像を読み込めませんでした。<a href=\"./#special-samples\">肩の評価パターンを別の実演動画で見る</a></p></section><script>(function(){const v=document.querySelector(\"#sample video\");let tried=false;function retry(){if(!tried){tried=true;v.src=\"assets/CJ-Special-Test-Q01.mp4\";return}v.hidden=true;document.getElementById(\"sample-alt\").hidden=false}v.addEventListener(\"error\",retry);if(v.error)retry()})();</script>","<div data-film-tools style=\"font-size:14px;line-height:1.6;margin-top:8px\">\n  <a href=\"/newyear/assets/cj-video-2027/cj-upper-question-01.mp4\" target=\"_blank\" rel=\"noopener\" style=\"display:inline-block;padding:10px 0;color:inherit;text-decoration:underline;text-underline-offset:4px\">動画を別画面で開く ↗</a>\n  <div data-film-failed hidden><span role=\"status\">動画を読み込めませんでした。</span>\n    <button type=\"button\" style=\"padding:10px;color:inherit;text-decoration:underline\">再読み込み</button>\n    <a href=\"https://cj-new-year-2027.betterbracelet129.chatgpt.site/assets/cj-upper-question-01.mp4\" target=\"_blank\" rel=\"noopener\" style=\"padding:10px 0;display:inline-block;color:inherit;text-decoration:underline\">予備の動画を開く ↗</a>\n  </div>\n</div></section><script defer src=\"/newyear/assets/cj-video-2027/inline.js\"></script>",1],["src=\"https://cj-new-year-2027.betterbracelet129.chatgpt.site/assets/cj-upper-question-01.mp4#t=0.1\"","webkit-playsinline width=\"960\" height=\"540\" src=\"/newyear/assets/cj-video-2027/cj-upper-question-01.mp4\"",1]],"retreat/okinawa/index.html":[["src=\"https://cj-new-year-2027.betterbracelet129.chatgpt.site/assets/okinawa-norio-2027.mp4\"","webkit-playsinline width=\"540\" height=\"960\" src=\"/newyear/assets/cj-video-2027/okinawa-norio-2027.mp4\"",1],["poster=\"https://cj-new-year-2027.betterbracelet129.chatgpt.site/assets/okinawa-film-41.jpg\"","poster=\"/newyear/assets/cj-video-2027/okinawa.jpg\"",1],["    <small>一部にイメージ映像を含みます。</small>","    <small>一部にイメージ映像を含みます。</small>\n    <div data-film-tools style=\"font-size:14px;line-height:1.6;margin-top:8px\">\n  <a href=\"/newyear/assets/cj-video-2027/okinawa-norio-2027.mp4\" target=\"_blank\" rel=\"noopener\" style=\"display:inline-block;padding:10px 0;color:inherit;text-decoration:underline;text-underline-offset:4px\">動画を別画面で開く ↗</a>\n  <div data-film-failed hidden><span role=\"status\">動画を読み込めませんでした。</span>\n    <button type=\"button\" style=\"padding:10px;color:inherit;text-decoration:underline\">再読み込み</button>\n    <a href=\"https://cj-new-year-2027.betterbracelet129.chatgpt.site/assets/okinawa-norio-2027.mp4\" target=\"_blank\" rel=\"noopener\" style=\"padding:10px 0;display:inline-block;color:inherit;text-decoration:underline\">予備の動画を開く ↗</a>\n  </div>\n</div><script defer src=\"/newyear/assets/cj-video-2027/inline.js\"></script>",1]]}''')
+          for file, edits in patches.items():
+              p = Path(file)
+              data = p.read_bytes().decode('utf8')
+              for old, new, count in edits:
+                  assert data.count(old) == count, (file,old[:44],count)
+                  data = data.replace(old,new)
+              p.write_bytes(data.encode('utf8'))
+              print('TEST patched',file)
+          Path("newyear/assets/cj-video-2027/inline.js").write_text(r'''(() => {
+            const tools=document.querySelector("[data-film-tools]");
+            const video=tools?.closest("section")?.querySelector("video");
+            if(!video)return;
+            const failed=tools.querySelector("[data-film-failed]");
+            function fail(){ failed.hidden=false; }
+            function clear(){ failed.hidden=true; }
+            video.addEventListener("error",fail);
+            video.addEventListener("playing",clear);
+            if(video.error)fail();
+            tools.querySelector("button").addEventListener("click",()=>{
+              clear();
+              video.load();
+              video.play()?.catch(error=>{
+                if(error.name!=="AbortError"&&video.error)fail();
+              });
+            });
+          })();
+          ''',encoding='utf-8')
           PY
-          curl -fsS --retry 2 --max-time 35 --max-filesize 2000000 -o "$dir/okinawa.jpg" "$site/okinawa-film-41.jpg"
-          ffmpeg -nostdin -v error -xerror -f mjpeg -i "$dir/okinawa.jpg" -frames:v 1 -f null -
+          node --check newyear/cj-live-53.js
+          node --check newyear/assets/cj-video-2027/inline.js
+          git diff --check
+          test -f newyear/assets/cj-video-2027/cj-upper-question-01.mp4
+          test -f newyear/assets/cj-video-2027/cj-seminars-2027.mp4
+          test -f newyear/assets/cj-video-2027/okinawa-norio-2027.mp4
       - name: Save to new review branch only
         env:
           GH_TOKEN: ${{ github.token }}
@@ -74,8 +66,8 @@ jobs:
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- newyear/assets/cj-video-2027
+          git add -- newyear/assets/cj-video-2027/inline.js newyear/{index.html,st-upper-case.html,cj-live-53.js} retreat/okinawa/index.html
           git diff --cached --stat
-          git commit -m '新春LPで使用する公開動画3本をモバイル向けに配置'
+          git commit -m '動画を公式ドメインから配信し、再生失敗時に再試行と別画面での視聴を可能にする'
           gh auth setup-git
           git push origin HEAD:refs/heads/cj-newyear-mobile-video-2027
