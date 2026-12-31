@@ -308,7 +308,8 @@ function offer52(box,cart,prices,add,format,preview){
     updatePath(selected);
     renderRoute48(selected);
     if(el("empty48")&&selected.length)el("empty48").hidden=true;
-    updateExample(exampleCount,selected);
+    if(planPreview&&(planPreview.saved!==currentSet().join()||intentFor(pro)==="apply"||isEnded(pro,lastDate)))planPreview=null;
+    updateExample(exampleCount,planPreview?planPreview.rows:selected);
     updateExtras(selected,gRate,pRate);
     notes63();
     rememberChoices(selected);
@@ -373,7 +374,9 @@ function offer52(box,cart,prices,add,format,preview){
     const diffText=document.createElement("p");
     diffText.className="estimate-diff";
     diffText.textContent=diff===0?"合計は同額です。":(diff>0?"PRO会費込み":"一般")+"の方が"+money(Math.abs(diff))+"安くなります。";
-    el("comparison").append(costLine("PRO会費込み",total,"pro-total"),diffText);
+    const zeroLine=node("p",zeroSummary(general,member,dues(),Number(months.value)));
+    zeroLine.className="ny-zero-estimate";
+    el("comparison").append(costLine("PRO会費込み",total,"pro-total"),diffText,zeroLine);
   }
   el("estimate").addEventListener("change",e=>{
     if(e.target.name==="dues") updateMonths();
@@ -472,15 +475,43 @@ function offer52(box,cart,prices,add,format,preview){
     3:[practice48,"3講座を同時申込"],
     4:[["2","3","4","8"],"2月 ヘッド・3月 フット・4月 美姿勢・8月 内臓調整"]
   };
-  function zeroQuote63(raw,proFee,general,member){
+  function zeroQuote63(raw,proFee,general,member,period=12){
     const input=raw.normalize("NFKC").trim();
     if(!input)return {hint:"現在の月額会費を入力してください。"};
     if(!/^(?:[0-9]{1,7}|[0-9]{1,3}(?:,[0-9]{3}){1,2})$/.test(input)||input.replace(/,/g,"").length>7)return {hint:"月額は7桁以内の整数で入力してください。",invalid:true};
     const due=Number(input.replace(/,/g,"")),delta=proFee-due;
-    return {due,delta,year:12*delta,zero:general+12*due,pro:member+12*proFee};
+    return {due,delta,year:12*delta,zero:general+period*due,pro:member+period*proFee};
   }
   const zeroInput63=el("ny-zero-fee");
-  let zeroTuition63;
+  let zeroTuition63, planPreview=null;
+  // Previewing a diagnosis never changes the customer's selected or saved courses.
+  const clearPreview=document.createElement("button");
+  clearPreview.type="button";
+  clearPreview.hidden=true;
+  clearPreview.className="ny-clear-preview";
+  el("pro-compare42").before(clearPreview);
+  clearPreview.addEventListener("click",()=>{
+    planPreview=null;
+    updateExample(exampleCount);
+    directTo(el("my-compare46"));
+  });
+  function compareZero(q){
+    if(q.hint)return q.hint;
+    const gap=q.zero-q.pro;
+    return "ZERO継続（月額"+money(q.due)+"）なら"+money(q.zero)+"。"+
+      (gap===0?"PROと同額です。":(gap>0?"PROが":"ZERO継続が")+money(Math.abs(gap))+"安くなります。");
+  }
+  function zeroSummary(gen,mem,fee,period=12){
+    const q=zeroQuote63(zeroInput63.value,fee,gen,mem,period);
+    return q.hint?"ZEROとの比較にはPRO欄で現在の月額を入力してください。":compareZero(q);
+  }
+  function refreshZeroEstimate(){
+    const info=el("comparison").querySelector(".ny-zero-estimate");
+    if(!info)return;
+    const rows=currentRows(),[g,p]=ratesFor(rows.length);
+    const sum=rate=>rows.reduce((v,r)=>v+discounted(r.amount,rate),0);
+    info.textContent=zeroSummary(sum(g),sum(p),dues(),Number(months.value));
+  }
   function showZero63(){
     if(!zeroTuition63)return;
     const {gen,mem,restricted}=zeroTuition63;
@@ -490,10 +521,9 @@ function offer52(box,cart,prices,add,format,preview){
     if(q.hint){line.textContent=q.hint;total.textContent="";return}
     const change=v=>money(Math.abs(v))+(v>0?"増":"減");
     line.textContent="現在の月額が"+money(q.due)+"なら、新春PRO（月額"+money(c.pro)+"）への切替で"+(q.delta?"会費は月"+change(q.delta)+"、12か月で"+change(q.year)+"です。":"会費は同額です。");
-    const diff=q.pro-q.zero;
-    total.textContent="上の講座と会費12か月分の合計は、ZERO継続で"+money(q.zero)+"、新春PROで"+money(q.pro)+"。"+(diff?"PROのほうが"+money(Math.abs(diff))+(diff<0?"安く":"高く")+"なります。":"合計は同額です。")+(restricted?"修了条件を満たす場合の試算です。":"");
+    total.textContent="受講料と会費12か月分で"+compareZero(q)+(restricted?"修了条件を満たす場合の試算です。":"");
   }
-  zeroInput63.addEventListener("input",showZero63);
+  zeroInput63.addEventListener("input",()=>{showZero63();refreshZeroEstimate()});
   let pairMonths,exampleCount=3;
   function updateExample(count,selection=currentRows()){
     exampleCount=count;
@@ -507,6 +537,9 @@ function offer52(box,cart,prices,add,format,preview){
     }
     const sample=personal?selection:subjectRows.filter(r=>ids.includes(r.checkbox.value));
     const n=sample.length;
+    const preview=personal&&planPreview?.rows===selection;
+    clearPreview.hidden=!preview;
+    if(preview)clearPreview.textContent=currentSet().length?"選択中の受講候補に戻す":"試算を閉じて料金例に戻る";
     pairMonths=sample.map(r=>r.checkbox.value);
     pick("#pro-pair .fee-tabs").hidden=personal;
     pick("#pro-compare42 > summary").textContent=personal?"選んだ講座の内訳を見る":"内訳を見る・講座数を変える";
@@ -518,7 +551,7 @@ function offer52(box,cart,prices,add,format,preview){
     const gen=sum(g),mem=sum(p),fee=c.pro*12,gap=gen-mem-fee;
     all("#pro-pair [data-count]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.count)===n)));
     const monthsText=n>4?"":("（"+pairMonths.join("・")+"月）");
-    el("pair-names").textContent=personal?"選択中の"+n+"講座"+monthsText+(restricted?" ※条件あり":""):"例　"+label+(n>1?"を同時申込":"を受講");
+    el("pair-names").textContent=personal?(preview?"診断の試算・未保存　":"選択中の")+n+"講座"+monthsText+(restricted?" ※条件あり":""):"例　"+label+(n>1?"を同時申込":"を受講");
     if(!personal&&n===3)el("pair-names").replaceChildren(...["例　3月 足と歩行","6月 膝とスクワット","9月 関節調整"].map(t=>node("span",t)),node("span",label));
     el("pair-gap").classList.toggle("negative46",gap<0);
     el("pair-gap").dataset.net=String(gap);
@@ -533,13 +566,13 @@ function offer52(box,cart,prices,add,format,preview){
     el("example-general").textContent=money(gen);
     el("example-member").textContent=money(mem);
     el("tuition-save").textContent="新春は月額"+money(c.pro)+"、通常は月額"+money(c.regular)+"。どちらも会費12か月分を含みます。";
-    const outcome=node("strong",gap===0?"一般とPROは同額":"一般より");
+    const outcome=node("strong",gap===0?"一般とPROは同額":"PROは一般より");
     if(gap)outcome.append(node("b",money(Math.abs(gap))),gap>0?"お得":"高くなります");
     el("pair-gap").replaceChildren(outcome);
     if(personal&&restricted)el("pair-gap").append(node("small","修了条件を満たした場合の試算です。"));
     el("pair-detail").textContent=sample.map(r=>r.checkbox.value+"月　"+r.name+"　"+money(r.amount)).join("\n");
     el("pair-math").textContent="通常受講料 "+money(sum(0))+"（税込）\n新春の一般価格 "+money(gen)+"\nPRO会員価格 "+money(mem)+"\n会費 "+money(c.pro)+" × 12か月 ＝ "+money(fee)+"\nPROの総額 "+money(mem+fee)+"\n"+(n>1?n+"講座同時申込の例。":"")+"会費は月ごとの自動更新です。";
-    el("try-head").textContent=currentSet().length?"選択中の"+currentSet().length+"講座を会費込みで比較する":"この"+n+"講座を選んで料金を比較する";
+    el("try-head").textContent=preview&&currentSet().length?"今の候補をこの"+n+"講座に変更して比較する":currentSet().length?"選択中の"+currentSet().length+"講座を会費込みで比較する":"この"+n+"講座を選んで料金を比較する";
   }
   all("#pro-pair [data-count]").forEach(b=>b.addEventListener("click",()=>updateExample(Number(b.dataset.count))));
   all("#dues-timing a,#pair-join").forEach(link=>link.addEventListener("click",e=>{
@@ -579,7 +612,9 @@ function offer52(box,cart,prices,add,format,preview){
     if(e.currentTarget===el("try-head")&&!isEnded(pro,lastDate)){
       months.value="12";pick("#dues input").checked=true;updateMonths();
     }
-    if(!currentSet().length)applySet(pairMonths);
+    if(planPreview&&e.currentTarget===el("try-head")){
+      undo=currentSet();planPreview=null;applySet(pairMonths);
+    }else if(!currentSet().length)applySet(planPreview?examples[exampleCount][0]:pairMonths);
     else renderTotals();
     el("with-dues").open=true;
     const bill=el("bill");
@@ -1208,6 +1243,7 @@ function offer52(box,cart,prices,add,format,preview){
     if(note.textContent&&!isEnded(pro,lastDate)){
       const diff=Number(el("pair-gap").dataset.net);
       note.textContent+="\n受講料と新春会費12か月分の合計は、"+(diff<0?"一般より"+money(-diff)+"高くなります":annualComparison(diff)+"です")+"（試算）。";
+      if(zeroTuition63&&!zeroQuote63(zeroInput63.value,c.pro,0,0).hint)note.textContent+="\n"+zeroSummary(zeroTuition63.gen,zeroTuition63.mem,c.pro);
     }
     note.hidden=!note.textContent;
     const cond={
@@ -1540,10 +1576,15 @@ function offer52(box,cart,prices,add,format,preview){
     el("plan-calc").replaceChildren(costLine("月額"+money(fee)+" × 12か月",fee*12,"plan-row"),
       costLine("PRO会費込み",mem+fee*12,"plan-row plan-full"));
     el("plan-basis43").textContent=gen===mem?"受講料は同額":(gen>mem?"PRO":"一般")+"は受講料が"+money(Math.abs(gen-mem))+"お得";
-    el("plan-net44").textContent="会費12か月込みで"+annualComparison(net).replace("一般料金に＋","一般に＋");
+    el("plan-net44").textContent="会費12か月込みで"+(net===0?"一般と同額":"一般より"+money(Math.abs(net))+(net>0?"安い":"高い"));
     el("plan-perks44").textContent=perks44();
-    el("plan-benefits").textContent=(net<0?"この組み合わせなら会費込みでは一般の方が安くなります。":"")+"年間セミナーの申し込みは別途必要です。";
-    el("plan-gap").textContent=net===0?"会費込みで同額":(net>0?"PRO":"一般")+"の方が"+money(Math.abs(net))+"お得";
+    el("plan-benefits").textContent="ZEROは一般受講料と今の会費12か月分で試算。年間セミナーは別途お申し込みください。";
+    el("plan-gap").textContent=net===0?"一般とPROは同額です。":(net>0?"PRO":"一般")+"が"+money(Math.abs(net))+"安くなります。";
+    const zeroPlan=node("p",zeroSummary(gen,mem,fee));
+    zeroPlan.className="ny-zero-plan";
+    const prevZero=el("plan-compare").querySelector(".ny-zero-plan");
+    if(prevZero)prevZero.remove();
+    el("plan-gap").after(zeroPlan);
     el("plan-conditions").textContent=(n>1?"同時申込の":"")+"税込試算です。"+(closed?"新規入会は通常月額で計算。":range(sub)+"の新春入会を想定。")+"講座申込時にPRO会員の方が対象です。会費は毎月自動更新です。";
     const old=currentSet(),same=old.join()===rows.map(r=>r.checkbox.value).join();
     el("plan-commit").textContent=same?"選択した講座の料金表を見る":old.length?"選択をこの"+n+"講座に変更する":"この"+n+"講座を選ぶ";
@@ -1556,7 +1597,14 @@ function offer52(box,cart,prices,add,format,preview){
     el("plan-result").classList.toggle("can-join44",applying);
     if(applying){
       el("plan-join").setAttribute("aria-haspopup","dialog");
-      el("plan-intent").textContent="このブラウザに候補を保存します。"+range(lessons)+"に講座を別途お申し込みください。";
+      let prefix="このブラウザに候補を保存します。";
+      if(merge){
+        const union=subjectRows.filter(r=>old.includes(r.checkbox.value)||rows.includes(r));
+        const [gr,pr]=ratesFor(union.length);
+        const sums=rate=>union.reduce((v,r)=>v+discounted(r.amount,rate),0);
+        prefix="保存中の候補と合わせると"+union.length+"講座。一般は"+money(sums(gr))+"、PROは会費12か月込みで"+money(sums(pr)+fee*12)+"。"+zeroSummary(sums(gr),sums(pr),fee);
+      }
+      el("plan-intent").textContent=prefix+range(lessons)+"に講座を別途お申し込みください。";
     }else el("plan-join").removeAttribute("aria-haspopup");
   }
   function renderPlan42(){
@@ -1641,7 +1689,13 @@ function offer52(box,cart,prices,add,format,preview){
     if(!guide.open||!plan42||step42!==3||isEnded(pro,lastDate))return;
     if(!wasOpen&&intentFor(pro)==="apply")return;
     guide.close();
-    if(intentFor(pro)!=="apply"){directTo(pro);return}
+    if(intentFor(pro)!=="apply"){
+      const rows=selectedPlan42();
+      planPreview=currentSet().join()===rows.map(r=>r.checkbox.value).join()?null:{rows,saved:currentSet().join()};
+      updateExample(exampleCount,rows);
+      directTo(el("my-compare46"));
+      return;
+    }
     const old=currentSet();
     const ids=[...new Set([...old,...selectedPlan42().map(r=>r.checkbox.value)])];
     if(ids.length!==old.length)undo=old;
