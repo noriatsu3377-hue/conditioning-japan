@@ -1,0 +1,219 @@
+name: CJ New Year LP checks
+on:
+  push:
+    branches: [cj-media-audit-20261231]
+    paths: ['.github/workflows/cj-ny5-check.yml']
+permissions: {}
+env:
+  NY_META: |-
+    {"files":["newyear/index.html","newyear/special-test.html","newyear/st-upper-case.html","newyear/st-upper-technique.html","newyear/st-upper-test.html","newyear/st-lower-case.html","newyear/st-lower-technique.html","newyear/st-lower-test.html","retreat/okinawa/index.html","newyear/cj-live-53.js"],"output":["newyear/index.html","newyear/special-test.html","newyear/st-upper-case.html","newyear/st-upper-technique.html","newyear/st-upper-test.html","newyear/st-lower-case.html","newyear/st-lower-technique.html","newyear/st-lower-test.html","retreat/okinawa/index.html","newyear/cj-live-53-ny5.js"],"edits":[[[0],"cj-live-53.js?v=video2027a","cj-live-53-ny5.js?v=ny5a",1],[[0],"<p id=\"st-saving\">","<div class=\"ny-six\"><strong>午前は肩、午後は膝。両方の相談を受ける方へ</strong><p>腕を下ろすと肩が痛む方には、どの検査を選ぶ？ 階段で膝が気になる方なら、股関節や足部のどこを見る？</p><p>指導前に評価法を見返し、問題集で自分の判断と原口の解説を比べる。手技編で実演を確認し、介入後にもう一度動きを確かめる。全6本なら、上肢・下肢の両方でこの流れを学べます。</p><b id=\"ny-six-saving\" hidden></b></div>\n            <p id=\"st-saving\">",1],[[9],"const stSaving=3*c.specialSingle-c.specialTriple;","const delta63=2*c.specialTriple-c.specialComplete;\n  if(delta63>0){\n    const label63=el(\"ny-six-saving\");\n    label63.textContent=\"上肢・下肢の3本セットを別々に買うと\"+money(2*c.specialTriple)+\"。全6本なら\"+money(c.specialComplete)+\"で、\"+money(delta63)+\"お得です。\";\n    label63.hidden=false;\n  }\n  const stSaving=3*c.specialSingle-c.specialTriple;",1],[[1,2,3,4,5,6,7],"<p class=\"basis61\">","<div class=\"ny-six\"><strong>午前は肩、午後は膝。両方の相談を受ける方へ</strong><p>腕を下ろすと肩が痛む方には、どの検査を選ぶ？ 階段で膝が気になる方なら、股関節や足部のどこを見る？</p><p>指導前に評価法を見返し、問題集で自分の判断と原口の解説を比べる。手技編で実演を確認し、介入後にもう一度動きを確かめる。全6本なら、上肢・下肢の両方でこの流れを学べます。</p><b id=\"ny-six-saving\" hidden></b></div>\n<p class=\"basis61\">",1],[[1,2,3,4,5,6,7],"all('[data-percent]').forEach(","const delta63=2*c.specialTriple-c.specialComplete;\n  if(delta63>0){\n    const label63=el(\"ny-six-saving\");\n    label63.textContent=\"上肢・下肢の3本セットを別々に買うと\"+yen(2*c.specialTriple)+\"。全6本なら\"+yen(c.specialComplete)+\"で、\"+yen(delta63)+\"お得です。\";\n    label63.hidden=false;\n  }\n all('[data-percent]').forEach(",1],[[0],"<div class=\"ny-host\"><h5>ご自身で開催するために</h5>","<div class=\"ny-host\"><h5>あなたの企画を、募集できる形に。</h5><p>参加費には、1人につき1企画の制作費も含まれます。お客様に送る募集原稿・告知文・申込案内から、参加者用のしおり、当日の進行表、雨天時の変更案まで、主催者が制作してお渡しします。</p><p>納期と修正範囲は現地でお話を伺ったあとにご案内します。集客や当日の運営はご自身で行います。</p>",1],[[0],"提供権の範囲と開催時の費用を見る","納品物・提供権・開催時の費用を見る",1],[[8],"<dt>開催時の費用</dt>","<dt>参加費に含む制作物</dt><dd>参加者お一人につき1企画分を主催者が制作します。<br>募集用に、募集原稿・告知文・申込案内。<br>開催用に、参加者用のしおり・当日の進行表・雨天時の変更案。<br>納期と修正の範囲は、現地でお話を伺ったあとにご案内します。<a href=\"legal/#terms\">利用規約第6条を見る</a></dd>\n      <dt>開催時の費用</dt>",1],[[8],"個別の企画設計（1企画分）</dd>","個別の企画設計と<a href=\"#gain\">募集・開催用の資料制作（1企画分）</a></dd>",1],[[1,2,3,4,5,6,7],"</head>","<style>.ny-six{border-left:3px solid #b5904f;padding:0 0 0 14px;text-align:left;color:#342922;letter-spacing:normal;font-size:.94rem;line-height:1.75;margin:18px 0;overflow-wrap:anywhere}.ny-six strong,.ny-six b{color:#811b18;font-weight:700}.ny-six p,#special .ny-six p{font:inherit;margin:6px 0;text-align:left;color:inherit}.ny-six b:not([hidden]){display:block;margin-top:6px}.ny-six [hidden]{display:none!important}</style>\n</head>",1],[[1,2,3,4],"</head>","<style>#ny-pair{border:1px solid #d4bf9c;background:#fff9ef;padding:14px;margin:10px 0 20px;text-align:left;scroll-margin-top:96px;overflow-wrap:anywhere}#ny-pair strong,#ny-pair b{color:#781e19}#ny-pair p{font-size:.9rem;margin:6px 0;line-height:1.7}#ny-pair-pick{width:100%;min-height:46px;padding:9px 7px;background:white;border:1px solid #811b18;color:#811b18;font-family:inherit;font-weight:600;font-size:.96rem;line-height:1.55;white-space:normal;cursor:pointer;border-radius:5px}#ny-pair-pick[aria-pressed=true]{background:#811b18;color:white}#ny-pair[hidden],#ny-pair-pick[hidden],#preview62[hidden]{display:none!important}#preview62,#final61{scroll-margin-block:90px 110px}</style>\n</head>",1],[[1,2,3,4],"<div id=\"pricing61\" hidden>","<div id=\"pricing61\" hidden>\n<aside id=\"ny-pair\" hidden aria-labelledby=\"ny-pair-title\">\n <strong id=\"ny-pair-title\">上肢の評価法パターン集編をお持ちの方へ</strong>\n <p>新作の問題集編＋手技編だけで <b data-price=\"2\"></b>（税込）</p>\n <p>上肢3本・全6本をご予約済みの方は追加購入不要です。BAL STUDIO会員の方は視聴範囲をご確認ください。</p>\n <button type=\"button\" id=\"ny-pair-pick\" aria-pressed=\"false\">新作2本だけを選ぶ</button>\n</aside>",1],[[1,2,3,4],"<p>上肢の評価法をお持ちの方は、新作の問題集編と手技編の2本で<span data-price=\"2\"></span>です。</p>\n","",1],[[1,2,3,4],"const newBadge=el('st-release');","const pair63=['upper-case','upper-technique'];\n const pick63=el('ny-pair-pick');\n pick63.addEventListener('click',()=>{\n   const phase=state();\n   if(phase==='closed'||currentSide!=='upper'){redraw();return}\n   const saved=remember.read();\n   if(saved.length&&!same(saved,committed)){restore(saved);redraw();return}\n   swap('custom',pair63,true);\n   custom.open=false;\n   redraw();\n   const box=el(phase==='open'?'final61':'preview62');\n   box.setAttribute('tabindex','-1');\n   box.focus({preventScroll:true});\n   box.scrollIntoView({block:'center'});\n });\n const newBadge=el('st-release');",1],[[1,2,3,4],"const draft=dirty||committed.length>0;","const draft=dirty||committed.length>0;\n   const paired=same(items,pair63)&&!previous;\n   el('ny-pair').hidden=phase==='closed'||currentSide!=='upper';\n   pick63.setAttribute('aria-pressed',String(paired));\n   pick63.textContent=paired?'新作2本を選択中・合計を見る':(draft&&n?'今の選択を新作2本に変更する':phase==='soon'?'新作2本だけで試算する':'新作2本だけを選ぶ');",1],[[2,3,4],"if(save&&state()===\"open\"){","if(save&&state()===\"soon\")dirty=true;\n   if(save&&state()===\"open\"){",1],[[2,3,4],"<p id=\"timing61\" hidden>","<div id=\"preview62\" hidden aria-live=\"polite\" aria-atomic=\"true\" style=\"padding:0 12px 12px;background:#fcf4e4;border-top:1px solid #dec9a7;color:#651e18\"><div class=\"sum61\"><span id=\"preview-label62\"></span><strong id=\"preview-total62\"></strong></div><p id=\"preview-list62\" style=\"font-size:14px;line-height:1.7;white-space:pre-line\"></p></div>\n<p id=\"timing61\" hidden>",1],[[2,3,4],"   el('confirm').disabled=!active||!hasSelection;","   el('preview62').hidden=phase!=='soon'||previous;\n   if(phase==='soon'&&!previous){\n     el('preview-label62').textContent=hasSelection?current+'（税込）':kind==='one'?'単品の教材を選んでください':'教材を選ぶと合計額が表示されます。';\n     el('preview-total62').textContent=hasSelection?yen(total):'';\n     el('preview-list62').textContent=hasSelection&&kind==='custom'?items.map(k=>labels[k]).join('\\n'):'';\n   }\n   el('confirm').disabled=!active||!hasSelection;",1],[[0],"<p id=\"fresh-info\"><span>問題集編＋手技編</span><span>1月4日から視聴可能</span></p>","<p id=\"fresh-info\"><span>問題集編＋手技編</span><span>1月4日から視聴可能</span></p>\n          <a href=\"special-test.html#ny-pair\" class=\"text-link\" id=\"ny-pair-link\" hidden>新作2本だけで試算する →</a>",1],[[9],"el(\"fresh-pick\").hidden=!open;","el(\"fresh-pick\").hidden=!open;\n        el(\"ny-pair-link\").hidden=open||status===\"ended\";",1],[[1],"if(['#choose','#sets','#sample','#guide'].includes(location.hash))","if(['#choose','#sets','#sample','#guide','#ny-pair'].includes(location.hash))",1],[[0],"<details id=\"pro-compare42\"","<div id=\"ny-zero\">\n                <strong>ZERO会員の方へ</strong>\n                <p id=\"ny-zero-cost\" aria-live=\"polite\"></p>\n                <details><summary>今の会費で講座代も含めて比べる</summary>\n                  <label for=\"ny-zero-fee\">現在のZERO月額（税込・円）</label>\n                  <input id=\"ny-zero-fee\" type=\"text\" inputmode=\"numeric\" value=\"4980\" autocomplete=\"off\" aria-describedby=\"ny-zero-cost\">\n                  <p id=\"ny-zero-total\" aria-live=\"polite\"></p>\n                  <p>ZEROは新春の一般受講料で試算。通常のZERO割引との併用はできません。PROの受講料は講座申込時にPRO会員の方が対象です。</p>\n                  <p>PROの初回決済後に事務局がZEROの退会手続きを行います。表示は継続した場合の比較です。切替月の実際のご請求額とは異なる場合があります。</p>\n                </details>\n              </div>\n              <details id=\"pro-compare42\"",1],[[9],"let pairMonths,exampleCount=3;","function zeroQuote63(raw,proFee,general,member){\n    const input=raw.normalize(\"NFKC\").trim();\n    if(!input)return {hint:\"現在の月額会費を入力してください。\"};\n    if(!/^(?:[0-9]{1,7}|[0-9]{1,3}(?:,[0-9]{3}){1,2})$/.test(input)||input.replace(/,/g,\"\").length>7)return {hint:\"月額は7桁以内の整数で入力してください。\",invalid:true};\n    const due=Number(input.replace(/,/g,\"\")),delta=proFee-due;\n    return {due,delta,year:12*delta,zero:general+12*due,pro:member+12*proFee};\n  }\n  const zeroInput63=el(\"ny-zero-fee\");\n  let zeroTuition63;\n  function showZero63(){\n    if(!zeroTuition63)return;\n    const {gen,mem,restricted}=zeroTuition63;\n    const q=zeroQuote63(zeroInput63.value,c.pro,gen,mem);\n    const line=el(\"ny-zero-cost\"),total=el(\"ny-zero-total\");\n    zeroInput63.setAttribute(\"aria-invalid\",String(!!q.invalid));\n    if(q.hint){line.textContent=q.hint;total.textContent=\"\";return}\n    const change=v=>money(Math.abs(v))+(v>0?\"増\":\"減\");\n    line.textContent=\"ZERO月額\"+money(q.due)+\"から新春PRO月額\"+money(c.pro)+\"へ。\"+(q.delta?\"会費は月\"+change(q.delta)+\"、12か月で\"+change(q.year)+\"です。\":\"会費は同額です。\");\n    const diff=q.pro-q.zero;\n    total.textContent=\"上の講座と会費12か月分の合計は、ZERO継続で\"+money(q.zero)+\"、新春PROで\"+money(q.pro)+\"。\"+(diff?\"PROのほうが\"+money(Math.abs(diff))+(diff<0?\"安く\":\"高く\")+\"なります。\":\"合計は同額です。\")+(restricted?\"修了条件を満たす場合の試算です。\":\"\");\n  }\n  zeroInput63.addEventListener(\"input\",showZero63);\n  let pairMonths,exampleCount=3;",1],[[9],"el(\"general66\").textContent=money(gen);","zeroTuition63={gen,mem,restricted};showZero63();\n    el(\"general66\").textContent=money(gen);",1],[[0],"<div class=\"catalog-tools\" hidden>","<div id=\"ny-filter\" tabindex=\"-1\" hidden><label class=\"ny-days\" for=\"ny-days\"><span>参加できる日数で探す</span><select id=\"ny-days\" autocomplete=\"off\"><option value=\"0\">すべての日程</option><option value=\"1\">1日完結（3講座）</option><option value=\"2\">2日間（7講座）</option><option value=\"3\">3日間の合宿（1講座）</option></select></label><p id=\"ny-days-count\" role=\"status\"></p></div>\n          <div class=\"catalog-tools\" hidden>",1],[[0],"<section id=\"plan-questions\">","<section id=\"plan-questions\">\n      <label class=\"ny-days\" for=\"ny-plan-days\"><span>参加できる日数で探す</span><select id=\"ny-plan-days\" autocomplete=\"off\"><option value=\"0\">すべての日程</option><option value=\"1\">1日完結（3講座）</option><option value=\"2\">2日間（7講座）</option><option value=\"3\">3日間の合宿（1講座）</option></select></label>",1],[[0],"<p id=\"chosen-count\"></p>","<p id=\"chosen-count\"></p><p id=\"ny-day-note\" hidden></p>",1],[[0],"</head>","<style>\n.ny-six{border-left:3px solid #b5904f;padding:0 0 0 14px;text-align:left;color:#342922;letter-spacing:normal;font-size:.94rem;line-height:1.75;margin:18px 0;overflow-wrap:anywhere}.ny-six strong,.ny-six b{color:#811b18;font-weight:700}.ny-six p,#special .ny-six p{font:inherit;margin:6px 0;text-align:left;color:inherit}.ny-six b:not([hidden]){display:block;margin-top:6px}.ny-six [hidden]{display:none!important}\n#ny-zero{margin:12px 0 5px;padding:13px 14px;background:#faf5eb;color:#362b23;font-size:.94rem;line-height:1.75;overflow-wrap:anywhere}#pro #ny-zero strong{color:#811b18}#pro #ny-zero p{font:inherit;letter-spacing:0;text-align:left;margin:6px 0;color:inherit}#pro #ny-zero summary{cursor:pointer;font-weight:600;text-align:left;line-height:1.55;padding-block:10px;min-height:44px;color:#811b18}#pro #ny-zero label{display:block;margin-top:6px}#pro #ny-zero-fee{display:block;width:100%;max-width:13em;box-sizing:border-box;min-height:46px;font:inherit;font-size:16px;padding:6px 10px;border-radius:4px;border:1px solid #947d5f;color:#302219;background:white}#pro #ny-zero-fee[aria-invalid=true]{border-color:#811b18}#special #ny-pair-link:not([hidden]){display:inline-flex;min-height:44px;align-items:center}#special #ny-pair-link[hidden]{display:none!important}\n.ny-days{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 10px;font-size:.95rem;font-weight:600;line-height:1.6;padding:8px 0;min-width:0}.ny-days select{box-sizing:border-box;background:white;color:#422f23;border:1px solid #967c52;border-radius:5px;appearance:auto;min-height:46px;max-width:100%;min-width:0;flex:1 1 13em;font:inherit;font-size:16px;padding:6px}#ny-filter{border-top:1px solid #c3aa7e;padding:9px 0 14px;scroll-margin-top:94px}#ny-filter p,#bill #ny-day-note,#cj-planner #ny-no-match{margin:3px 0;font-size:.9rem;line-height:1.65;color:#584632;text-align:left}#ny-filter[hidden],#annual .months .lesson-row42[hidden],#ny-day-note[hidden],#plan-more[hidden]{display:none!important}#cj-planner .ny-days{margin:0 0 8px}#bill #ny-day-note{color:inherit;margin-top:8px}\n</style>\n</head>",1],[[9],"toolbar.hidden=false;","const days63=[0,0,2,1,2,2,1,3,2,2,2,1,2];\n  let duration63=0;\n  function matches63(month){return !duration63||days63[Number(month)]===duration63}\n  function order63(goal){return routes41[goal].order.filter(matches63)}\n  function notes63(){\n    const allIds=currentSet(),other=allIds.filter(m=>!matches63(m));\n    const count=subjectRows.filter(r=>matches63(r.checkbox.value)).length;\n    const msg=other.length?\"絞り込みで非表示の\"+other.join(\"・\")+\"月も、選択と合計に含まれています。\":\"\";\n    el(\"ny-days-count\").textContent=(duration63?\"新春対象の\"+count+\"講座を表示。\":\"新春対象11講座と、対象外の1月を表示。\")+msg;\n    el(\"ny-day-note\").hidden=!other.length;\n    el(\"ny-day-note\").textContent=msg;\n  }\n  function setDays63(value){\n    duration63=Number(value);\n    for(const id of [\"ny-days\",\"ny-plan-days\"])el(id).value=String(duration63);\n    for(const row of entries)row.hidden=!matches63(row.id.slice(7));\n    notes63();\n    const cur=currentRows();\n    updateExtras(cur,...ratesFor(cur.length));\n    plan42=null;\n    answers42=answers42.slice(0,1);\n    step42=answers42.length;\n    if(guide.open)renderQuestion42(step42);\n  }\n  for(const id of [\"ny-days\",\"ny-plan-days\"])el(id).addEventListener(\"change\",e=>setDays63(e.target.value));\n  el(\"ny-filter\").hidden=false;\n  toolbar.hidden=false;",1],[[9],"updateExtras(selected,gRate,pRate);","updateExtras(selected,gRate,pRate);\n    notes63();",1],[[9],"entries.find(row=>row.getBoundingClientRect().bottom>edge+35)","entries.find(row=>!row.hidden&&row.getBoundingClientRect().bottom>edge+35)",1],[[9],"const options=subjectRows.filter(r=>!r.checkbox.checked","const options=subjectRows.filter(r=>matches63(r.checkbox.value)&&!r.checkbox.checked",1],[[9],"const route=routes41[goal],primary=route.order[0];","const route=routes41[goal],order=order63(goal),primary=order[0];\n    if(primary===undefined)return null;",1],[[9],"extras:route.order.slice(1),count:index+1","extras:order.slice(1),count:Math.min(order.length,index+1)",1],[[9],"q.options.forEach((answer,id)=>{","const options=index?q.options.slice(0,order63(answers42[0]).length):q.options;\n    if(!options.length){\n      el(\"plan-question\").textContent=\"この目的と日数に合うおすすめはありません\";\n      const reset=node(\"button\",\"日数の条件を外す\"),browse=node(\"button\",\"この日数の講座一覧を見る\");\n      reset.type=browse.type=\"button\";\n      reset.addEventListener(\"click\",()=>setDays63(0));\n      browse.addEventListener(\"click\",()=>{guide.close();directTo(el(\"ny-filter\"))});\n      host.append(reset,browse);\n    }\n    options.forEach((answer,id)=>{",1],[[9],"plan42=recommend42(answers42);\n        renderPlan42();","plan42=recommend42(answers42);\n        if(!plan42){renderQuestion42(1);return}\n        renderPlan42();",1],[[9],"body.append(node(\"small\",lesson.querySelector(\"time\").textContent),courseTitle42(\"b\",lesson));","const dayLabel63=row=>row.querySelector(\"time\").textContent+\"　\"+row.querySelector(\".course-day>span\").textContent;\n    body.append(node(\"small\",dayLabel63(lesson)),courseTitle42(\"b\",lesson));",1],[[9],"text.append(node(\"small\",article.querySelector(\"time\").textContent),courseTitle42(\"b\",article),","text.append(node(\"small\",dayLabel63(article)),courseTitle42(\"b\",article),",1],[[9],"el(\"plan-more\").open=plan42.count>1;","el(\"plan-more\").hidden=!plan42.extras.length;\n    el(\"plan-more\").open=plan42.count>1;",1],[[9],"function expandLesson42(entry){ setLesson42(entry,true) }","function expandLesson42(entry){\n    if(entry?.hidden&&duration63)setDays63(0);\n    setLesson42(entry,true);\n  }",1],[[9],"line.textContent=\"ZERO月額\"+money(q.due)+\"から新春PRO月額\"+money(c.pro)+\"へ。\"+(q.delta?\"会費は月\"","line.textContent=\"現在の月額が\"+money(q.due)+\"なら、新春PRO（月額\"+money(c.pro)+\"）への切替で\"+(q.delta?\"会費は月\"",1],[[9],"answers42=answers42.slice(0,1);","answers42=guide.open?answers42.slice(0,1):[];",1],[[9],"el(\"ny-pair-link\").hidden=open||status===\"ended\";","el(\"ny-pair-link\").hidden=open||status===\"ended\";\n        el(\"ny-six-saving\").hidden=delta63<=0||status===\"ended\";",1],[[1,2,3,4,5,6,7],"const closed=state()==='closed';","const closed=state()==='closed';\n   el(\"ny-six-saving\").hidden=closed||delta63<=0;",1],[[0],"<a href=\"special-test.html#ny-pair\" class=\"text-link\" id=\"ny-pair-link\" hidden>新作2本だけで試算する →","<a href=\"special-test.html#choose-6\" class=\"text-link\" id=\"ny-pair-link\" hidden>新作2本の試算を見る →",1],[[1],"if(legacy)requestAnimationFrame(goToPrice);","if(legacy)requestAnimationFrame(()=>{\n   if(legacy[1]===\"6\"&&state()===\"soon\"&&!previous&&same(picks(),pair63)){\n     el(\"preview62\").scrollIntoView({block:\"center\"});\n   }else goToPrice();\n });",1],[[1]," const pair63=['upper-case','upper-technique'];\n const pick63=el('ny-pair-pick');"," const pick63=el('ny-pair-pick');",1],[[1]," const legacy=/^#choose-"," const pair63=['upper-case','upper-technique'];\n const legacy=/^#choose-",1]]}
+jobs:
+  mobile:
+    if: github.repository == 'noriatsu3377-hue/conditioning-japan'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 058c3bb1a9290f4c67671e0c20236b59e7768015
+          persist-credentials: false
+      - name: Test locally with submissions blocked
+        shell: bash
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "058c3bb1a9290f4c67671e0c20236b59e7768015"
+          node <<'APPLY'
+          const fs=require("node:fs");
+          const {files,output,edits}=JSON.parse(process.env.NY_META);
+          const data=files.map(f=>fs.readFileSync(f,'utf8'));
+          if(fs.existsSync(output[9]))throw Error("File exists");
+          for(const [targets,from,to,count] of edits)for(const i of targets){
+            const parts=data[i].split(from);
+            if(!from||parts.length!==count+1)throw Error("Patch mismatch "+i);
+            data[i]=parts.join(to);
+          }
+          for(let i=0;i<data.length;i++)fs.writeFileSync(output[i],data[i]);
+          APPLY
+          node --check newyear/cj-live-53-ny5.js
+          git add -- newyear/index.html newyear/special-test.html newyear/st-upper-case.html newyear/st-upper-technique.html newyear/st-upper-test.html newyear/st-lower-case.html newyear/st-lower-technique.html newyear/st-lower-test.html retreat/okinawa/index.html newyear/cj-live-53-ny5.js
+          git diff --cached --stat
+          test "$(git diff --cached --name-only | wc -l)" = 10
+          export SRC="$PWD"
+          cd "$RUNNER_TEMP"
+          mkdir ny-qa && cd ny-qa
+          npm install --ignore-scripts --no-audit --no-fund --silent playwright@1.58.2 express@5.1.0
+          cat > qa.cjs <<'QA'
+          const assert=require("node:assert/strict");
+          const {chromium}=require('playwright');
+          const express=require("express");
+          const api="https://cj-new-year-2027.betterbracelet129.chatgpt.site/api/content?page=newyear&schema=52";
+          (async()=>{
+           const res=await fetch(api,{signal:AbortSignal.timeout(20000)});
+           assert.ok(res.ok,"CJ public settings unavailable");
+           const cfg=await res.json();
+           const o=cfg.offers.special;
+           console.log("QA special checkout",cfg.specialCheckout===true,o.start,o.end,o.state);
+           assert.deepEqual([o.start,o.end,o.state],[4,7,"auto"]);
+           assert.deepEqual([cfg.specialSingle,cfg.specialTriple,cfg.specialComplete,cfg.pro,cfg.regular],[26400,72600,132000,5980,7980]);
+           const app=express();
+           app.get('/api/content',(_,r)=>r.json(cfg));
+           app.use(express.static(process.env.SRC));
+           const server=app.listen(0,'127.0.0.1');
+           await new Promise(done=>server.once('listening',done));
+           const origin='http://127.0.0.1:'+server.address().port;
+           const b=await chromium.launch({channel:"chrome",headless:true});
+           let writes=0;
+           const errors=[];
+           try {
+           async function screen(width,day){
+             const page=await b.newPage({viewport:{width,height:844},isMobile:width<700,hasTouch:width<700,locale:'ja-JP',timezoneId:'Asia/Tokyo',reducedMotion:'reduce',serviceWorkers:'block'});
+             page.setDefaultTimeout(5800);
+             await page.clock.setFixedTime(new Date('2027-01-'+String(day).padStart(2,'0')+'T10:00:00+09:00'));
+             page.on('pageerror',e=>{errors.push(e.name);console.log("QA JS error",e.name,e.stack?.split("\n")[1]?.slice(0,90))});
+             await page.route("**/*",r=>{
+               const req=r.request(),url=new URL(req.url());
+               if(req.method()!=='GET'){writes++;return r.abort()}
+               if(req.url()===api)return r.fulfill({json:cfg,headers:{'access-control-allow-origin':'*'}});
+               return url.origin===origin?r.continue():r.abort();
+             });
+             return page;
+           }
+           async function visit(p,path,marker){
+             await p.goto(origin+path,{waitUntil:"domcontentloaded"});
+             await p.locator(marker).waitFor({state:"visible"});
+             await p.evaluate(()=>document.fonts.ready.then(()=>true));
+             const overflow=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
+             console.log("QA layout",p.viewportSize().width,path,overflow);
+             assert.ok(overflow<=1,"overflow: "+path);
+           }
+           const pick=(p,sel)=>p.locator(sel);
+           const txt=async(p,sel)=>await pick(p,sel).innerText();
+           for(const width of [320,390,1280]){
+             const p=await screen(width,3);
+             await visit(p,"/newyear/","#ny-filter");
+             assert.match(await txt(p,'#ny-six-saving'),/13,200/);
+             assert.match(await txt(p,'.ny-host'),/雨天時/);
+             assert.match(await txt(p,'#ny-zero-cost'),/1,000円増.*12,000円増/);
+             await pick(p,"#ny-zero summary").click();
+             assert.match(await txt(p,"#ny-zero-total"),/71,600/);
+             await pick(p,'#ny-zero-fee').fill('６，９８０');
+             assert.match(await txt(p,'#ny-zero-cost'),/1,000円減/);
+             await pick(p,'#ny-zero-fee').fill('');
+             assert.equal((await pick(p,'#ny-zero-total').textContent()).trim(),'');
+             await pick(p,'#ny-zero-fee').fill('4980');
+             await pick(p,'#list-mode').click();
+             const days=pick(p,'#ny-days');
+             await days.selectOption('1');
+             const shown=()=>p.locator('.session:visible').evaluateAll(xs=>xs.map(x=>Number(x.id.slice(7))));
+             assert.deepEqual(await shown(),[3,6,11]);
+             for(const m of [3,6])await pick(p,'#lesson-'+m+' input[name=subject]').check();
+             assert.match(await txt(p,'#ny-zero-total'),/27,600/);
+             const total=await txt(p,'#totals');
+             await days.selectOption("2");
+             assert.deepEqual(await shown(),[2,4,5,8,9,10,12]);
+             assert.match(await txt(p,"#ny-day-note"),/3・6月/);
+             await pick(p,"#story-mode").click();
+             assert.equal(await txt(p,"#totals"),total);
+             await days.selectOption("3");assert.deepEqual(await shown(),[7]);
+             await pick(p,'#course-plan button[data-plan41]').click();
+             assert.equal(await pick(p,'#ny-plan-days').inputValue(),'3');
+             await pick(p,'#plan-answers button').first().click();
+             assert.match(await txt(p,'#plan-question'),/ありません/);
+             await pick(p,'#ny-plan-days').selectOption('1');
+             assert.equal(await pick(p,'#plan-answers button').count(),3);
+             await pick(p,'#plan-answers button').first().click();
+             assert.match(await txt(p,'#plan-main'),/フットベース/);
+             await p.keyboard.press('Escape');
+             await pick(p,"#jump-course").selectOption("lesson-7");
+             assert.equal(await days.inputValue(),'0');
+             assert.equal(await txt(p,'#totals'),total);
+             console.log("QA PASS fees planner hidden choices",width);
+             await visit(p,'/newyear/special-test.html#choose-6','#preview62');
+             assert.match(await txt(p,'#preview-total62'),/52,800/);
+             await visit(p,'/retreat/okinawa/#gain','#gain');
+             assert.match(await txt(p,'#gain'),/雨天時の変更案/);
+             await p.close();
+           }
+           const paths=JSON.parse(process.env.NY_META).output.slice(1,8);
+           for(const file of paths){
+             const p=await screen(375,4);
+             await visit(p,"/"+file,"#pricing61");
+             assert.match(await txt(p,"#ny-six-saving"),/13,200/);
+             await pick(p,'[data-plan=six]').check();
+             assert.match(await txt(p,"#total"),/132,000/);
+             await pick(p,'[data-plan=three]').check();
+             assert.match(await txt(p,"#total"),/72,600/);
+             if(!file.includes('lower-')){
+               await pick(p,'#ny-pair-pick').click();
+               assert.match(await txt(p,"#total"),/52,800/);
+               assert.equal(await pick(p,"#confirm").isEnabled(),true);
+               if(file.includes("special-test")){
+                 await pick(p,"#confirm").click();
+                 await pick(p,"#signup-form[open] #st-ready").waitFor({state:"visible"});
+                 assert.match(await txt(p,"#st-ready-text"),/問題集/);
+                 assert.match(await txt(p,"#st-ready-text"),/手技/);
+                 assert.equal(new URL(p.url()).searchParams.get('quote'),'52800');
+                 assert.equal(new URL(p.url()).searchParams.get('pick'),'upper-case,upper-technique');
+                 console.log("QA PASS selection to isolated signup form");
+               }
+             }
+             await p.close();
+           }
+           for(const day of [3,7,8]){
+             const p=await screen(390,day);
+             await visit(p,'/newyear/st-upper-case.html#sets','#pricing61');
+             assert.equal(await pick(p,"#ny-pair").isVisible(),day!==8);
+             if(day!==8){
+               await pick(p,"#ny-pair-pick").click();
+               assert.match(await txt(p,day===3?'#preview-total62':'#total'),/52,800/);
+             }
+             assert.equal(await pick(p,'#confirm').isVisible(),day===7);
+             await p.close();
+           }
+           assert.equal(writes,0);
+           assert.deepEqual(errors,[]);
+           console.log("QA PASS all; zero form posts");
+           }finally{await b.close();server.close()}
+          })().catch(e=>{console.log("QA FAIL",e.message?.slice(0,340),e.stack?.split('\n').filter(l=>l.includes('qa.cjs')).slice(-2));process.exitCode=1});
+          QA
+          node qa.cjs
+  stage:
+    if: github.repository == 'noriatsu3377-hue/conditioning-japan'
+    needs: mobile
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 058c3bb1a9290f4c67671e0c20236b59e7768015
+      - name: Create review branch only
+        shell: bash
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "058c3bb1a9290f4c67671e0c20236b59e7768015"
+          node <<'APPLY'
+          const fs=require("node:fs");
+          const {files,output,edits}=JSON.parse(process.env.NY_META);
+          const data=files.map(f=>fs.readFileSync(f,'utf8'));
+          if(fs.existsSync(output[9]))throw Error("File exists");
+          for(const [targets,from,to,count] of edits)for(const i of targets){
+            const parts=data[i].split(from);
+            if(!from||parts.length!==count+1)throw Error("Patch mismatch "+i);
+            data[i]=parts.join(to);
+          }
+          for(let i=0;i<data.length;i++)fs.writeFileSync(output[i],data[i]);
+          APPLY
+          node --check newyear/cj-live-53-ny5.js
+          git add -- newyear/index.html newyear/special-test.html newyear/st-upper-case.html newyear/st-upper-technique.html newyear/st-upper-test.html newyear/st-lower-case.html newyear/st-lower-technique.html newyear/st-lower-test.html retreat/okinawa/index.html newyear/cj-live-53-ny5.js
+          git diff --cached --stat
+          test "$(git diff --cached --name-only | wc -l)" = 10
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "058c3bb1a9290f4c67671e0c20236b59e7768015"
+          test -z "$(git ls-remote origin refs/heads/cj-ny-five-2027)"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m '新春初売りの教材選択・セット比較、沖縄の納品内容、会費試算と講座の日数絞り込み'
+          git push origin HEAD:refs/heads/cj-ny-five-2027
