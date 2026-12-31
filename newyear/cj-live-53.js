@@ -161,6 +161,9 @@ function offer52(box,cart,prices,add,format,preview){
   write(".hero-video .hero-offer-note",maxCut?"動画教材 最大"+maxCut:"動画教材 全6本");
   const priority="このフォームでは新春割引を優先します。通常のZERO会員割引・再受講割引・セット料金との併用はできません。";
   const newItems=new Set(["upper-case","upper-technique"]);
+  const stSaving=3*c.specialSingle-c.specialTriple;
+  el("st-saving").hidden=stSaving<=0;
+  el("st-saving").textContent="同じ部位の3本セットは、新春単品3本の合計より"+money(stSaving)+"お得です。";
   el("fresh-total").textContent=el("choice-new").textContent=money(newItems.size*c.specialSingle);
   function materialInfo(p){
     if(!p)return "";
@@ -503,10 +506,10 @@ function offer52(box,cart,prices,add,format,preview){
     el("try-head").textContent=currentSet().length?"選択中の"+currentSet().length+"講座を会費込みで比較する":"この"+n+"講座を選んで料金を比較する";
   }
   all("#pro-pair [data-count]").forEach(b=>b.addEventListener("click",()=>updateExample(Number(b.dataset.count))));
-  pick("#dues-timing a").addEventListener("click",e=>{
+  all("#dues-timing a,#pair-join").forEach(link=>link.addEventListener("click",e=>{
     updateSchedule();
     if(intentFor(pro)==="apply"){e.preventDefault();launch("pro")}
-  });
+  }));
   function revealPro(){
     const closed=isEnded(pro,lastDate);
     el("member-example").hidden=closed||isEnded(annual,lastDate);
@@ -521,6 +524,7 @@ function offer52(box,cart,prices,add,format,preview){
     const first=pick("#dues input");
     first.nextElementSibling.textContent=(closed?"適用中 ":"新春 ")+money(c.pro);
     el("deadline42").hidden=closed;
+    el("pair-join").hidden=closed;el("pair-join").textContent=intentFor(pro)==="apply"?"PROの入会申込へ":"新春の入会条件を見る";
     el("deadline42").textContent="1/"+sub.end+" 23:59（日本時間）までの受付で、後日の決済も対象。継続中は同額で毎月自動更新。";
     el("pro-flow").hidden=false;
     pick("#pro-flow .limit").hidden=closed;
@@ -1371,130 +1375,29 @@ function offer52(box,cart,prices,add,format,preview){
     }
   });
   // A suggestion stays separate from the saved choices until the visitor explicitly applies it.
-  const questions42 = [
-    {
-      title: "どんなお客様が多いですか？",
-      options: [
-        "座り仕事で首や目が疲れる方",
-        "姿勢や歩き方が気になる方",
-        "筋トレで体型を変えたい方",
-        "体力の変化を感じる中高年女性",
-        "年齢も目的もさまざま"
-      ]
-    },
-    {
-      title: "現場で一番迷うのは？",
-      options: [
-        "最初にどこをチェックするか",
-        "どの手技を選ぶか",
-        "運動の強度をどう変えるか",
-        "前後の違いをどう伝えるか",
-        "自宅でのケアに何を勧めるか"
-      ]
-    },
-    {
-      title: "まず身につけたい技術は？",
-      options: [
-        "姿勢や歩き方を読み取る",
-        "頭や首まわりをケアする",
-        "お腹の状態と呼吸を確かめる",
-        "関節の動きに合わせて調整する",
-        "その人に合う運動を組み立てる"
-      ]
-    }
+  const routes41=[
+    {goal:"姿勢・歩き方を見直す",order:[4,3,6,11]},
+    {goal:"施術メニューを増やす",order:[2,8,5,9]},
+    {goal:"筋トレの指導を深める",order:[6,7,3,4]},
+    {goal:"関節の動きを見極める",order:[9,5,3,4]},
+    {goal:"中高年女性の運動を支える",order:[11,4,3,6]}
   ];
-  // In each row: month, client fit, practical need, skill match.
-  // A direct skill match takes priority. January is outside the sale, October and
-  // December require previous courses. Price and membership do not affect ranking.
-  const profiles42 = [
-    [2,  [5,0,0,1,0], [2,4,0,1,0], [0,11,0,0,0]],
-    [3,  [0,4,2,2,0], [3,3,0,5,1], [10,0,0,7,3]],
-    [4,  [4,4,2,2,0], [4,0,1,3,5], [11,2,7,0,7]],
-    [5,  [3,1,1,1,0], [1,3,1,3,5], [0,11,1,7,2]],
-    [6,  [0,2,5,1,0], [4,2,2,1,3], [9,0,0,4,10]],
-    [7,  [0,0,4,0,0], [1,0,5,3,0], [2,0,0,1,11]],
-    [8,  [1,0,0,1,0], [4,3,0,1,0], [0,0,16,0,0]],
-    [9,  [1,2,2,1,0], [4,5,0,3,0], [3,5,4,14,2]],
-    [11, [0,0,0,5,0], [2,0,4,2,5], [5,0,4,0,10]]
-  ];
-  function context43(client, need) {
-    const customer = [
-      "座り仕事で首や目が疲れるお客様",
-      "姿勢や歩き方が気になるお客様",
-      "筋トレで体型を変えたいお客様",
-      "体力の変化を感じる中高年女性",
-      "年齢も目的もさまざまなお客様"
-    ][client];
-    return customer + [
-      "の体を、どこから確認すればよいかお悩みの方へ。",
-      "に、どの手技を使うかお悩みの方へ。",
-      "への運動指導で、負荷の調整にお悩みの方へ。",
-      "に、前後の違いをどう伝えるかお悩みの方へ。",
-      "に、どんなセルフケアを勧めるかお悩みの方へ。"
-    ][need];
-  }
-  // Describe the chosen skill. Highlight the practical need only where the
-  // workshop covers it, without implying that every workshop addresses it.
-  function practice43(month, skill, need) {
-    switch (month) {
-      case 2:
-        if (need === 3) return "耳から首の後ろまでの手技を練習し、ヘッドケアの前後で首の動きを比べます。";
-        return "顎の左右差や首の動きから触れる場所を選び、10分のヘッドケアを組み立てます。";
-      case 3:
-        if (need === 1) return "足の形と歩き方を見比べ、扁平足や浮き指などに合わせて手技を選ぶ練習をします。";
-        return "着地から蹴り出しまでの歩き方を動画で見比べ、変化を言葉で伝える練習をします。";
-      case 4:
-        if (need === 4 && skill === 4) return "体幹や股関節の運動を一緒に試し、自宅で無理なく続けられるものを1〜2種目選びます。";
-        if (need === 4) return "座るときや立つときの姿勢を見て、自宅で続けられる運動を1〜2種目に絞ります。";
-        if (skill === 4) return "呼吸やバランスを確かめ、体幹や股関節の運動からその人に合うものを選びます。";
-        if (need === 3) return "前・横・後ろから撮った写真を見比べ、立ち姿の違いを説明する練習をします。";
-        return "立ち姿や歩き方に加え、視線や足裏の感覚まで確かめる7段階の姿勢評価を実践します。";
-      case 5:
-        if (need === 4) return "首の動きを6方向から確かめ、自宅でもできる手足や体幹のストレッチを提案します。";
-        if (need === 3) return "手足や体幹を伸ばす前と後で、首の動きにどんな違いがあるかを6方向から確かめます。";
-        return "首の動きを6方向から確かめ、運動前の5分で手足や体幹のどこを伸ばすかを決めます。";
-      case 6:
-        if (need === 1 && skill === 4) return "膝やすねの向きを確かめ、脚の形に合う手技を選んでスクワットなどの運動と組み合わせます。";
-        if (need === 1) return "立ち姿や歩き方から膝やすねの向きを読み取り、脚の形に合う手技と運動を選びます。";
-        if (skill === 0) return "立ち姿と歩き方を見比べ、足裏のどこに体重が乗るか、膝がどちらを向くかを確かめます。";
-        if (need === 4) return "膝の向きや足裏への体重のかかり方を確かめ、自宅で練習する運動を1つ選びます。";
-        return "膝の向きや体重のかけ方を見て、お尻に力を入れる練習からスクワットまでの進め方を決めます。";
-      case 7:
-        if (need === 3) return "運動の前後で肩や膝の動きを比べ、自分で組んだメニューを発表して講評を受けます。";
-        return "スクワットの足幅や速さを変えて動きを比べ、目的に合うメニューを組み立てます。";
-      case 8:
-        if (need === 0) return "食事や睡眠、便通について聞き取ったうえで、お腹の状態と呼吸を確かめる練習をします。";
-        return "お腹を9つのエリアに分けて状態を確かめ、横隔膜への手技の前後で呼吸を比べます。";
-      case 9:
-        if (need === 3) return "足や膝の関節を調整する前と後で、歩き方やスクワットの動きを比べます。";
-        return "自分で動かすときと相手に動かしてもらうときの違いから、調整する関節を選びます。";
-      case 11:
-        if (need === 2) return "片脚立ちでバランスを確かめ、手すりや重りを使って体力に合う運動を組み立てます。";
-        if (need === 4) return "椅子から立ち上がる様子を見て、手すりなどを使って自宅で続けられる運動を選びます。";
-        return "椅子から立つ動きや片脚立ちを見て、今の体力に合う運動を3つ選んで指導します。";
-    }
-  }
-  function recommend42(answers) {
-    if (!Array.isArray(answers) || answers.length !== questions42.length ||
-        questions42.some(({options}, i) => !Number.isInteger(answers[i]) ||
-          answers[i] < 0 || answers[i] >= options.length)) {
-      throw new RangeError("3つの質問にお答えください。");
-    }
-    const [client, need, skill] = answers;
-    const ranked = profiles42
-      .filter(([month]) => month !== 11 || client === 3)
-      .map(([month, clients, needs, skills]) => ({
-        month, fit: skills[skill],
-        score: clients[client] + needs[need] + skills[skill]
-      }))
-      .sort((a,b) => b.score - a.score || b.fit - a.fit || a.month - b.month);
-    const best = ranked[0];
-    return {
-      primary: best.month,
-      extras: ranked.slice(1,4).map(r=>r.month),
-      context: context43(client, need),
-      reason: practice43(best.month, skill, need)
-    };
+  const reasons41={
+    2:"施術の最後に取り入れられる、10分のヘッドケア。",
+    3:"足の形と歩く姿を見比べ、手技と運動を選ぶ。",
+    4:"立ち姿のどこを見て、何を伝えるかを実習。",
+    5:"手足のストレッチ前後で、首の動きの変化を追う。",
+    6:"スクワットで前ももに偏るときの足裏と膝の見方。",
+    7:"足幅やテンポを変え、指導プランを組んで講評を受ける。",
+    8:"お腹の張りを訴える方に、触れる前に何を聞くか。",
+    9:"しゃがみにくさに関わる関節を一つずつ確かめる。",
+    11:"片脚立ちや椅子からの立ち上がりを見て、運動を選ぶ。"
+  };
+  const questions42=[{title:"現場で、何を変えたいですか？",options:routes41.map(r=>r.goal)},
+    {title:"今年は何講座、受けたいですか？",options:["1講座","2講座","3講座","4講座"]}];
+  function recommend42([goal, index]){
+    const route=routes41[goal],primary=route.order[0];
+    return {primary,extras:route.order.slice(1),count:index+1,context:route.goal+"　",reason:reasons41[primary]};
   }
 
   const guide=el("cj-planner"),cinema=el("cj-player"),film=el("cj-screen");
@@ -1507,7 +1410,7 @@ function offer52(box,cart,prices,add,format,preview){
   }
   function renderQuestion42(index){
     step42=index;
-    el("plan-progress").textContent=(index+1)+" / 3";
+    el("plan-progress").textContent=(index+1)+" / 2";
     el("plan-back").hidden=index===0;
     el("plan-result").hidden=true;
     el("plan-questions").hidden=false;
@@ -1522,7 +1425,7 @@ function offer52(box,cart,prices,add,format,preview){
       btn.addEventListener("click",()=>{
         updateSchedule();if(!guide.open)return;
         if(answers42[index]!==id){answers42=answers42.slice(0,index);answers42.push(id)}
-        if(index<2){renderQuestion42(index+1);return}
+        if(index<1){renderQuestion42(index+1);return}
         plan42=recommend42(answers42);
         renderPlan42();
       });
@@ -1559,6 +1462,7 @@ function offer52(box,cart,prices,add,format,preview){
     el("plan-basis43").textContent=gen===mem?"受講料は同額":(gen>mem?"PRO":"一般")+"は受講料が"+money(Math.abs(gen-mem))+"お得";
     el("plan-net44").textContent="会費12か月込みで"+annualComparison(net).replace("一般料金に＋","一般に＋");
     el("plan-perks44").textContent=perks44();
+    el("plan-benefits").textContent=(net<0?"この組み合わせなら会費込みでは一般の方が安くなります。":"")+"年間セミナーの申し込みは別途必要です。";
     el("plan-gap").textContent=net===0?"会費込みで同額":(net>0?"PRO":"一般")+"の方が"+money(Math.abs(net))+"お得";
     el("plan-conditions").textContent=(n>1?"同時申込の":"")+"税込試算です。"+(closed?"新規入会は通常月額で計算。":range(sub)+"の新春入会を想定。")+"講座申込時にPRO会員の方が対象です。会費は毎月自動更新です。";
     const old=currentSet(),same=old.join()===rows.map(r=>r.checkbox.value).join();
@@ -1594,10 +1498,10 @@ function offer52(box,cart,prices,add,format,preview){
     });
     el("plan-reason").append(" ",link);
     const rest=el("plan-others");rest.replaceChildren();
-    el("plan-more").open=el("plan-compare").open=false;
+    el("plan-more").open=plan42.count>1;el("plan-compare").open=true;
     for(const month of plan42.extras){
       const article=el("lesson-"+month),label=node("label",""),cb=document.createElement("input");
-      cb.type="checkbox";cb.value=String(month);
+      cb.type="checkbox";cb.value=String(month);cb.checked=plan42.extras.indexOf(month)<plan42.count-1;
       const text=node("span","");
       text.append(node("small",article.querySelector("time").textContent),courseTitle42("b",article),
         node("span",article.querySelector(".lesson-copy h4").textContent));
@@ -1607,7 +1511,7 @@ function offer52(box,cart,prices,add,format,preview){
     el("plan-title").focus({preventScroll:true});guide.scrollTop=0;
   }
   el("plan-others").addEventListener("change",planPrices42);
-  el("plan-back").addEventListener("click",()=>renderQuestion42(Math.max(0,step42-1)));
+  el("plan-back").addEventListener("click",()=>renderQuestion42(step42===3?1:0));
   el("plan-reset").addEventListener("click",()=>{answers42=[];plan42=null;renderQuestion42(0)});
   function startGuide(){
     updateSchedule();if(isEnded(annual,lastDate))return;
