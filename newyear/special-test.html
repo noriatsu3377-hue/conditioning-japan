@@ -2,6 +2,7 @@
 <html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>上肢と下肢、全6本の選び方｜Special Test｜CONDITIONING JAPAN</title>
+<meta name="referrer" content="strict-origin">
 <meta name="description" content="テストの選び方を学んだら、症例問題でご自身の判断を試してください。最後は手技の実演を見ながら、原口慶篤が何を根拠にその手を選んだのかを確かめます。">
 <link rel="canonical" href="https://c-japan.jp/newyear/special-test.html">
 <meta property="og:title" content="上肢と下肢、全6本の選び方｜CJ 新春初売り 2027">
@@ -11,7 +12,22 @@
 <link rel="stylesheet" href="special-2027.css"><script src="special-2027.js?v=ny27b" defer></script>
 </head><body>
 <header><a href="/"><img width="720" height="145" src="assets/cj-logo.png" alt="CONDITIONING JAPAN"></a><a href="./#program">新春の4企画へ</a></header>
-<main><div class="hero"><div><p class="kicker"><span class="date" id="calendar">1/4 – 1/7</span>新春初売り 2027</p><h1>Special Test<br>評価から手技まで、<br>ひとつの部位を3本で。</h1><p>テストの選び方を学んだら、症例問題でご自身の判断を試してください。最後は手技の実演を見ながら、原口慶篤が何を根拠にその手を選んだのかを確かめます。</p><a class="link" href="#choose">教材を選んで合計を見る</a></div><img src="assets/program-seminars.webp" alt="実技講座で受講者の腕の動きを確かめる原口慶篤"></div>
+<main><details id="order-help" class="notice" style="margin:16px 0;padding:10px 15px">
+<summary style="cursor:pointer;color:var(--red);font-weight:700">お申し込み済みの方へ</summary>
+<div style="padding-top:10px">
+<p><strong>お支払い後は、再度のお申し込みは不要です。</strong><br>事務局で入金を確認し、視聴方法をメールでお知らせします。</p>
+<p>決済を途中で閉じた場合や、支払いが完了したか分からない場合は、もう一度支払う前に事務局にお問い合わせください。受付番号がお手元にあれば、メールにご記入ください。</p>
+<p><a href="mailto:noriatsu3377@gmail.com?subject=Special%20Test%20%E3%81%8A%E6%94%AF%E6%89%95%E3%81%84%E7%8A%B6%E6%B3%81%E3%81%AE%E7%A2%BA%E8%AA%8D">CJ事務局に支払い状況を確認する</a></p>
+</div></details>
+<script>
+(function(){
+  const fromCheckout=/^https:\/\/(checkout|buy)\.stripe\.com\//i.test(document.referrer);
+  const hasOrderRef=/(?:^|[^a-z0-9])(?:CJ-[A-F0-9]{12}|cs_(?:test|live)_[a-z0-9]+)(?:[^a-z0-9]|$)/i.test(location.search+location.hash);
+  const hasPaymentAction=/(?:^|[?&#])(?:checkout|payment|session_id|payment_status|receipt|stripe)(?:=|&|$)/i.test(location.search+location.hash);
+  if(fromCheckout||hasOrderRef||hasPaymentAction)document.getElementById("order-help").open=true;
+})();
+</script>
+<div class="hero"><div><p class="kicker"><span class="date" id="calendar">1/4 – 1/7</span>新春初売り 2027</p><h1>Special Test<br>評価から手技まで、<br>ひとつの部位を3本で。</h1><p>テストの選び方を学んだら、症例問題でご自身の判断を試してください。最後は手技の実演を見ながら、原口慶篤が何を根拠にその手を選んだのかを確かめます。</p><a class="link" href="#choose">教材を選んで合計を見る</a></div><img src="assets/program-seminars.webp" alt="実技講座で受講者の腕の動きを確かめる原口慶篤"></div>
 
 <div class="columns"><section><h2>上肢編　<small>肩・肘・手首</small></h2><article class="step"><h3><b>01</b>評価法パターン集編</h3><p>腕を上げると、どの角度で、どんなふうに痛むのか。16種類の検査を原口の実演で確認します。</p></article>
 <article class="step"><h3><b>02</b>問題集編<span class="badge">新作</span></h3><p>全50問。仕事や競技、痛みが出る場面を読んで、次に何を確かめるか自分で考えます。</p><a href="st-upper-case.html">上肢の問題集編を詳しく見る</a></article>
@@ -35,7 +51,7 @@
 <label><input type="checkbox" data-choice="lower-technique" aria-label="下肢の手技編">手技編</label></section></div>
 <div class="bill"><div role="status" aria-live="polite"><span id="selection"></span><strong id="total">教材を選択してください</strong><p id="saving"></p></div>
 <p id="status">最新の受付状況は新春ページでご確認ください。</p><p id="process" class="notice" hidden>選択した教材をまとめて1件のお申し込みとして受け付けます。</p>
-<ul id="lines"></ul><p class="minor">次の画面でお名前とメールアドレスを入力し、送信後に受付番号をご確認ください。</p>
+<ul id="lines"></ul><p class="minor">次の画面でお名前とメールアドレスを入力してください。送信後に表示される受付番号を控え、お支払いの案内に沿ってお進みください。入金確認後に視聴方法をメールでお知らせします。</p>
 <div class="options"><button type="button" id="clear">選択を解除</button></div></div>
 <a href="./#special" class="link">受付状況と実演動画を見る</a><noscript><p>教材の選択にはJavaScriptを有効にしてください。</p></noscript></section>
 </main><footer><a href="./#special">新春初売りへ戻る</a><a href="/privacy/">プライバシーポリシー</a><a href="mailto:noriatsu3377@gmail.com">お問い合わせ</a></footer></body></html>
