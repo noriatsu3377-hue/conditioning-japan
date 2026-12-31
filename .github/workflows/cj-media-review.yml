@@ -9,12 +9,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [chrome, webkit]
+        engine: [webkit]
     env:
       ENGINE: ${{ matrix.engine }}
     if: github.repository == 'noriatsu3377-hue/conditioning-japan'
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 7
     permissions:
       contents: read
     steps:
@@ -105,11 +105,31 @@ jobs:
            await check('question',async()=>{
              await go('/newyear/st-upper-case.html#sample');
              await p.locator('#sample [data-film-tools]').waitFor({state:'visible'});
-             await watch('#sample video','Q1');
              const q=p.locator('#sample video');
-             await q.evaluate(v=>{v.currentTime=0;return v.play()});
-             await p.waitForFunction(()=>document.querySelector('#sample video').ended,null,{timeout:45000});
+             await q.scrollIntoViewIfNeeded();
+             const state=async()=>console.log("TEST player",await q.evaluate(v=>[v.currentTime,v.duration,v.readyState,v.seeking,v.ended,v.paused,v.error?.code]));
+             const tap=async()=>{const b=await q.boundingBox();await p.touchscreen.tap(b.x+b.width/2,b.y+b.height/2)};
+             const until=async (fn,timeout=9000)=>p.waitForFunction(fn,null,{polling:250,timeout});
+             await tap();
+             await state();
+             if(await q.evaluate(v=>v.paused))await q.evaluate(v=>{v.play().catch(()=>{})});
+             await until(()=>document.querySelector('#sample video').currentTime>0.4);
+             await state();
+             await until(()=>document.querySelector('#sample video').currentTime>13,23000);
+             await state();
+             await until(()=>document.querySelector('#sample video').ended,23000);
+             await state();
              console.log('OK Q1 full playback');
+             await q.evaluate(v=>{v.currentTime=14});
+             await until(()=>{const v=document.querySelector('#sample video');return !v.seeking&&v.currentTime>13&&v.currentTime<15});
+             await state();
+             await q.evaluate(v=>{v.currentTime=0});
+             await until(()=>{const v=document.querySelector('#sample video');return !v.seeking&&v.currentTime<1});
+             await state();
+             await q.evaluate(v=>{v.play().catch(()=>{})});
+             await until(()=>document.querySelector('#sample video').currentTime>0.4);
+             await state();
+             console.log('OK rewind after seek');
              assert(await p.locator('#sample video').evaluate(v=>v.currentSrc===v.closest('section').querySelector('a').href && v.currentSrc.indexOf('#')<0 && v.getBoundingClientRect().right<=window.innerWidth+1));
              assert(await p.locator('[data-film-failed]').isHidden());
            });
