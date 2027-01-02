@@ -734,6 +734,29 @@ body:has(.cj-window[open]){overflow:hidden}
 }
 @media(max-width:375px){#cj-launch-2027 img{width:32%}#cj-launch-2027{gap:7px;padding-right:9px}#cj-launch-2027 strong{font-size:.9rem}#cj-launch-2027 .cj-pv-play{width:29px}}
 </style>
+<style>
+#cj-norio-2027{display:flex;align-items:center;gap:clamp(18px,4vw,52px);text-decoration:none;margin:clamp(30px,4vw,50px) 0 0;color:var(--ink);background:#f8f2e6;border-block:1px solid #cfb583;isolation:isolate}
+#cj-norio-2027 .cj-message-film{position:relative;overflow:hidden;display:block;width:36%;flex:none;align-self:stretch;min-height:168px;aspect-ratio:16/9;background:#271713}
+#cj-norio-2027 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 44%}
+#cj-norio-2027 .cj-message-copy{display:grid;gap:8px;padding:22px 14px 22px 0;flex:1}
+#cj-norio-2027 small{font:700 .82rem/1.5 var(--sans);letter-spacing:.05em;color:#882219}
+#cj-norio-2027 strong{font:800 clamp(1.4rem,2.75vw,2rem)/1.38 var(--serif);letter-spacing:.02em}
+#cj-norio-2027 strong span{display:inline-block}
+#cj-norio-2027 .cj-message-play{display:flex;align-items:center;gap:9px;margin-top:6px;font:700 .93rem/1.5 var(--sans);color:#871f17}
+#cj-norio-2027 .cj-message-play i{display:grid;place-items:center;width:32px;aspect-ratio:1;background:#921d16;border-radius:50%}
+#cj-norio-2027 .cj-message-play i:after{content:"";border:6px solid transparent;border-right:0;border-left:9px solid #fff9ed;margin-left:3px}
+#cj-norio-2027:is(:hover,:focus-visible) .cj-message-play i{background:#53140d}
+#cj-norio-2027:is(:hover,:focus-visible) .cj-message-play{text-decoration:underline;text-underline-offset:4px}
+#cj-norio-2027 time{font:500 .82rem/1.5 var(--sans);color:#584736}
+@media(max-width:660px){
+ #cj-norio-2027{display:block}
+ #cj-norio-2027 .cj-message-film{width:100%;min-height:0;aspect-ratio:2.18}
+ #cj-norio-2027 .cj-message-copy{gap:6px;padding:16px clamp(12px,4.2vw,24px) 18px}
+ #cj-norio-2027 strong{font-size:clamp(1.17rem,5.4vw,1.5rem)}
+ #cj-norio-2027 .cj-message-play{font-size:.88rem;gap:7px;flex-wrap:wrap}
+ #cj-norio-2027 time{font-size:.77rem}
+}
+</style>
 </head>
 <body>
 <div id="demo-banner" hidden></div>
@@ -885,6 +908,14 @@ body:has(.cj-window[open]){overflow:hidden}
           </span>
         </a>
       </nav>
+      <a id="cj-norio-2027" href="/newyear/assets/cj-video-2027/CJ-Norio-2027.mp4" aria-haspopup="dialog" data-film-title="創設者 原口慶篤からのメッセージ">
+        <span class="cj-message-film"><img src="/newyear/assets/cj-video-2027/CJ-Norio-2027.jpg" alt="" width="800" height="450" loading="lazy" decoding="async"></span>
+        <span class="cj-message-copy">
+          <small>創設者　原口 慶篤（のりお）</small>
+          <strong><span>なぜ今、</span><span>協会をつくるのか。</span></strong>
+          <span class="cj-message-play"><i aria-hidden="true"></i>メッセージを見る <time datetime="PT9M0S">約9分・音声あり</time></span>
+        </span>
+      </a>
       <section id="entry-guide" class="entry-guide" aria-labelledby="routes-title">
         <div><h3 id="routes-title">初回の問診、何から聞きますか？</h3>
         <p id="route-caption">問診・肩・腰・姿勢のPDF4冊と、受付のお知らせを無料メルマガでお届けします。</p></div>
@@ -1665,16 +1696,20 @@ body:has(.cj-window[open]){overflow:hidden}
 </dialog>
 <script>
 (() => {
-  const link = document.getElementById("cj-launch-2027");
+  const films = document.querySelectorAll("#cj-launch-2027, #cj-norio-2027");
+  let trigger;
   const box = document.getElementById("cj-launch-modal");
-  if (!link || !box || typeof box.showModal !== "function") return;
+  if (!films.length || !box || typeof box.showModal !== "function") return;
   const player = box.querySelector("video");
   const info = box.querySelector("[role=status]");
   const failed = () => {
     if (box.open) info.textContent = player.error ? "再生できない場合は別画面でお試しください。" : "再生ボタンをタップしてください。";
   };
-  link.addEventListener("click", event => {
+  for (const link of films) link.addEventListener("click", event => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || box.open) return;
+    trigger = link;
+    box.querySelector("#cj-launch-title").textContent = link.dataset.filmTitle || "設立記念PV";
+    box.querySelector("a").href = link.href;
     box.showModal();
     event.preventDefault();
     info.textContent = "";
@@ -1695,7 +1730,7 @@ body:has(.cj-window[open]){overflow:hidden}
     player.removeAttribute("src");
     player.load();
     info.textContent = "";
-    link.focus({preventScroll:true});
+    trigger?.focus({preventScroll:true});
   });
 })();
 </script>
